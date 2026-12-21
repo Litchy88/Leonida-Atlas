@@ -1,0 +1,31 @@
+﻿
+[ ] Démarrer une tournée, vérifier le suivi après fermeture par le téléphone
+    puis F8 et la manette. Tester pause, reprise, déplacement, format minimal,
+    masquage, retour après Alt+Tab et disparition à la fin de la tournée.
+[ ] À pied, loin des PNJ, essayer les menus puis rechercher « cascade ».
+[ ] Véhicule à l'arrêt, zone dégagée. Fermer puis accélérer immédiatement.
+    Répéter en zoomant avec R2 à la fermeture, relâcher complètement puis
+    réappuyer. Vérifier aussi L2, direction, caméra et débranchement USB.
+[ ] Si le suivi reste invisible, indiquer s'il manque à l'écran ou seulement
+    sur la vidéo. Joindre vise.log, le mode d'affichage et la touche utilisée.
+    Chercher « Suivi de secours » dans le journal.
+Les essais automatisés avec pilotes et affichage simulés ne reproduisent pas
+une partie Windows. Pour revenir en arrière, restaure les deux sauvegardes.
+
+
+[ ] Faire les essais sur VODKA 0.8.0 puis 0.8.1 avec VISE 0.9.1. Relever
+    le mode de fenêtre, le DPI et les modules d’entrée actifs.
+[ ] Première ouverture après arrivée du joueur. Vérifier la souris immédiatement,
+    puis maintenir et relâcher un clic pendant la fermeture. Tester le mode
+    manette désactivé puis activé et la reprise immédiate au clavier.
+[ ] Faire 20 allers-retours F8. Comparer les lignes de délai, la mémoire
+    de WebView2 et le temps de rendu avant et après. Vérifier l’absence de
+    processus Atlas supplémentaire et la libération du focus.
+[ ] Déplacer la fenêtre du jeu vers un écran de DPI différent et revenir.
+    Vérifier un seul changement de DPI matériel. Les cas de dimensions
+    sont déjà automatisés côté navigateur.
+[ ] Valider un arrêt, en reporter un autre puis suspendre et reprendre.
+    Vérifier le remplacement A → B du GPS, puis un point Atlas seul.
+[ ] Réouvrir le profil après redémarrage du jeu. Contrôler les lieux,
+    les tournées et les préférences de fenêtre. Tester export et import
+    sur une copie de profil. Garder la sauvegarde originale.

@@ -1,0 +1,246 @@
+LEONIDA ATLAS 1.0.0  •  GUIDE DU MOD
+
+FERMER ET FAIRE DÉFILER
+Rond ou B revient en arrière. Maintenir 0,7 s ferme Atlas directement.
+Réglages en jeu → Manette permet de choisir 0,5 s, 0,7 s, 1 s ou de désactiver
+l’appui long. Un bouton Fermer Atlas est aussi disponible. F8 reste inchangé.
+Le stick droit fait défiler le menu ouvert, même hors de la liste déroulante.
+Sur la carte, survole le panneau ou la fiche pour défiler. L1 et R1 permettent
+aussi de monter et descendre. Hors des panneaux le stick droit déplace la carte.
+
+DUALSENSE USB • ESSAI 1.0.0
+Le test vise VODKA 0.8.0 ou 0.8.1 avec VISE 0.9.1. Utilise une seule DualSense.
+Aucun changement des réglages de VODKA n’est nécessaire pour le premier essai.
+
+1. À pied, sans arme, hors mission et dans un endroit dégagé, ouvre Atlas
+   avec F8. Dans Réglages en jeu → Manette, choisis Standard à la souris.
+   Attends « Sony détectée » et relève le compteur VISE. Si la navigation
+   est suspendue ou que le compteur reste sous 8/8, évite les boutons de
+   la manette et envoie une capture du diagnostic. La souris et F8 restent
+   disponibles.
+2. À 8/8, teste Bas une fois puis un léger mouvement de stick. Si le personnage,
+   la caméra ou le téléphone réagit aussi, relâche tout, ferme avec F8 et arrête
+   le test. Note la commande et le texte du diagnostic. Évite de tester les
+   armes ou les gâchettes à proximité des PNJ.
+3. Vérifie que le jeu répond normalement après fermeture et relâchement.
+   Recommence depuis le téléphone, puis en véhicule arrêté uniquement si
+   l’essai à pied est concluant. Voir TESTS-EN-JEU.txt.
+
+En Standard, la navigation USB reste indépendante du filtre SDL. Atlas demande
+à VISE de réserver les commandes de jeu et de mettre leur valeur à zéro à
+l’image suivante. La lecture directe de la manette reste disponible pour la
+carte. La protection est renouvelée à chaque tick, sans changer l’état global
+du joueur. Le compteur affiche combien de demandes de mise à zéro VISE accepte
+pour le déplacement, la caméra, l’accélération, le freinage, le tir et la visée.
+Même 8/8 ne garantit pas que VODKA bloque toutes les lectures du jeu. Atlas
+suspend la navigation manette si ses sondes détectent une action encore active.
+
+SDL · essai reste facultatif. Dans VODKA, l’entrée PlayStation SDL et le
+runtime SDL3 sont distincts du choix effectué dans Atlas. Relance le jeu si tu
+changes l’entrée dans VODKA. Atlas ne crée aucune manette SDL. Il peut modifier
+temporairement le profil d’une seule DualSense déjà ouverte et contrôle ses
+21 boutons et ses 6 axes. « Filtre SDL appliqué » concerne cette lecture SDL
+seulement. Une autre voie d’entrée peut toujours transmettre les actions.
+
+Quand la liste SDL est vide, le bandeau « SDL absent · essai VISE 8/8 »
+indique que seul le test VISE avec lecture USB directe est disponible. La
+navigation dans ce cas nécessite les huit réponses positives, une lecture USB
+valide et le masque XInput actif. Une erreur de profil SDL, un périphérique
+ambigu ou une restauration en attente suspend la navigation dans ce mode.
+
+À la fermeture, relâche les touches, boutons, sticks et gâchettes. Une
+DualSense qui transmet encore un appui maintient la protection tant que
+les données et le script restent actifs. En cas de dérive, maintiens la touche
+de secours (F12 par défaut) après six secondes. Les autres sources et la
+désactivation du filtre ont une limite de sécurité de six secondes environ.
+Une perte de focus, un débranchement ou une erreur peut écourter la protection.
+Atlas tente de restituer un éventuel profil SDL à la fermeture ou à la perte
+du périphérique. En cas de problème, ferme Atlas et relance le jeu.
+Aucun profil de VODKA n’est écrit. Le mod ne modifie pas une éventuelle installation de bureau.
+
+Manette seule  ·  ouvre le téléphone du jeu et sélectionne Leonida Atlas.
+Relâche les boutons et sticks, puis déplace le stick gauche. L1 + R1
+reste disponible pour le jeu. F8 ouvre et ferme toujours Atlas au clavier.
+Le raccourci VISE L1 + droite peut entrer en conflit si son menu est actif.
+
+Stick gauche       Curseur
+Stick droit        Carte ou défilement
+R2 / RT            Zoom avant
+L2 / LT            Zoom arrière
+Croix / A          Ouvrir ou confirmer. Maintenir sur une poignée pour déplacer
+Rond / B           Retour, maintenir pour fermer
+Triangle / Y       Mes filtres sur la carte
+Carré / X          Favori du lieu sélectionné
+R3 / RS            Ma position
+Directions         Élément précédent ou suivant, gauche et droite pour les curseurs
+L1 ou R1 / LB ou RB    Défiler dans le menu ou le panneau
+
+Réglages en jeu → Manette. En automatique, la prise en main ignore les petits
+mouvements. Activée répond dès la sortie de zone morte. Désactivée coupe la
+navigation à la manette. Utilise la souris pour la réactiver. Les sensibilités
+initiales sont à 50 % et la zone morte à 15 % après le filtrage de VISE.
+Choix des indications PlayStation ou Xbox en cas de détection incorrecte.
+Le clavier physique sert à la saisie libre. Pour jouer sans clavier, parcours
+les catégories, garde les titres proposés et utilise Étape et options dans
+la tournée. Les raccourcis hors carte restent au clavier. Sélecteur de
+fichiers Windows et import externe nécessitent les commandes habituelles.
+Les préférences sont locales. Aucun programme supplémentaire à lancer.
+
+F9 et F10 restent disponibles pour VODKA avec les réglages par défaut.
+L’ancien raccourci de souris F10 passe à Ctrl + M. Si ce raccourci était
+déjà pris dans Atlas, consulte Réglages en jeu → Commandes et raccourcis.
+Tes autres affectations personnalisées sont conservées.
+F8 ouvre ou ferme la carte. Si l’interface du téléphone est indisponible,
+essaie directement F8. En cas de curseur bloqué, attends deux secondes
+pour la reprise automatique, puis essaie Ctrl + M si nécessaire.
+
+UTILISATION
+
+Atlas reste ouvert même si le téléphone se range. F8 ferme la carte.
+Le mod demande le blocage des commandes du jeu pendant la consultation,
+y compris en véhicule. Les garde-fous de fermeture sont temporaires.
+Atlas ne met pas le monde en pause et ne change pas le comportement des PNJ.
+
+Pour une tournée de cascades, ouvre Tournées → Créer une tournée.
+Dans Collection sélectionnée, clique sur Modifier et recherche « cascade ».
+Choisis Toutes les cascades. Le nom est proposé automatiquement.
+Renommer une tournée conserve sa collection. Depuis une catégorie, le
+bouton Démarrer avec GPS lance directement les étapes encore disponibles.
+
+Dans Étape et options, Renvoyer au GPS du jeu réémet la destination.
+À la suppression, Atlas demande le retrait du repère de la tournée
+uniquement si le jeu permet d’en vérifier les coordonnées. Un point
+déplacé manuellement ailleurs est conservé. Pour afficher les distances
+GPS et le suivi en miles, ouvre Réglages en jeu → Fenêtre, HDR et opacité.
+La distance Atlas est calculée à vol d’oiseau. Un trajet routier peut différer.
+
+La carte prépare son premier dessin avant l’affichage, avec un délai de
+secours. Les mouvements de molette sont regroupés par image.
+La reprise de la souris ne masque plus la fenêtre.
+
+SUIVI DE TOURNÉE
+
+Ouvre Tournées. En jeu contrôle le suivi quand Atlas est fermé.
+Dans Atlas permet de le voir sur la carte, en dehors des boîtes de dialogue.
+Ces interrupteurs sont indépendants. Pendant une tournée, masquer le suivi
+laisse les commandes, les étapes et le GPS actifs.
+
+Personnaliser le suivi ouvre un aperçu sur tout l’écran. Glisse le panneau
+pour le placer, tire son coin inférieur droit ou utilise le curseur Taille.
+La taille va de 50 à 150 % et commence à 80 %. Le mode Minimaliste réduit
+le suivi à la distance et au compteur. Libre garde la distance masquée.
+Verrouiller bloque le déplacement et le redimensionnement. Clique sur Terminé.
+Les réglages sont communs aux tournées. Une fois Atlas fermé, la position
+reste fixe. Le suivi se masque pendant les cinématiques signalées par VISE
+si l’option est active. Une scène non signalée peut laisser le panneau visible.
+
+Pour déplacer Atlas, choisis une taille inférieure à 100 %, décoche le
+verrouillage et glisse la poignée à gauche ou une zone vide du bandeau.
+Les commandes de fenêtre nécessitent la transparence WebView2.
+
+Dans les réglages, Commandes et raccourcis permet de changer ou désactiver
+six commandes. F8 reste fixe. Les touches ci-dessous sont celles par défaut.
+Évite les combinaisons déjà utilisées par le jeu, Windows ou un autre mod.
+Barre et données permet de cacher les raccourcis de la barre et de garder
+une copie locale du profil. Cette copie partage le même stockage qu’Atlas.
+
+Tracé ancien encore visible ? Dans Tournées, ouvre Gérer les tracés.
+Essaie Masquer tous les tracés avant de supprimer une ligne enregistrée.
+Le GPS et la progression sont séparés de cette liste.
+
+JOURNAL ET REPÈRES
+
+Les titres sont préremplis. Les anciennes saisies restent sous le titre.
+La numérotation reprend le parcours de 91 missions, prologue compris.
+Six entrées supplémentaires sont classées dans les chapitres 2 à 4 et
+suivies séparément. Ce classement est indicatif, sans lecture des sauvegardes.
+
+Choisis ton chapitre puis J’en suis là sur la mission en cours. Après
+confirmation, Atlas coche les précédentes et décoche celle-ci et les
+suivantes. Tu peux aussi modifier les cases individuellement. Les spoilers
+sont masqués par défaut dans le journal après la première mission non cochée.
+Les rappels d’objets par chapitre restent distincts et indicatifs.
+
+Survole les commandes pour afficher leur aide. Dans une fiche, Copier les
+coordonnées copie X et Y. Si le presse-papiers est indisponible, utilise
+Ctrl + C sur le texte proposé. Dans la liste, reclique sur la coche pour
+annuler une validation. Pour récupérer un lieu masqué, va dans Mes lieux
+puis Retirés et choisis Restaurer ou Tout restaurer.
+
+PREMIÈRE TOURNÉE
+
+Ouvre Atlas depuis le téléphone ou avec F8. Dans la barre principale,
+clique sur Tournées puis Créer une tournée. Choisis Flamants roses.
+Laisse le champ du nombre vide pour inclure tous les lieux restants.
+Vérifie le secteur et le nombre d’étapes avant de commencer.
+
+• Enregistrer conserve la liste pour plus tard, sans envoyer de GPS.
+• Personnaliser les étapes enregistre la liste et ouvre l’éditeur.
+• Commencer avec GPS enregistre et lance le guidage. Ferme Atlas avec F8.
+• Après la destruction, presse F1 une fois. Le compteur avance et Atlas
+  envoie le prochain point au GPS du jeu. Une proximité seule ne valide rien.
+• F2 reporte un lieu sans le cocher. Avec vise-mnk.asi chargé, la touche
+  par défaut devient F11. F3 suspend ou reprend la tournée active.
+  Ces touches sont prévues carte fermée.
+• Tournées permet de reprendre une liste, de modifier ses options ou de
+  retrouver l’historique. Une seule tournée peut guider à la fois.
+• Un clic sur la validation de l’objectif actuel dans sa fiche fait aussi
+  avancer la tournée. Marquer comme visité ne détruit pas un flamant.
+• Dans Étape et options, tu peux annuler la dernière validation, renvoyer
+  le GPS et régler le suivi compact, la distance de validation
+  et la reprise à l’ouverture d’Atlas. Les coches concernent uniquement Atlas.
+
+PRÉPARER ET RETROUVER
+
+Depuis une catégorie, Préparer une tournée ouvre le même créateur. Depuis
+une fiche, Créer une tournée propose la catégorie avec le lieu en départ
+si disponible. Ajouter à une tournée alimente une liste personnalisée.
+Une liste d’un seul lieu se termine après une validation. Son total est
+visible avant le départ.
+
+Voir et modifier permet de renommer la liste, de déplacer une étape avec
+son numéro ou les flèches, de la retirer et de recalculer l’ordre depuis
+ta position. L’ordre proposé suit le voisin le plus proche à vol d’oiseau.
+Pour fermer l’aperçu numéroté, clique sur Aperçu · Retour.
+Les tracés déjà enregistrés dans Mes lieux sont importables depuis
+Tournées. Un ancien aperçu jamais enregistré ne peut pas être récupéré.
+Les points libres importés comptent uniquement pour leur propre parcours.
+
+REPÈRES ET ASSISTANCE
+
+Un clic sur un lieu ouvre sa fiche. Repère Atlas place ou retire le repère
+rose de l’application. GPS du jeu envoie la destination au jeu. Ces deux
+boutons sont indépendants. Pendant un guidage, changer manuellement le GPS
+demande confirmation et suspend la tournée. Vérifie la mini-carte si le
+jeu ne confirme pas la destination.
+
+Libre conserve un compteur et le nom de l’étape. Exploration donne le
+secteur et la distance. Ces deux modes n’envoient aucun GPS automatique.
+Guidé envoie chaque étape au jeu. Complet ajoute la photo dans le suivi
+si disponible. Les fiches, la carte et l’aperçu restent consultables
+volontairement dans les quatre modes.
+
+COMPTEURS
+
+Les 480 cartes sont réparties en 18 séries. L’objectif des 100 % est de
+terminer 15 séries. Retrouve les séries dans les catégories de la carte.
+La tournée exclut les étapes déjà cochées et les lieux masqués. Un compteur
+d’album ajusté manuellement ne permet pas de deviner quelles cartes précises
+tu as ramassées. Cela peut expliquer un écart avec les étapes restantes.
+Progression affiche les repères disponibles et les seuils séparément.
+La couverture est partielle pour certaines catégories. Plusieurs lieux
+peuvent mener au même objet. Les compteurs du jeu restent la référence.
+
+SOURIS ET VÉRIFICATIONS
+
+Ctrl + M alterne entre la souris Atlas et la souris Windows. En mode Atlas,
+le mod limite le pointeur Windows à la zone du jeu au premier plan.
+Il relâche cette limite à la fermeture ou à la perte de focus. F12 ferme
+Atlas en secours. L’opacité et la taille de fenêtre restent réglables via
+HDR, SDR ou Auto. Le jeu continue pendant la consultation.
+
+Premier test conseillé à pied, à l’écart des PNJ. Vérifie le clic, le
+passage sur le second écran après fermeture, puis deux étapes de tournée.
+Tests réalisés hors jeu avec les appels VISE simulés, le code natif et
+Atlas.html dans Chromium. Le comportement réel du GPS, du second écran
+et des contrôles dans VODKA reste à confirmer.
