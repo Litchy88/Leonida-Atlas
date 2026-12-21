@@ -151,7 +151,6 @@ Automated tests do not replace real gameplay testing. Additional community feedb
 
 ## ⚠️ Known Limitations
 
-- This is the first public beta release.
 - Compatibility with every third-party mod cannot be guaranteed.
 - Controller behavior may vary depending on the device and input configuration.
 - Frame generation and external overlay configurations may affect certain behaviors.
