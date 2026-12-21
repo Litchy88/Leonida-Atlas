@@ -1,0 +1,72 @@
+LEONIDA ATLAS 1.0.0 • Édition en jeu / In-game edition
+Windows x64 · VODKA 0.8.0 / 0.8.1 · VISE 0.9.1
+
+PREMIÈRE VERSION PUBLIQUE 1.0.0
+Les versions 1.1.0 à 1.1.4 étaient des versions de test internes.
+Préparation de la carte sans attendre une animation de fenêtre cachée.
+Chargement des traductions en parallèle et nouvel essai limité si le
+préchargement échoue temporairement. Réveil du moteur à l’ouverture et
+à la fermeture. Le zoom à la molette tient compte du mouvement immédiatement.
+Le délai de restitution VISE passe de 160 à 130 ms si le dernier échantillon
+SDL est récent et neutre, sans touche détectée ni défaut de protection.
+Les sécurités de maintien restent actives. Les délais réels varient.
+Cette version a été contrôlée en simulation, sans essai en jeu sous Windows.
+
+FR — INSTALLATION
+1. Ferme le jeu et VODKA. Sauvegarde les anciens fichiers hors du lanceur.
+   Garde scripts\.data et %LOCALAPPDATA%\LeonidaAtlasInGame.
+2. Copie plugins et scripts depuis le paquet complet selon INSTALLATION.txt.
+   Remplace aussi la page Atlas.html, indispensable à cette version.
+3. Vérifie que le lanceur affiche une seule copie active de chaque composant.
+   En cas de conflit, déplace uniquement les copies Atlas désactivées en double
+   de plugins\.disabled et scripts\.disabled vers une sauvegarde externe.
+4. Si VODKA gère déjà clavier et souris, teste d'abord sans vise-mnk.asi.
+   Garde vise-luau.asi actif. Atlas ne change ni le clavier ni vise-mnk.ini.
+   Z sur AZERTY peut être interprété comme Bas par vise-mnk.
+5. Les raccourcis par défaut sont F1 pour valider, F2 pour reporter,
+   F3 pour mettre en pause ou reprendre, F8 pour ouvrir ou fermer.
+   Si vise-mnk.asi est chargé, Atlas propose F11 par défaut. Si tes raccourcis sont personnalisés,
+   vérifie Reporter dans Réglages en jeu > Commandes et raccourcis.
+   F2 peut verrouiller la caméra dans VISE. F6 peut téléporter le joueur.
+
+SUIVI DE TOURNÉE
+Si VISE ne dessine plus le suivi (notamment en mode de protection de la
+génération d’images), le plugin utilise une petite fenêtre superposée
+rattachée au jeu, sans prise de focus ni clics. Aucun programme à lancer.
+Les réglages « En jeu » et « Dans Atlas » restent indépendants. Pendant
+une tournée active, coche « En jeu ». Pour déplacer la carte, ouvre Atlas,
+active « Dans Atlas » et désactive « Verrouiller » dans les options du suivi.
+Ferme les menus, déplace le suivi puis ferme Atlas. La position, la taille,
+l’opacité et le format minimaliste sont repris. Le suivi reprend la police Outfit et les miniatures locales
+quand elles sont disponibles et activées. Il garde le texte en cas d'échec. Il s’efface si le jeu perd le focus, si le mod ne répond
+plus ou si le rendu VISE reprend. Le plein écran exclusif ou une capture
+limitée au jeu peut ne pas montrer cette fenêtre. Tester à l'écran en
+fenêtré sans bordure. Aucun changement de vise.ini ou du mode graphique.
+
+COMMANDES
+À la fermeture, seules les commandes déjà enfoncées peuvent prolonger la
+protection. Une nouvelle pression sur R2 ne doit plus la renouveler.
+Relâche les touches et gâchettes utilisées dans Atlas après la fermeture.
+Une courte protection reste prévue à la transition. Un stick décentré
+cesse de prolonger le blocage après 350 ms. Le maintien USB a une limite
+de secours de 9 s. Ne garde pas une gâchette enfoncée jusqu’à cette limite
+car le jeu peut alors reprendre la commande. F12 ferme Atlas en urgence
+par défaut. Le zoom du téléphone reste inchangé.
+
+CHANGEMENTS ET LIMITES
+Le premier affichage évite une acquisition souris redondante. La souris
+relative utilise toujours DirectInput. VODKA peut encore changer de lecteur.
+Après une entrée réelle, clavier et souris gardent la priorité. Ramène les
+sticks et gâchettes au repos pour reprendre la navigation avec la manette.
+Pendant la saisie, le délai de protection du texte reste plus long.
+Le suivi conserve le statut GPS du même point et réutilise la miniature.
+La transition évite de perdre le premier paquet de suivi à la fermeture.
+Le réglage de masquage en cinématique couvre aussi la pause si VISE la
+signale. Le rendu de secours peut différer légèrement de la vue WebView2.
+Dans vise.log, les lignes [Atlas Web] mesurent l'affichage demandé à Windows,
+le premier état neutre accepté, la première action (temps humain inclus)
+et la restitution des protections. Les délais de protection se chevauchent.
+Ces mesures ne représentent pas la latence physique de la DualSense.
+
+Voir Documentation/TESTS-EN-JEU.txt pour la vérification en conditions réelles.
+English instructions are in INSTALL-EN.txt and README.md.

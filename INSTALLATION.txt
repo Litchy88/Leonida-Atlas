@@ -1,0 +1,79 @@
+LEONIDA ATLAS 1.0.0  •  MOD COMPLET
+Consulte PROJECT_STATE.md pour les vérifications en attente.
+Projet indépendant pour le jeu en solo sous Windows x64.
+
+LANGUE / LANGUAGE
+F8 → Réglages en jeu (bouton HDR, SDR ou Auto) → Langue.
+F8 → In-game settings (HDR, SDR or Auto button) → Language.
+Auto utilise la langue de WebView2, anglais si elle commence par en, français sinon.
+English and French are available offline. Your selection is saved on this PC.
+Les titres anglais du journal sont des traductions indicatives.
+For installation instructions in English, see INSTALL-EN.txt.
+
+PRÉREQUIS
+VODKA 0.8.0 ou 0.8.1 avec VISE 0.9.1 opérationnel et son plugin vise-luau.asi.
+Microsoft Edge WebView2 Runtime x64 installé. Le chargeur est inclus.
+Aucun ancien ZIP Atlas ni installation de l’application de bureau nécessaire.
+Le jeu, VODKA, VISE et le runtime WebView2 ne sont pas fournis.
+
+PREMIÈRE INSTALLATION
+1. Ferme le jeu et le lanceur. Extrais tout le ZIP dans un dossier temporaire.
+2. Copie les deux dossiers plugins et scripts à la racine de VODKA, au même
+   niveau que vodka.exe. Fusionne les dossiers existants sans les supprimer.
+   Ne place pas le contenu dans mods ni dans un sous-dossier de scripts.
+   Si tu as déjà Atlas, lis la rubrique suivante avant tout remplacement.
+3. Vérifie que tu obtiens bien ces chemins.
+
+   VODKA\plugins\LeonidaWeb.asi
+   VODKA\plugins\Leonida\Atlas.html
+   VODKA\plugins\Leonida\WebView2Loader.dll
+   VODKA\plugins\Leonida\images\
+   VODKA\scripts\leonida_atlas.luau
+   VODKA\scripts\atlas\
+   VODKA\scripts\lib\atlas_radar0.luau  à  atlas_radar4.luau
+
+4. Dans Mods, actualise la liste. Active VISE, vise-luau.asi,
+   LeonidaWeb.asi et leonida_atlas.luau. Chaque entrée doit apparaître une fois.
+5. Lance la partie. Ouvre Atlas avec F8 ou depuis le téléphone en jeu.
+   Vérifie une photo et un déplacement de la carte. Pour le premier essai
+   manette, consulte Documentation\GUIDE.txt et teste à pied, à l’écart.
+   Si le personnage réagit, relâche les commandes et ferme avec F8.
+   Le mod est non signé. Garde tes protections Windows actives.
+
+SI ATLAS EST DÉJÀ INSTALLÉ
+Sauvegarde tes anciens fichiers et %LOCALAPPDATA%\LeonidaAtlasInGame hors
+de VODKA. Conserve scripts\.data. Ne copie aucun profil d’un autre joueur.
+Remplace seulement les fichiers Atlas. Vérifie les doublons de LeonidaWeb.asi
+et leonida_atlas.luau dans plugins\.disabled et scripts\.disabled.
+Déplace les doublons hors de VODKA. Laisse les autres mods intacts.
+AtlasPointer, AtlasSouris et atlas_gps ne sont pas requis.
+Le mod charge la page livrée dans plugins\Leonida. Conserve le même chemin
+pour les mises à jour. Si tu utilisais une version de bureau avec le mod,
+exporte ta progression depuis l’ancienne version avant de la remplacer.
+Le stockage local d’une page peut dépendre de son chemin. Conserve les
+sauvegardes des dossiers pour restaurer également les tournées et options.
+
+AFFICHAGE
+F8 → bouton HDR, SDR ou Auto → Fenêtre, HDR et opacité → Affichage.
+Décoche l’échelle automatique pour choisir de 75 à 200 %. Réinitialiser
+rétablit Auto et la valeur manuelle de 100 %. Le zoom de la carte reste
+indépendant. La taille du suivi se règle dans Tournées.
+Dans la page web seule, utilise la roue dentée des réglages.
+Le double-clic sur la poignée bascule la fenêtre si elle est déverrouillée.
+
+DÉSINSTALLATION
+Ferme le jeu et VODKA. Retire uniquement les fichiers et dossiers Atlas
+de la liste de l’étape 3. Le dossier plugins\Leonida contient la page,
+les images, les licences et le chargeur. Conserve scripts\.data et le dossier
+%LOCALAPPDATA%\LeonidaAtlasInGame pour une réinstallation.
+Ne supprime ni VISE ni les dossiers partagés plugins, scripts ou scripts\lib.
+Pour revenir à la version précédente, restaure ensemble la page, le plugin,
+les ressources et le script depuis la copie de sauvegarde.
+
+PROGRESSION ET DOCUMENTATION
+Chaque nouveau profil Windows commence avec ses propres données locales.
+Une progression déjà présente sur le PC peut réapparaître. Aucun profil
+de joueur ni aucune sauvegarde du jeu ne sont fournis.
+Garde les documents et les sources hors des dossiers du jeu.
+Les crédits et licences sont joints dans Documentation et plugins\Leonida.
+Cette archive ne confère aucun droit supplémentaire sur les visuels tiers.

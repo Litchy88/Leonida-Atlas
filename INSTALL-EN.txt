@@ -1,0 +1,20 @@
+LEONIDA ATLAS 1.0.0 • Windows x64 • Single player
+For hotkeys and controller tests, read NOTES-1.0.0.txt.
+Targets VODKA 0.8.0 or 0.8.1, VISE 0.9.1 with vise-luau.asi and Microsoft Edge WebView2 Runtime x64.
+The game, launcher, VISE and WebView2 runtime are not bundled.
+
+1. If upgrading, export your Atlas progress in Settings. Close the game and launcher.
+   Back up the current Atlas files outside VODKA. Keep your user data.
+2. Extract the entire archive. Merge plugins and scripts into the folder containing
+   vodka.exe. Replace only Atlas files. Do not copy Documentation into scripts.
+3. Enable VISE, vise-luau.asi, LeonidaWeb.asi and leonida_atlas.luau.
+   If a conflict appears, check for duplicates in the disabled folders. Move only
+   duplicate Atlas files to the backup before refreshing the launcher.
+4. Launch the game and press F8. Click the HDR, SDR or Auto percentage button.
+   Choose English, Français or Auto. Auto selects English for an English WebView2
+   locale and French otherwise. The setting persists on this computer.
+5. Check the map, journal, tour tracker, GPS and controls on foot and in a vehicle.
+   Toggle languages during a tour and check that progress is preserved after reopening.
+   Journal mission titles are unofficial translations. Personal notes stay as entered.
+
+For display setup and removal, see README.md. Export progress before changing the HTML location. Keep a backup of all profile data and saved tours.
