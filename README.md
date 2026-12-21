@@ -1,3 +1,4 @@
+
 # 🌴 Leonida Atlas — v1.0.0
 
 **An interactive in-game map and progression companion for GTA VI, powered by VODKA, VISE and WebView2.**
@@ -227,3 +228,6 @@ If you enjoy the project, consider leaving a ⭐ on the repository and sharing y
 Thank you to everyone who helped test and improve Leonida Atlas.
 
 **Enjoy exploring Leonida! 🌴**
+<img width="2557" height="1434" alt="Capture d&#39;écran 2026-12-21 110816" src="https://github.com/user-attachments/assets/58cf99d7-44b0-47d7-9b1f-b5e4adb30ce5" />
+<img width="2545" height="1439" alt="Capture d&#39;écran 2026-12-21 110804" src="https://github.com/user-attachments/assets/d739eb59-c54c-4ca7-9a37-8d0084d652cf" />
+<img width="2551" height="1424" alt="Capture d&#39;écran 2026-12-21 110751" src="https://github.com/user-attachments/assets/bd0f7e65-88c7-4d5b-9018-5de82c7f0a52" />
