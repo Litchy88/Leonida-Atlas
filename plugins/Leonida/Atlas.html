@@ -2409,12 +2409,14 @@ function draw() {
   if (mode === 'route') drawTrip(points, true);
   const town = towns.filter((p) => !hidden.has(p.id)).sort((a, b) => distance(a, cam) - distance(b, cam))[0];
   const title = cam.z < 1.7 || !town || distance(town, cam) > 72 ? 'Leonida' : town.name;
-  $('region').textContent = title.length > 18 ? title.slice(0, 16) + '…' : title;
-  $('region').style.fontSize = title.length > 11 ? '.78em' : '';
+  // Written every frame, so touch the page only when the value changes.
+  const put = (o, k, v) => { if (o[k] !== v) o[k] = v; }, bar = $('scale');
+  put($('region'), 'textContent', title.length > 18 ? title.slice(0, 16) + '…' : title);
+  put($('region').style, 'fontSize', title.length > 11 ? '0.78em' : '');
   const step =
     [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].filter((q) => (q * cam.z) / 32 < 120).pop() || 10;
-  $('scale').textContent = labelDistance(step);
-  $('scale').style.width = (step * cam.z) / 32 + 'px';
+  put(bar, 'textContent', labelDistance(step));
+  put(bar.style, 'width', Math.round((step * cam.z) / 32) + 'px');
 }
 function hit(x, y) {
   for (let i = hits.length - 1; i >= 0; i--) {

@@ -1,6 +1,6 @@
 # 1.1.1-rc.1 • 22 décembre 2026 (branche `zoom-molette`, non publiée)
 
-Retour du testeur externe sur la 1.1.0 : souris presque parfaite, zoom et dézoom encore imparfaits. Il est indisponible ; on ignore s'il parle de la molette ou de la manette. Seul défaut prouvé et corrigé : le saut de la molette (`glideZoom` dans `bridge.js`, test dans `padhold.cjs`). Mesuré dans Chrome, 2560x1440 : 9 images dessinées pour 8 crans avant, 76 à 133 après, avec 1 à 3 images de 25 à 40 ms sur les premiers essais. Pas encore essayé en jeu.
+Retour du testeur externe sur la 1.1.0 : souris presque parfaite, zoom et dézoom encore imparfaits. Il est indisponible ; on ignore s'il parle de la molette ou de la manette. Seul défaut prouvé et corrigé : le saut de la molette (`glideZoom` dans `bridge.js`, test dans `padhold.cjs`). Mesuré dans Chrome, 2560x1440 : 9 images dessinées pour 8 crans avant, 76 à 133 après, avec 1 à 3 images de 25 à 40 ms sur les premiers essais. Ensuite, `draw()` dans `Atlas.html` n'écrit plus la barre d'échelle ni la région sans changement (12,5 à 7,1 ms par image, 6 mesures chacun, processeur ralenti 4 fois) ; cela vaut aussi pour la manette. Pas encore essayé en jeu.
 
 # 1.1.0 • 22 décembre 2026
 

@@ -3,6 +3,7 @@
 ## 1.1.1-rc.1 • Test privé
 
 - Molette : chaque cran zoome sur plusieurs images au lieu d'un saut de 38 % en une seule. Le total par cran ne change pas. Avec l'option Windows qui réduit les animations, le zoom reste immédiat.
+- Zoom et déplacement, souris ou manette : la barre d'échelle et le nom de région ne sont plus réécrits quand ils ne changent pas. Mesuré dans Chrome, processeur ralenti 4 fois : 12,5 à 7,1 ms par image en moyenne pendant un zoom.
 
 ## 1.1.0 • 22 décembre 2026
 

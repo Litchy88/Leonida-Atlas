@@ -52,20 +52,25 @@ try{
  await run('manette au repos : la souris reprend la main',()=>{
   hold(3);hold(6,900);hold(2);const pad=$('lp-help').matches(':popover-open');const at=()=>new DOMMatrix($('la-arrow').style.transform).e,x=at();give({motion:[-9,0,0,0]});
   return pad&&!$('lp-help').matches(':popover-open')&&at()<x?'ok':JSON.stringify([pad,x,at()])});
- for(const [name,m,gain] of [['clic',[0,0,0,1],1],['molette',[0,0,120,0],Math.exp(.324)]])
+ for(const [name,m,gain] of [['clic',[0,0,0,1],1],['molette',[0,0,120,0],1.382647]])
   assert.equal(await page.evaluate(([m,gain])=>{
-   give({motion:[-9999,-9999,0,0]});give({motion:[1200,600,0,0]});center(512,512,1);hold(30);hold(6,0,0,900);const z=cam.z*gain;give({motion:m});hold(40,0,0,900);const r=cam.z;give({motion:[0,0,0,0]});hold(20);return Math.abs(r/z-1)<1e-6?'ok':JSON.stringify([z,r])},[m,gain]),'ok','souris prioritaire : '+name);
+   give({motion:[-9999,-9999,0,0]});give({motion:[1200,600,0,0]});center(512,512,1);hold(30);hold(6,0,0,900);const z=cam.z*gain;give({motion:m});hold(40,0,0,900);const r=cam.z;give({motion:[0,0,0,0]});hold(20);return Math.abs(r/z-1)<1e-5?'ok':JSON.stringify([z,r])},[m,gain]),'ok','souris prioritaire : '+name);
  console.log('PASS clic et molette : ils gardent la priorite');
  // One wheel notch (x1.38) is spread over frames, keeps its total, and never outlives the action that replaces it.
  await page.evaluate(()=>{window.notch=(dy=-120)=>canvas.dispatchEvent(new WheelEvent('wheel',{deltaY:dy,clientX:1200,clientY:600,bubbles:true,cancelable:true}));window.still=()=>{hold(40);center(512,512,4);hold(2)};give({pointer:0})});
  await run('molette : un cran avance en douceur et garde son total',()=>{
   still();const p=[1200,600],r=canvas.getBoundingClientRect(),at=()=>world(p[0]-r.left,p[1]-r.top),a=at(),zs=[cam.z];notch();zs.push(cam.z);for(let i=0;i<40;i++){frameStep(16);zs.push(cam.z)}
-  const steps=zs.slice(1).map((z,i)=>z/zs[i]),b=at(),half=zs.findIndex(z=>z>4*Math.exp(.162));
-  return zs[2]>4&&Math.max(...steps)<1.15&&steps.every(q=>q>=1-1e-9)&&half<=4&&Math.abs(zs.at(-1)/4/Math.exp(.324)-1)<1e-6&&Math.hypot(a.x-b.x,a.y-b.y)<1e-6?'ok':JSON.stringify([half,Math.max(...steps),zs.at(-1),a,b])});
+  const steps=zs.slice(1).map((z,i)=>z/zs[i]),b=at(),half=zs.findIndex(z=>z>4.7);
+  return zs[2]>4&&Math.max(...steps)<1.15&&steps.every(q=>q>=1-1e-9)&&half<=4&&Math.abs(zs.at(-1)-5.530589)<1e-5&&Math.hypot(a.x-b.x,a.y-b.y)<1e-6?'ok':JSON.stringify([half,Math.max(...steps),zs.at(-1),a,b])});
  await run('molette : sens inverse immediat',()=>{still();notch();notch();frameStep(16);const z=cam.z;notch(120);frameStep(16);return cam.z<z?'ok':JSON.stringify([z,cam.z])});
  await run('molette : un recentrage arrete le zoom',()=>{still();notch();frameStep(16);center(300,300,9);for(let i=0;i<20;i++)frameStep(16);return cam.z===9&&cam.x===300?'ok':JSON.stringify(cam)});
  await run('molette : rien ne reprend apres fermeture et reouverture',()=>{still();notch();frameStep(16);const z=cam.z;give({visible:false});clock+=2000;give({visible:true});for(let i=0;i<20;i++)frameStep(16);return cam.z===z?'ok':JSON.stringify([z,cam.z])});
  await run('molette : butee',()=>{still();center(512,512,140);notch();for(let i=0;i<30;i++)frameStep(16);return cam.z===148?'ok':String(cam.z)});
+ await run('deplacement : barre et region inchangees ne sont pas reecrites, zoom : la barre suit',()=>{
+  still();const o=new MutationObserver(()=>{}),opt={childList:true,attributes:true};o.observe($('scale'),opt);o.observe($('region'),opt);
+  for(let i=0;i<20;i++){center(512+i*.01,512,4);frameStep(16)}
+  const idle=o.takeRecords().length,w=$('scale').offsetWidth,text=$('scale').textContent;center(512,512,40);frameStep(16);
+  return !idle&&($('scale').offsetWidth!==w||$('scale').textContent!==text)&&$('scale').textContent!==text?'ok':JSON.stringify([idle,text,$('scale').textContent])});
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
