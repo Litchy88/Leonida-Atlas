@@ -11,3 +11,4 @@ Une ligne par décision : date, choix, raison.
 - 2026-12-22 : ne reprendre aucun code des mods GPL-3.0 ou sans licence (détail dans `docs/REFERENCES.md`), car Atlas est sous MIT.
 - 2026-12-22 : exporter tournées, journal et touches, mais pas fenêtre, luminosité ni manette, propres à chaque PC.
 - 2026-12-22 : reprendre la souris après une perte et la rendre à la fermeture, car les journaux de deux machines confirment la cause.
+- 2026-12-22 : étaler chaque cran de molette sur quelques images, car le zoom immédiat sautait de 38 % en une image.

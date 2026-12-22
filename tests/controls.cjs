@@ -12,8 +12,8 @@ for(const size of [1,1.45,2]){
 }
 const handler=bridge.match(/canvas.addEventListener\('wheel',([\s\S]*?)\,\{capture:true,passive:false\}\);/)[1];
 for(const [z,deltaY,expected] of [[148,-120,0],[.43,120,0],[148,120,1],[.43,-120,1],[5,120,1]]){
- let paints=0,zooms=0;
- vm.runInNewContext('('+handler+')',{cam:{z},visibleApp:true,gesture:false,virtual:false,local:()=>({x:1,y:1}),clamp,follow:false,quickZoom:()=>paints++,zoom:()=>zooms++})({deltaY,preventDefault(){},stopImmediatePropagation(){}});
- assert.equal(paints,expected);assert.equal(zooms,expected);
+ let zooms=0;
+ vm.runInNewContext('('+handler+')',{cam:{z},visibleApp:true,gesture:false,virtual:false,local:()=>({x:1,y:1}),clamp,follow:false,glideZoom:()=>zooms++})({deltaY,preventDefault(){},stopImmediatePropagation(){}});
+ assert.equal(zooms,expected);
 }
 console.log('marker persistence, radii, wheel limits PASS');

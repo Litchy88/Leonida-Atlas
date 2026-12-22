@@ -1,5 +1,9 @@
 # Historique
 
+## 1.1.1-rc.1 • Test privé
+
+- Molette : chaque cran zoome sur plusieurs images au lieu d'un saut de 38 % en une seule. Le total par cran ne change pas. Avec l'option Windows qui réduit les animations, le zoom reste immédiat.
+
 ## 1.1.0 • 22 décembre 2026
 
 - Progression : un lieu ou une catégorie inconnus de cette version sont ignorés, le reste est conservé. Avant, toute la sauvegarde était rejetée puis écrasée. Une sauvegarde illisible ou incomplète est copiée sous un nom terminé par `.secours` dans le stockage local.

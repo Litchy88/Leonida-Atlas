@@ -1199,7 +1199,7 @@ const pad=(()=>{
   const n=el('lp-health');
   const device=webIndex>=0?'WebView2':['aucune donnée','VISE SDL3','SDL3 direct','XInput','DualSense USB / DI'][via]||'attente';
   const state=['Fenêtre inactive','Masque XInput absent','Attente du script',device,'Action lue par le jeu · ferme Atlas','Erreur de contrôle VISE','Navigation suspendue · utilise la souris ou F8','Protection VISE incomplète · relâche la manette et ferme avec F8'][gate]||'Initialisation';
-  const text='Atlas 1.1.0 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
+  const text='Atlas 1.1.1-rc.1 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
   const status=['Filtre standard','SDL indisponible · vérifier VODKA','Lecture USB indisponible','Filtre SDL appliqué · à vérifier en jeu','Filtre SDL refusé','Restauration SDL en attente','Aucune manette SDL · vérifier le mode SDL de VODKA','Modèle USB absent de SDL','Plusieurs DualSense identiques · filtre suspendu','Ouverture SDL refusée','DualSense non ouverte par le jeu via SDL','Liste SDL indisponible · vérifier VODKA','Entrée encore visible dans SDL · ferme avec F8'][shield]||'';
   const feedback=score?'VISE · '+(score-1)+'/8 demandes acceptées':'';
   if(n)n.textContent=pref().mode==='off'?'Navigation manette désactivée':text+' · '+status+(feedback?' · '+feedback:'');
@@ -1836,8 +1836,23 @@ function attach(rows){
  const oldCenter=center;center=(...a)=>{if(follow){follow=false;drawStatus()}oldCenter(...a)};
  const stop=()=>{follow=false;drawStatus()};
  canvas.addEventListener('pointerdown',stop);canvas.addEventListener('pointerup',drawStatus);
- // Apply zoom to the camera immediately. Atlas redraw() already merges paints
- // per frame. Never queue wheel input across hide/reopen or a pointer-down.
+ // Spread each notch over a few frames, starting with the next one. Anything else
+ // that moves the camera, a pointer-down or hide/reopen drops what is left.
+ let glide=0,glideX=0,glideY=0,glideAt=0,glideFrame=0,glideCam='';
+ const camKey=()=>cam.x+','+cam.y+','+cam.z,calm=matchMedia('(prefers-reduced-motion: reduce)');
+ function glideStep(){
+  const now=performance.now(),dt=now-glideAt;glideFrame=0;glideAt=now;
+  if(!visibleApp||gesture||dt>250||camKey()!==glideCam){glide=0;return}
+  const step=calm.matches||Math.abs(glide)<.004?glide:glide*(1-Math.exp(-Math.min(dt,40)/45));
+  glide-=step;quickZoom();zoom(Math.exp(step),glideX,glideY);
+  if((glide>0&&cam.z>=148)||(glide<0&&cam.z<=.43))glide=0;
+  glideCam=camKey();if(glide)glideFrame=requestAnimationFrame(glideStep)
+ }
+ function glideZoom(delta,x,y){
+  if(!glideFrame||camKey()!==glideCam||glide*delta<0)glide=0;
+  glide+=delta;glideX=x;glideY=y;glideCam=camKey();
+  if(!glideFrame){glideAt=performance.now();glideFrame=requestAnimationFrame(glideStep)}
+ }
  canvas.addEventListener('wheel',e=>{
   if(!visibleApp||gesture||(virtual&&e.isTrusted))return;
   e.preventDefault();e.stopImmediatePropagation();
@@ -1845,7 +1860,7 @@ function attach(rows){
   if(!Number.isFinite(delta)||!delta)return;
   if((delta>0&&cam.z>=148)||(delta<0&&cam.z<=.43))return;
   const wasFollowing=follow;
-  follow=false;quickZoom();zoom(Math.exp(delta),x,y);
+  follow=false;glideZoom(delta,x,y);
   if(wasFollowing)drawStatus()
  },{capture:true,passive:false});
  const panel=el('panelMain');

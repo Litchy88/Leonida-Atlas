@@ -1,3 +1,7 @@
+# 1.1.1-rc.1 • 22 décembre 2026 (branche `zoom-molette`, non publiée)
+
+Retour du testeur externe sur la 1.1.0 : souris presque parfaite, zoom et dézoom encore imparfaits. Il est indisponible ; on ignore s'il parle de la molette ou de la manette. Seul défaut prouvé et corrigé : le saut de la molette (`glideZoom` dans `bridge.js`, test dans `padhold.cjs`). Mesuré dans Chrome, 2560x1440 : 9 images dessinées pour 8 crans avant, 76 à 133 après, avec 1 à 3 images de 25 à 40 ms sur les premiers essais. Pas encore essayé en jeu.
+
 # 1.1.0 • 22 décembre 2026
 
 Publiée sur GitHub, étiquette `v1.1.0`. Le README public de la 1.0.0 (Discord, captures) a été écrasé par celui du paquet privé dans cette étiquette, puis rétabli sur `main`. Toujours partir du README de `main`.

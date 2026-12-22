@@ -1,4 +1,4 @@
--- Leonida Atlas 1.1.0. The HTML application is the only map renderer.
+-- Leonida Atlas 1.1.1-rc.1. The HTML application is the only map renderer.
 local I,G,U=vise.input,vise.gameui,vise.ui
 local P=G and G.phone
 local E=vise.events
@@ -735,4 +735,4 @@ if U then U.on_hud(function()
  U.draw_rect(x,y,440,44,.04,.05,.09,.96,8)
  U.draw_text(x+12,y+11,msg,.65,.73,.77,1)
 end)end
-log("1.1.0 · WebView2 · F8")
+log("1.1.1-rc.1 · WebView2 · F8")
