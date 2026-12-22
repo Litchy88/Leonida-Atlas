@@ -98,8 +98,9 @@ static void wakeWeb(void){
  // WM_NULL only wakes our own message pump. Polling still works during startup.
  if(id)PostThreadMessageW(id,0,0,0);
 }
+// -1: the game was not in front. Nothing was tried, so keep waiting for it.
 static I retryWarm(I status,U tries){
- return tries<3&&(status==-1||status==-4||status==-9||status==-11);
+ return status==-1||(tries<3&&(status==-4||status==-9||status==-11));
 }
 static _Atomic Q beat;
 static H game;
@@ -604,7 +605,8 @@ static void event(void *ctx,vise_str_view_t name,vise_str_view_t s){
    beat=GetTickCount64();
    // Only retry transient failures on the existing idle heartbeat.
    if(!busy&&!visible&&retryWarm(state,warmRetries)){
-    ++warmRetries;begin(0);
+    if(state!=-1)++warmRetries;
+    begin(0);
    }
   }
   else if(s.data[0]=='f'){visible=0;state=0;wakeWeb();}
@@ -683,7 +685,7 @@ static int atlasHostOK(const vise_host_api_v1 *host){
 VISE_PLUGIN_EXPORT vise_status_t vise_plugin_init(const vise_host_api_v1 *host,vise_plugin_info_v1 *info){
  if(!info||!atlasHostOK(host))return VISE_ERR_ABI_MISMATCH;
  info->size=sizeof(*info); info->abi_major=VISE_ABI_MAJOR;info->abi_minor=AtlasMinMinor;
- info->name=SV("Leonida Web");info->version=SV("1.1.1-rc.1");info->author=SV("Leonida Atlas");
+ info->name=SV("Leonida Web");info->version=SV("1.1.1-rc.2");info->author=SV("Leonida Atlas");
  if(host->register_tick)host->register_tick(host->ctx,tick,0,&ticking);
  return host->subscribe_event(host->ctx,SV("atlas.web.request"),event,(void*)host,&subscription);
 }

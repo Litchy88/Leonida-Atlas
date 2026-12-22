@@ -22,7 +22,7 @@ I ClientToScreen(H window,void*p){(void)window;((I*)p)[0]-=1920;return 1;}
 I GetClipCursor(Rect*r){*r=testClip;return 1;}
 I ClipCursor(const Rect*r){testClip=r?*r:(Rect){-1920,0,1920,1080};return 1;}
 int main(void){
- for(int i=0;i<5;i++){if(retryWarm(-1,i)!=(i<3)||retryWarm(-4,i)!=(i<3)||retryWarm(-9,i)!=(i<3)||retryWarm(-3,i)||retryWarm(0,i)||retryWarm(2,i))return 98;}
+ for(int i=0;i<5;i++){if(!retryWarm(-1,i)||retryWarm(-4,i)!=(i<3)||retryWarm(-9,i)!=(i<3)||retryWarm(-3,i)||retryWarm(0,i)||retryWarm(2,i))return 98;}
  if(padBits(0x1000)!=1||padBits(0x2000)!=2||padBits(0x4000)!=4||padBits(0x8000)!=8||padBits(0x80)!=256||padBits(0xf)!=240||padBits(768)!=1536)return 81;
  message(L"G0");if(padEnabled)return 82;message(L"G1");if(!padEnabled)return 83;
  message(L"K117118000122123018");if(modeKey!=122||exitKey!=123||bindings.n!=21||bindings.data[20]!=34)return 70;

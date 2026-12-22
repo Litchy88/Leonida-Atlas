@@ -1,5 +1,9 @@
 # Historique
 
+## 1.1.1-rc.2 • Test privé
+
+- Premier F8 : si le jeu n'était pas au premier plan pendant son chargement, Atlas abandonnait son préchargement après environ 6 secondes et la première ouverture prenait 1 à 2 secondes. Il attend maintenant le retour au jeu.
+
 ## 1.1.1-rc.1 • Test privé
 
 - Molette : chaque cran zoome sur plusieurs images au lieu d'un saut de 38 % en une seule. Le total par cran ne change pas. Avec l'option Windows qui réduit les animations, le zoom reste immédiat.
