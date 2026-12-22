@@ -1,5 +1,7 @@
 # 1.1.0 • 22 décembre 2026
 
+Publiée sur GitHub, étiquette `v1.1.0`. Le README public de la 1.0.0 (Discord, captures) a été écrasé par celui du paquet privé dans cette étiquette, puis rétabli sur `main`. Toujours partir du README de `main`.
+
 Code de la rc.2 (asi 33ba4706) renuméroté 1.1.0. Notes : `NOTES-1.1.0.md`. Non revérifiés en jeu : tournées, GPS, manette Xbox, VISE autre que 0.9.1. Base : sources 1.1.0-rc.1 (commit d'import `deb2084`). Recompilée sans changement, elle donne le binaire livré à l'horodatage près.
 
 - **Fait** : quatre mesures dans vise.log à la fermeture (`Souris perdue`, `reprise`, `dernier mouvement`, `fermeture`), en ms depuis la demande d'ouverture. Fichiers : `mouse.h`, `web.c`, `mouse_test.c`.

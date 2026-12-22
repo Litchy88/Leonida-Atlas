@@ -1,83 +1,246 @@
-# Leonida Atlas
+# 🌴 Leonida Atlas — v1.1.0
 
-**An interactive in-game map for GTA VI single-player on Windows x64.** Open Atlas from the in-game phone or press **F8**. Browse places, plan tours and choose which stops to send to the game's GPS. The interface is available in English and French.
+[![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/nSXJh7j5D)
 
-## Version 1.1.0 · Windows x64
+**An interactive in-game map and progression companion for GTA VI, powered by VODKA, VISE and WebView2.**
 
-[Installation en français](INSTALLATION.txt) · [English instructions](INSTALL-EN.txt) · [Test status and limitations](PROJECT_STATE.md) · [Changes](CHANGELOG.md)
+Leonida Atlas is designed to provide a modern, immersive and customizable way to explore Leonida, discover collectibles, organize routes and track your progress toward 100% completion.
 
-Use **Leonida-Atlas-1.1.0-Windows-x64.zip** for installation. The source archive contains the map interface, plugin source, scripts and tests. The photos and WebView2 loader are separate runtime assets supplied in the full package. There is no separate Atlas executable.
+The application runs directly alongside the game, without requiring a separate application to be launched manually.
 
-Checked in game on VODKA 0.9.0 with VISE 0.9.1, keyboard, mouse and a DualSense over USB. Tours, GPS and Xbox controllers have not been rechecked in game for this version. Upgrading from 1.0.0: see [NOTICE-Atlas.txt](NOTICE-Atlas.txt).
+## ✨ Features
 
-## What you can do
+### 🗺️ Interactive Map
 
-- Search places, filter the map, save favorites and add private markers.
-- Mark a point in Atlas or send it to the game's GPS.
-- Prepare and resume tours. Confirm stops yourself, skip one or pause the tour.
-- Adjust the floating window, opacity, HDR/SDR brightness and tour tracker.
-- Keep a personal checklist and follow the story with spoiler protection.
+- Modern interface inspired by the atmosphere of Leonida.
+- Thousands of locations, points of interest and collectibles.
+- Images and detailed location information.
+- Interactive markers, categories and filters.
+- Search functionality.
+- Smooth map navigation and zoom.
+- Customizable floating window.
+- Adjustable opacity, position and size.
 
-Progress is local and manual. **Import** restores an Atlas export. A GTA save does not populate the checklist. Community counts and translated mission titles may differ from the game.
+### 📊 Progression Tracking
 
-## Requirements
+- Manual completion tracking toward 100%.
+- Mission journal with spoiler protection.
+- Hide or restore completed locations.
+- Automatic saving of Atlas progression.
+- Import and export your Atlas progression, including routes, journal and shortcuts.
+- Confirmation before destructive actions.
 
-- Windows x64 with a working single-player setup. Tested with **VODKA 0.9.0** and **VISE 0.9.1**, designed for VODKA 0.8.0 and later, with `vise-luau.asi`.
-- [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) for Windows x64. Atlas uses WebView2 inside the game. No separate Atlas program needs to run.
+### 📍 GPS & Route Planner
 
-The game, launcher, VISE and WebView2 Runtime are separate downloads.
+- Send destinations directly to the in-game GPS.
+- Select locations on Atlas without modifying the in-game GPS.
+- Create custom routes with multiple destinations.
+- Save, pause and resume routes.
+- Validate or skip destinations.
+- Customizable route tracking overlay.
+- Compact tracking mode.
+- Distance and progression indicators.
 
-## Installation
+### 📱 In-Game Integration
 
-1. If upgrading, export your Atlas progress. Close the game and VODKA. Back up your Atlas files, `scripts\.data` and `%LOCALAPPDATA%\LeonidaAtlasInGame` outside the launcher folder.
-2. Extract the ZIP to a temporary folder. Merge **plugins** and **scripts** into the folder containing **vodka.exe**. Replace only Atlas files. Keep **Documentation** and its **source** folder outside the game.
-3. Check the paths below. The plugin and Luau script in bold must come from the same release.
+- Open Atlas directly from the in-game phone.
+- Open or close Atlas using F8.
+- WebView2 integration.
+- Background preloading to reduce opening times.
+- No separate executable to launch manually.
+- Keyboard and mouse input protection while interacting with Atlas.
 
-   - **`plugins\LeonidaWeb.asi`**
-   - `plugins\Leonida\Atlas.html`, `WebView2Loader.dll` and `images\` in the same folder
-   - **`scripts\leonida_atlas.luau`**
-   - `scripts\atlas\` and `scripts\lib\atlas_radar0.luau` through `atlas_radar4.luau`
+### 🎮 Controller Support
 
-4. Refresh **Mods** in VODKA. Enable VISE, **vise-luau.asi**, **LeonidaWeb.asi** and **leonida_atlas.luau**. Keep one copy of each Atlas entry.
-5. Start a game and press **F8** or open **Leonida Atlas** on the phone. Click the **HDR / SDR / Auto** percentage to choose **English** or **Français**. Automatic mode follows English WebView2 locales and defaults to French otherwise.
+- Optional PlayStation and Xbox controller support.
+- Automatic input detection.
+- Keyboard and mouse remain the primary input method.
+- Controller navigation, map movement and zoom.
+- Designed to prevent unintended gameplay actions while using Atlas.
 
-## Controls
+### 🖥️ Responsive Interface
 
-| Action | Default |
-| --- | --- |
-| Open or close Atlas | F8 or the phone icon to open |
-| Confirm / skip a tour stop | F1 / F2 (F11 with vise-mnk loaded) |
-| Pause or resume a tour | F3 |
-| Emergency close | F12 |
-| Move pointer / pan map or scroll menus | Left stick / right stick |
-| Confirm / back | Cross / Circle or A / B |
-| Close Atlas | Hold Circle or B for 0.7 seconds |
-| Zoom / scroll panels | Triggers / shoulder buttons |
+Leonida Atlas now includes a dynamic display system designed to adapt to different resolutions, aspect ratios and Windows scaling settings.
 
-Keyboard and mouse have priority. Release the sticks, triggers and buttons before switching back to the controller. Check custom shortcuts after upgrading. Explicit keyboard bindings are retained. The default switches to F11 when the loaded module is named `vise-mnk.asi`. An explicit F2 binding may still toggle camera lock. Text entry requires a keyboard.
+Supported display configurations include:
 
-## Display
+- HD — 1280 × 720
+- Full HD — 1920 × 1080
+- QHD — 2560 × 1440
+- 4K — 3840 × 2160
+- Ultrawide — 2560 × 1080 / 3440 × 1440
+- Super Ultrawide — 5120 × 1440
+- Custom window dimensions
+- 16:9, 16:10, 21:9, 32:9 and 4:3 aspect ratios
 
-Open **HDR / SDR / Auto → Window, HDR and opacity** to find **Display**. Automatic scaling follows the available space. Turn it off to choose 75–200%. Reset restores automatic mode and the 100% manual value. Use the window presets or double-click the handle to switch between full and floating layouts. The map zoom and the tour tracker's own size setting remain separate.
+Display settings include automatic interface scaling and manual scaling from 75% to 200%, independently of the geographical map zoom.
 
-In the standalone interface, open `plugins/Leonida/Atlas.html` next to its images folder in a recent Chromium browser. Use the settings gear for display preferences. Game integration requires the plugin. Browser storage and the in-game WebView profile are separate.
+### 🌐 Languages
 
-## Uninstall
+- English
+- French
 
-Close the game and launcher. Remove only `plugins/LeonidaWeb.asi`, `plugins/Leonida/`, `scripts/leonida_atlas.luau`, `scripts/atlas/` and the five `scripts/lib/atlas_radar0.luau` through `atlas_radar4.luau` files. Keep `scripts/.data` and the WebView2 profile for reinstalls. Restore your backup for a rollback. Leave other mods and shared runtimes in place.
+The language can be changed directly from the application settings without restarting the game.
 
-## Troubleshooting
+## 📋 Requirements
 
-- **File conflict** — Check `plugins\.disabled` and `scripts\.disabled`. Move duplicate Atlas files to your external backup and refresh Mods. Leave other mods intact.
-- **No map** — Check both enabled Atlas entries, the WebView2 Runtime and the file paths. The matching HTML file and loader must be in `plugins\Leonida`. An older desktop copy is no longer loaded.
-- **Input conflicts** — If VODKA handles mouse and keyboard, try disabling `vise-mnk.asi` while keeping `vise-luau.asi` enabled. If the character reacts, release all controls and close Atlas with F8. Test in a safe area. Controller isolation depends on the input backend.
-- **Tracker missing** — Enable the in-game tracker during an active tour. To move it, enable its Atlas preview and unlock it. When VISE drawing is unavailable, the fallback overlay may look slightly different or be absent from game-only capture. Try borderless mode.
-- **Reporting a bug** — Include the mod, VISE and VODKA versions, input device, action and approximate time. Share relevant `[Atlas Web]` lines from `vise.log` after removing personal paths.
+| Component | Version |
+|---|---|
+| Operating system | Windows x64 |
+| VODKA | 0.8.0 or later (tested in game with 0.9.0) |
+| VISE | 0.9.1 (tested in game) |
+| Microsoft Edge WebView2 Runtime | Required |
 
-## Source and credits
+Other versions may work but are not officially validated.
 
-The source package includes the plugin sources in `Documentation/source`. Build with Python 3 and Zig 0.13 using `python build.py` from that folder. The output goes to `plugins/LeonidaWeb.asi`. See [the build and test instructions](BUILD.md). The shipped Luau script is in `scripts`.
+## 📥 Installation
 
-Thanks to [ShikoMT](https://github.com/ShikoMT/leonida-map-gtavi), [VISE](https://github.com/letilav0/VISE) and their contributors. Map data adapted from [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) and [GTADB](https://github.com/rolux/gtadb.org) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with additional guide material from [Jean Ropke](https://jeanropke.github.io/GTAVIMap/). Changes include translation, merging, filtering and coordinate conversion.
+1. Download the latest Windows x64 release from the GitHub Releases section.
+2. Make sure VODKA, VISE and Microsoft Edge WebView2 Runtime are installed.
+3. Close the game and VODKA completely.
+4. Extract the Leonida Atlas archive.
+5. Copy the `plugins` and `scripts` folders into your main VODKA directory, next to `vodka.exe`.
+6. Accept file replacement if updating an existing Atlas installation.
+7. Launch the game.
+8. Press F8 or open Leonida Atlas from the in-game phone.
 
-Independent fan project. Rockstar Games and Take-Two are not affiliated with this project. Game images and trademarks belong to their respective owners. See `Documentation/CREDITS.txt` and the bundled license files for attribution and third-party terms.
+**Do not place the entire Leonida Atlas folder inside the VODKA mods directory.**
+
+Back up your existing Atlas progression before updating.
+
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| F8 | Open / close Leonida Atlas |
+| F1 | Validate the current route destination |
+| F2 | Skip the current route destination |
+| F3 | Additional route action |
+| F11 | Alternative skip shortcut when a VISE keyboard module conflict is detected |
+
+Some shortcuts may depend on your configuration or other installed mods.
+
+## ⚡ Performance & Stability
+
+Version 1.1.0 focuses on reliability:
+
+- Atlas recovers the mouse when VODKA takes it back, and returns it properly on closing.
+- Controller zoom and movement no longer stop when the mouse moves.
+- Typing in Atlas is hidden from the game when VISE's ViceHook bridge is available.
+- F8 no longer changes VODKA's vehicle camera setting.
+- Unknown places no longer wipe saved progression. Unreadable saves are copied first.
+- If the map page stops, press F8 to reopen it.
+
+See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.0.md).
+
+Version 1.0.0 brings together numerous improvements developed throughout the private testing phase:
+
+- Improved WebView2 initialization and preloading.
+- Reduced interface opening latency.
+- Optimized map rendering and navigation.
+- Improved mouse capture and input restoration.
+- Improved keyboard and controller coexistence.
+- Better route tracking overlay compatibility.
+- Improved GPS destination handling.
+- Persistent progression and route settings.
+- Responsive layout and DPI handling.
+- Reduced unnecessary interface updates.
+
+## 🧪 Testing
+
+The release has undergone several automated and simulated validation procedures:
+
+- 10 browser test suites covering display sizes, controls, saves and languages.
+- 28 Luau integration scenarios.
+- 9 native component tests.
+
+Version 1.1.0 release candidates were played on the developer's PC using VODKA 0.9.0 and VISE 0.9.1, with 90 openings in the last session. Routes, GPS and Xbox controllers were not rechecked in game for this version.
+
+Automated tests do not replace real gameplay testing. Additional community feedback is welcome, particularly from users with different hardware and display configurations.
+
+## ⚠️ Known Limitations
+
+- Compatibility with every third-party mod cannot be guaranteed.
+- Controller behavior may vary depending on the device and input configuration.
+- Frame generation and external overlay configurations may affect certain behaviors.
+- Initial opening times may vary depending on the system.
+- Some location information may be incomplete or require corrections.
+- Opening and closing Atlas many times in a row can cause short stutters.
+- Atlas progression is tracked manually.
+
+Leonida Atlas does not automatically import or modify your GTA VI story progression.
+
+## 💬 Join our Discord Community
+
+Join the Leonida Atlas community on [Discord](https://discord.gg/nSXJh7j5D)!
+
+- 📢 Latest updates and announcements
+- 🐛 Bug reports and technical support
+- 💡 Feature requests and suggestions
+- 🚀 Development progress
+- 🤝 Community discussions
+
+**Help shape the future of Leonida Atlas!**
+
+## 🐛 Bug Reports
+
+If you encounter an issue, please open a GitHub Issue and include:
+
+- Your VODKA version.
+- Your VISE version.
+- Your Leonida Atlas version.
+- Your CPU and GPU.
+- Your screen resolution and Windows scaling.
+- Your input device.
+- Other installed mods.
+- A description of the issue and steps to reproduce it.
+- `vise.log` and `launcher.log`.
+- Screenshots or a video, if possible.
+
+Please remove personal information from your logs before uploading them.
+
+Detailed reports help identify issues and avoid unnecessary experimental updates.
+
+## 🗑️ Uninstallation
+
+Close VODKA and remove the Leonida Atlas-specific plugin, scripts and resource folders.
+
+Refer to the included installation documentation for the complete list of files.
+
+Do not delete the entire VODKA `plugins` or `scripts` directory, as other mods and VISE components may depend on them.
+
+## 🤝 Credits
+
+- **Litchy** — Leonida Atlas project, design and development.
+- **ShikoMT** — Original map integration work and permission to reuse his code.
+- **VODKA developers** — Runtime and game compatibility.
+- **VISE developers** — Modding framework and native integration.
+- **Microsoft** — WebView2 technology.
+- **Community testers** — Feedback, bug reports and compatibility testing.
+
+Third-party components remain subject to their respective licenses and ownership.
+
+## 📜 Disclaimer
+
+Leonida Atlas is an unofficial, community-created project.
+
+It is not affiliated with, endorsed by or sponsored by Rockstar Games or Take-Two Interactive.
+
+All respective trademarks, game assets and third-party resources belong to their respective owners.
+
+This project is intended for single-player use.
+
+## ❤️ Support
+
+Leonida Atlas is a passion project created to make exploring Leonida more enjoyable.
+
+If you enjoy the project, consider leaving a ⭐ on the repository and sharing your feedback.
+
+Thank you to everyone who helped test and improve Leonida Atlas.
+
+**Enjoy exploring Leonida! 🌴**
+<img width="2557" height="1434" alt="Capture d&#39;écran 2026-12-21 110816" src="https://github.com/user-attachments/assets/8e6e99e0-d2ea-4230-9c61-62769d2cca0a" />
+
+<img width="2545" height="1439" alt="Capture d&#39;écran 2026-12-21 110804" src="https://github.com/user-attachments/assets/7b8cf49c-c7e4-4179-991e-2d0241a3e3fe" />
+
+<img width="2551" height="1424" alt="Capture d&#39;écran 2026-12-21 110751" src="https://github.com/user-attachments/assets/4c969ad2-ee3d-4d0e-a91e-443dfc685a2f" />
