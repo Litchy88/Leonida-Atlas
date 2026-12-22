@@ -1,6 +1,10 @@
-# 1.1.1-rc.2 • 22 décembre 2026 (branche `zoom-molette`, non publiée)
+# 1.1.1 • 22 décembre 2026 (branche `zoom-molette`, non publiée)
 
-Essai en jeu de la rc.1 par Litchy : zoom jugé fluide, 41 ouvertures, aucune erreur, souris toujours rendue. Première ouverture à froid (1219 ms), les suivantes de 47 à 156 ms. Cause dans le code : `retryWarm` comptait les refus « jeu pas au premier plan » parmi ses 3 essais. Que le jeu était en arrière-plan ce jour-là n'est pas prouvé par le journal. rc.2 pas encore essayée en jeu.
+Code de la rc.2 renuméroté. Notes : `NOTES-1.1.1.md`. Essai en jeu de la rc.2 par Litchy (asi 65ddf750) : 6 ouvertures, aucun démarrage à froid, première à 125 ms, aucune erreur. Non revérifiés en jeu : tournées, GPS, manette Xbox, VISE autre que 0.9.1.
+
+# 1.1.1-rc.2 • 22 décembre 2026
+
+Essai en jeu de la rc.1 par Litchy : zoom jugé fluide, 41 ouvertures, aucune erreur, souris toujours rendue. Première ouverture à froid (1219 ms), les suivantes de 47 à 156 ms. Cause dans le code : `retryWarm` comptait les refus « jeu pas au premier plan » parmi ses 3 essais. Que le jeu était en arrière-plan ce jour-là n'est pas prouvé par le journal.
 
 # 1.1.1-rc.1 • 22 décembre 2026 (branche `zoom-molette`, non publiée)
 

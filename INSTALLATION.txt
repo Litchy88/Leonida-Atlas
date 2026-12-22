@@ -1,5 +1,5 @@
-LEONIDA ATLAS 1.1.0  •  MOD COMPLET
-Nouveautés et limites connues : NOTES-1.1.0.md.
+LEONIDA ATLAS 1.1.1  •  MOD COMPLET
+Nouveautés et limites connues : NOTES-1.1.1.md.
 Projet indépendant pour le jeu en solo sous Windows x64.
 
 LANGUE / LANGUAGE

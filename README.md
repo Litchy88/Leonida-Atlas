@@ -1,4 +1,4 @@
-# 🌴 Leonida Atlas — v1.1.0
+# 🌴 Leonida Atlas — v1.1.1
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/nSXJh7j5D)
 
@@ -122,6 +122,12 @@ Some shortcuts may depend on your configuration or other installed mods.
 
 ## ⚡ Performance & Stability
 
+Version 1.1.1 makes the map smoother:
+
+- The mouse wheel zooms progressively instead of jumping.
+- Zooming and moving need less work per frame, with mouse or controller.
+- The first F8 stays fast even if you switch windows while the game loads.
+
 Version 1.1.0 focuses on reliability:
 
 - Atlas recovers the mouse when VODKA takes it back, and returns it properly on closing.
@@ -131,7 +137,7 @@ Version 1.1.0 focuses on reliability:
 - Unknown places no longer wipe saved progression. Unreadable saves are copied first.
 - If the map page stops, press F8 to reopen it.
 
-See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.0.md).
+See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.1.md).
 
 Version 1.0.0 brings together numerous improvements developed throughout the private testing phase:
 
@@ -154,7 +160,7 @@ The release has undergone several automated and simulated validation procedures:
 - 28 Luau integration scenarios.
 - 9 native component tests.
 
-Version 1.1.0 release candidates were played on the developer's PC using VODKA 0.9.0 and VISE 0.9.1, with 90 openings in the last session. Routes, GPS and Xbox controllers were not rechecked in game for this version.
+Version 1.1.1 release candidates were played on the developer's PC using VODKA 0.9.0 and VISE 0.9.1, with 47 openings over two sessions. Routes, GPS and Xbox controllers were not rechecked in game for this version.
 
 Automated tests do not replace real gameplay testing. Additional community feedback is welcome, particularly from users with different hardware and display configurations.
 
