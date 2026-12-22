@@ -1,4 +1,4 @@
-LEONIDA ATLAS 1.0.0  •  GUIDE DU MOD
+LEONIDA ATLAS 1.1.0  •  GUIDE DU MOD
 
 FERMER ET FAIRE DÉFILER
 Rond ou B revient en arrière. Maintenir 0,7 s ferme Atlas directement.
@@ -8,8 +8,8 @@ Le stick droit fait défiler le menu ouvert, même hors de la liste déroulante.
 Sur la carte, survole le panneau ou la fiche pour défiler. L1 et R1 permettent
 aussi de monter et descendre. Hors des panneaux le stick droit déplace la carte.
 
-DUALSENSE USB • ESSAI 1.0.0
-Le test vise VODKA 0.8.0 ou 0.8.1 avec VISE 0.9.1. Utilise une seule DualSense.
+DUALSENSE USB • ESSAI 1.1.0
+Testé avec VODKA 0.9.0 et VISE 0.9.1. Utilise une seule DualSense.
 Aucun changement des réglages de VODKA n’est nécessaire pour le premier essai.
 
 1. À pied, sans arme, hors mission et dans un endroit dégagé, ouvre Atlas

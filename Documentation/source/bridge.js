@@ -9,7 +9,13 @@ const send=s=>conn.postMessage(s), key='leonida.inGame.v1', el=id=>document.getE
 let cfg={radius:0,quiet:true,sound:true,chapter:-1,checked:[],brightness:{SDR:100,HDR:100,Auto:100}};
 let player=null,follow=true,target=null,screenMode='Auto',lastPacket='',lastGps=0,member=[],entries=[],indices=new Map(),guideFor=new Map();
 let busy=false,linked=false,established=false,cursor=0;
-try{established=!!localStorage.getItem('leonida.private.v2');cfg={...cfg,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
+try{
+ established=!!localStorage.getItem('leonida.private.v2');
+ const saved=localStorage.getItem(key);
+ try{cfg={...cfg,...JSON.parse(saved||'{}')}}
+ // The next store() overwrites the original, so keep what could not be read.
+ catch{localStorage.setItem(key+'.secours',saved)}
+}catch{}
 cfg.routes=Array.isArray(cfg.routes)?cfg.routes:[];
 const store=()=>{try{localStorage.setItem(key,JSON.stringify(cfg))}catch{pop('Stockage local indisponible')}};
 const button=(id,label,pic='')=>'<button id="la-'+id+'">'+(pic?icon(pic,16):'')+'<span>'+label+'</span></button>';
@@ -261,6 +267,38 @@ function bootTrip(){
 }
 const checkLine=(id,text,on)=>'<label class="la-check"><input type="checkbox" id="lt-'+id+'" '+(on?'checked':'')+'>'+text+'</label>';
 let preview=null,focusTrip=null,dragIndex=-1;
+// Tours, journal and shortcuts travel with the JSON export. Window, brightness
+// and pad settings belong to the machine and stay out.
+const plain=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const pick=(o,fn)=>Object.fromEntries(Object.entries(o).filter(([,v])=>plain(v)).map(([k,v])=>[k,fn(v,k)]));
+function readRoute(r){
+ const t=basic(),texts=a=>a.filter(s=>typeof s==='string');
+ for(const k of ['uid','label','run'])if(typeof r[k]==='string')t[k]=r[k].slice(0,70);
+ for(const k of ['steps','elapsed','level','a','b','hx','hy','alpha','started','end'])if(Number.isFinite(r[k]))t[k]=r[k];
+ for(const k of ['hud','photos','gps','near','sound','resume','ordered','finished'])if(typeof r[k]==='boolean')t[k]=r[k];
+ for(const k of ['ids','later','visited'])if(Array.isArray(r[k]))t[k]=texts(r[k]);
+ if(!levelNames[t.level])t.level=2;
+ if(typeof r.id==='string')t.id=r.id;
+ if(typeof r.collection==='string')t.collection=r.collection;
+ if(plain(r.extra))t.extra=pick(r.extra,(p,id)=>({id,via:true,x:+p.x,y:+p.y,name:String(p.name).slice(0,100)}));
+ for(const [id,p] of Object.entries(t.extra))if(!validXY(p))delete t.extra[id];
+ t.live=false;return t
+}
+window.atlasGame={
+ save:()=>({routes:cfg.routes,story:cfg.story,reading:cfg.reading,checked:cfg.checked,chapter:cfg.chapter,keys:cfg.keys}),
+ load(o){
+  if(!plain(o))return;
+  if(trip?.live)pauseTour();preview=target=trip=null;
+  if(Array.isArray(o.routes))cfg.routes=o.routes.filter(r=>plain(r)&&Array.isArray(r.ids)).map(readRoute);
+  if(plain(o.story))cfg.story=pick(o.story,run=>pick(run,m=>({ok:!!m.ok,...(typeof m.title==='string'&&{title:m.title})})));
+  if(plain(o.reading))cfg.reading=pick(o.reading,r=>({safe:r.safe!==false}));
+  if(Array.isArray(o.checked))cfg.checked=o.checked.filter(Number.isInteger);
+  if([-1,0,1,2,3,4,5].includes(o.chapter))cfg.chapter=o.chapter;
+  const used=Array.isArray(o.keys)?o.keys.filter(Boolean):[];
+  if(o.keys?.length===6&&new Set(used).size===used.length&&o.keys.every((k,i)=>k===0||(k===18&&i===5)||(Number.isInteger(k)&&k!==119&&((k>=112&&k<=123)||(k>=321&&k<=346)))))cfg.keys=o.keys;
+  initRoutes();publishKeys();badges()
+ }
+};
 const routes=()=>cfg.routes.filter(r=>r.run===S.run);
 const levelNames=['Libre','Exploration','Guidé','Complet'];
 const cardKeys=Array.from({length:18}).map((_,i)=>'card'+i);
@@ -654,8 +692,8 @@ function activateRow(){
 }
 function commandBox(){
  const options=[0,...Array.from({length:12},(_,i)=>112+i).filter(i=>i!==119),...Array.from({length:26},(_,i)=>321+i)];
- modal('Commandes','<div class="between"><b>Ouvrir ou fermer Atlas</b><b class="mint">F8 · fixe</b></div>'+commands.map((n,i)=>'<label class="between hc-key">'+n+'<select class="btn" id="kb'+i+'">'+(i===5?[18,...options]:options).map(v=>'<option value="'+v+'" '+(binds()[i]===v?'selected':'')+'>'+keyName(v)+([120,121].includes(v)?' · VODKA':[113,115,117].includes(v)?' · VISE':'')+'</option>').join('')+'</select></label>').join('')+
- '<p class="tiny">VISE peut utiliser F2, F4 et F6. VODKA utilise F9 et F10.</p><p id="kb-error" class="pink"></p><div class="split">'+routeBtn('resetkeys','Par défaut')+routeBtn('savekeys','Enregistrer','primary')+'</div>');
+ modal('Commandes','<div class="between"><b>Ouvrir ou fermer Atlas</b><b class="mint">F8 · fixe</b></div>'+commands.map((n,i)=>'<label class="between hc-key">'+n+'<select class="btn" id="kb'+i+'">'+(i===5?[18,...options]:options).map(v=>'<option value="'+v+'" '+(binds()[i]===v?'selected':'')+'>'+keyName(v)+([116,117,120,121].includes(v)?' · VODKA':[113,115].includes(v)?' · VISE':'')+'</option>').join('')+'</select></label>').join('')+
+ '<p class="tiny">VISE peut utiliser F2, F4 et F6. VODKA utilise F5, F6, F9 et F10.</p><p id="kb-error" class="pink"></p><div class="split">'+routeBtn('resetkeys','Par défaut')+routeBtn('savekeys','Enregistrer','primary')+'</div>');
  wire('resetkeys',()=>defaultKeys.forEach((v,i)=>el('kb'+i).value=v));
  wire('savekeys',()=>{
   const vals=commands.map((_,i)=>+el('kb'+i).value);
@@ -1161,7 +1199,7 @@ const pad=(()=>{
   const n=el('lp-health');
   const device=webIndex>=0?'WebView2':['aucune donnée','VISE SDL3','SDL3 direct','XInput','DualSense USB / DI'][via]||'attente';
   const state=['Fenêtre inactive','Masque XInput absent','Attente du script',device,'Action lue par le jeu · ferme Atlas','Erreur de contrôle VISE','Navigation suspendue · utilise la souris ou F8','Protection VISE incomplète · relâche la manette et ferme avec F8'][gate]||'Initialisation';
-  const text='Atlas 1.0.0 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
+  const text='Atlas 1.1.0 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
   const status=['Filtre standard','SDL indisponible · vérifier VODKA','Lecture USB indisponible','Filtre SDL appliqué · à vérifier en jeu','Filtre SDL refusé','Restauration SDL en attente','Aucune manette SDL · vérifier le mode SDL de VODKA','Modèle USB absent de SDL','Plusieurs DualSense identiques · filtre suspendu','Ouverture SDL refusée','DualSense non ouverte par le jeu via SDL','Liste SDL indisponible · vérifier VODKA','Entrée encore visible dans SDL · ferme avec F8'][shield]||'';
   const feedback=score?'VISE · '+(score-1)+'/8 demandes acceptées':'';
   if(n)n.textContent=pref().mode==='off'?'Navigation manette désactivée':text+' · '+status+(feedback?' · '+feedback:'');
@@ -1177,7 +1215,7 @@ const pad=(()=>{
  function report(a){
   const [raw,v,u=0,m=0,ack=0]=a;if(shield!==m)reset();usb=u;shield=m;score=ack;
   const g=raw===3&&strictSDL()&&!usbTrial()&&(m!==3||u!==3)?6:raw;
-  if(g!==3||via!==v&&via!==0)reset();
+  if(g===2||g===3&&via!==v&&via!==0)pause();else if(g!==3)reset();
   gate=g;via=v;api.isolated=g===3;expires=performance.now()+900;
   if(!strictSDL()&&g===3&&!v&&u!==3&&visibleApp&&pref().mode!=='off'){if(!fallback)sampleWeb()}else stopWeb();
   health()
@@ -1186,7 +1224,7 @@ const pad=(()=>{
  function init(){
   const style=document.createElement('style');style.textContent=`
   #lp-help{inset:auto;margin:0;color:#f6f7ff;background:#0d1023f5;border:1px solid #49506b;border-radius:14px;padding:10px 14px;font:inherit;box-shadow:0 10px 26px #0005}
-  #lp-help{left:50%;bottom:9px;transform:translateX(-50%);pointer-events:none;color:var(--mint);font-size:13px;text-align:center;max-width:94vw;width:max-content}
+  #lp-help{left:50%;bottom:9px;transform:translateX(-50%);pointer-events:none;color:var(--mint);font-size:clamp(12px,.8125rem,26px);line-height:1.3;overflow-wrap:anywhere;box-sizing:border-box;text-align:center;max-width:94vw;width:max-content}
   .lp-current{outline:2px solid #5befd1!important;outline-offset:-2px;background-color:#224350!important}
   `;document.head.append(style);
   label=document.createElement('div');label.id='lp-help';label.popover='manual';document.body.append(label);
@@ -1200,7 +1238,7 @@ const pad=(()=>{
   for(const name of ['pointermove','pointerdown','wheel'])window.addEventListener(name,e=>{
    if(!e.isTrusted)return;
    if(name==='pointermove'&&(virtual||(!e.movementX&&!e.movementY)))return;
-   physical()
+   physical(name==='pointermove')
   },true);
   window.addEventListener('blur',()=>{stopWeb();heldKeys.clear();reset()});
   send(pref().mode==='off'?'G0':'G1');syncMask()
@@ -1218,7 +1256,20 @@ const pad=(()=>{
    if(!prevVirtual&&!mouseRelative&&virtual)setPointer(-1)
   }
  }
- function physical(){if(!visibleApp)return;quiet=Math.max(quiet,performance.now()+135);reset()}
+ // Late data is not a lost pad: stop moving, but do not require a release.
+ // Buttons count as already held, so none is pressed again on return.
+ function pause(){
+  backAt=null;stopPan();
+  if(frame)cancelAnimationFrame(frame);frame=0;axes=[];buttons=2047;
+  if(grabbing){cancelMotion();grabbing=false}
+ }
+ // Mouse travel and a held stick or trigger work together: the pointer moves,
+ // the zoom goes on. Travel only takes over from an idle pad. Clicks, wheel and keys always win.
+ function physical(travel){
+  if(!visibleApp||(travel&&(!enabled||axes.some(Boolean))))return;
+  if(!travel)quiet=Math.max(quiet,performance.now()+135);
+  reset()
+ }
  function hints(){
   const ps=pref().icons==='ps'||(pref().icons==='auto'&&kind===2);
   label.textContent=   (ps?'✕ Choisir　○ Retour　△ Filtres　□ Favori　R3 Position':'A Choisir　B Retour　Y Filtres　X Favori　RS Position')+'　·　'+(ps?'L1 / R1':'LB / RB')+' Défiler'+(closeTime()?'　·　Maintenir '+(ps?'○':'B')+' pour fermer':'');
@@ -1302,12 +1353,13 @@ const pad=(()=>{
   clearFocus();n.scrollTop+=d
  }
  function receive(s){
-  if(quitting||performance.now()>expires||(strictSDL()&&((shield!==3&&!usbTrial())||performance.now()>expires))||!api.isolated||!visibleApp||pref().mode==='off'||s==='G0'){reset();return}
+  if(quitting||(strictSDL()&&shield!==3&&!usbTrial())||!visibleApp||pref().mode==='off'||s==='G0'){reset();return}
+  if(performance.now()>expires||!api.isolated){pause();return}
   const a=s.slice(1).split(',').map(Number);
   if(a.length!==8||a.some(v=>!Number.isInteger(v))||![1,2].includes(a[0])||a[1]<0||a[1]>32767||a.slice(2).some(v=>Math.abs(v)>1000))return;
   const now=performance.now(),family=a[0],b=a[1]&2047;packets++;if(b&~buttons)presses++;
   if(heldKeys.size)return;
-  if(kind!==family||now-last>450)reset();
+  if(kind!==family)reset();else if(now-last>450)pause();
   kind=family;last=now;
   const dz=pref().dead/100;
   const stick=(x,y)=>{const length=Math.hypot(x,y)/1000,f=length<=dz?0:(Math.min(1,length)-dz)/(1-dz)/length;return [x*f/1000,-y*f/1000]};
@@ -1353,7 +1405,7 @@ const pad=(()=>{
  }
  function run(now){
   frame=0;if(!enabled||!visibleApp||backAt!==null)return;
-  if(now>expires||now-last>250){reset();return}
+  if(now>expires||now-last>250){pause();return}
   const dt=clamp(now-at,0,40)/1000;at=now;
   const [x,y,u,v,z]=axes,scale=dt*innerHeight*pref().speed/50;
   if(x||y){
@@ -1417,7 +1469,9 @@ function packet(e){
  if(m?.motion){
   if(!visibleApp)return;
   const x=px,y=py;
-  if(m.motion[0]||m.motion[1]||m.motion[2]||(keys>=0&&keys!==m.motion[3]))pad.physical();
+  const [dx,dy,wheel,pressed]=m.motion;
+  if(wheel||(keys>=0&&keys!==pressed))pad.physical();
+  else if(dx||dy)pad.physical(true);
   moveMouse(m.motion);
   if(!reportedMotion&&virtual&&(x!==px||y!==py)){reportedMotion=true;send('M')}
   return
@@ -1789,6 +1843,7 @@ function attach(rows){
   e.preventDefault();e.stopImmediatePropagation();
   const {x,y}=local(e),delta=-clamp(e.deltaY*(e.deltaMode?15:1),-180,180)*.0027;
   if(!Number.isFinite(delta)||!delta)return;
+  if((delta>0&&cam.z>=148)||(delta<0&&cam.z<=.43))return;
   const wasFollowing=follow;
   follow=false;quickZoom();zoom(Math.exp(delta),x,y);
   if(wasFollowing)drawStatus()

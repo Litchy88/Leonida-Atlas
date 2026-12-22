@@ -1,5 +1,31 @@
 # Historique
 
+## 1.1.0 • 22 décembre 2026
+
+- Progression : un lieu ou une catégorie inconnus de cette version sont ignorés, le reste est conservé. Avant, toute la sauvegarde était rejetée puis écrasée. Une sauvegarde illisible ou incomplète est copiée sous un nom terminé par `.secours` dans le stockage local.
+- Export et import : les tournées, le journal et les touches voyagent avec la progression. Les anciens exports restent acceptés et ne touchent pas aux tournées présentes.
+- Manette : bouger la souris ne coupe plus le zoom ni le stick, et ne les empêche plus de démarrer. Un clic, la molette ou une touche gardent la priorité.
+- Fermetures rapides : la souris est rendue au traitement rapide de VODKA, qui l'abandonnait jusqu'au redémarrage après trois fermetures rapprochées.
+- Clavier : quand la carte est au premier plan, les touches sont cachées au jeu par le pont ViceHook de VISE. Sans ce pont, rien ne change.
+- Page WebView2 interrompue : Atlas se ferme avec un message, F8 le relance.
+- Suivi de tournée en anglais : « Free » et point décimal, comme dans la carte de secours.
+- Réglage des touches : F5 et F6 signalées comme utilisées par VODKA.
+- Diagnostic souris dans vise.log : perte, reprise, dernier mouvement et fermeture.
+- Souris : Atlas la reprend quand VODKA la lui retire carte ouverte, au plus quatre fois par seconde, puis rend l'enregistrement d'origine au jeu à la fermeture.
+- Manette : une image figée, un paquet ou un bilan en retard mettent la navigation en pause au lieu d'exiger de relâcher la gâchette ou le stick. La perte de protection, le débranchement et l'usage de la souris l'exigent toujours.
+- Lecture du backend gameinput de VISE 0.9.5 en plus de sdl3. Non essayée en jeu.
+- Taille des icônes réglable jusqu'à 200 %.
+- F8 ne change plus le recentrage de la caméra en véhicule de VODKA quand Atlas est chargé. Le réglage reste dans VODKA, F10 puis Controls.
+- Tests natifs utilisables sous Windows et reproduction isolée du conflit Raw Input.
+
+## 1.1.0-rc.1 • Test privé
+
+- Lecture du backend gameinput de VISE 0.9.5 en plus de sdl3. Priorité inchangée de la lecture Sony directe, restrictions du mode strict conservées.
+- Suppression du second échantillonnage DirectInput qui pouvait absorber un mouvement.
+- Aide manette proportionnelle à la taille de l’interface. Réglage existant des marqueurs étendu à 200 %, sans changement des préférences antérieures.
+- Molette en butée dans Atlas intégré : évite une demande de rendu inutile. Gains non mesurés.
+- SDK C 0.9.5 et tests de compatibilité supplémentaires. Voir PROJECT_STATE dans les sources.
+
 ## 1.0.0 · 21 décembre 2026
 
 Première numérotation publique, après les essais privés 1.1.0 à 1.1.4.

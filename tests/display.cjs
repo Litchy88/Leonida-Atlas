@@ -31,6 +31,9 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
     }
     $('modal').close();
  },n);
+ await apply(150);await frame();
+ assert.equal(await run("parseFloat(getComputedStyle($('lp-help')).fontSize)"),19.5);
+ await apply(0);await frame();
  const cases=[[1280,720],[1920,1080],[2560,1440],[3840,2160],[2560,1080],[3440,1440],[5120,1440],[1440,900],[1024,768],[1377,853]];
  for(const [x,y] of cases){
  for(const d of [1,1.25,1.5,2]){

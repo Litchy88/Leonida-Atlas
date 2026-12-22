@@ -1,4 +1,4 @@
-# Construire et vérifier Leonida Atlas 1.0.0
+# Construire et vérifier Leonida Atlas 1.1.0
 
 ## Organisation
 
@@ -12,7 +12,7 @@ La distribution des sources exclut le binaire compilé, les photos, le chargeur 
 
 ## Compilation
 
-Python 3 et Zig 0.13.0. L’en-tête VISE 0.9.1 est inclus. Le chemin du compilateur peut être précisé dans la variable d’environnement `ZIG`.
+Python 3 et Zig 0.13.0. L’en-tête VISE 0.9.5 est inclus. Le chemin du compilateur peut être précisé dans la variable d’environnement `ZIG`.
 
 ```sh
 python3 Documentation/source/build.py
@@ -61,3 +61,7 @@ sh tests/luau.sh
 Les fonctions natives du jeu sont simulées. Voir le bilan de version et la liste des vérifications en jeu.
 
 Pour reproduire les entrées, le test du suivi rafraîchit la position avant de vérifier la projection. Le test manette pulse.cjs utilise une horloge contrôlée pour les paquets de commande. Les tests de mouvement et les clics du scénario de profil utilisent l’horloge du navigateur. Les signaux de protection de VISE sont factices dans Chromium.
+
+## Contrôles supplémentaires
+
+Après compilation, exécuter `sh tests/native/sdk.sh chemin/vers/vise.h` avec un ou plusieurs en-têtes officiels de VISE. Le test vérifie la disposition des événements et simule le contrôle de version. Exécuter aussi `node tests/controls.cjs` et `python3 tests/backend.py` (liblua5.4 Linux, filtre seul). Générer une nouvelle matrice avec RESULTS=tests/affichage.json.

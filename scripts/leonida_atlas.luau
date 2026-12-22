@@ -1,4 +1,4 @@
--- Leonida Atlas 1.0.0. The HTML application is the only map renderer.
+-- Leonida Atlas 1.1.0. The HTML application is the only map renderer.
 local I,G,U=vise.input,vise.gameui,vise.ui
 local P=G and G.phone
 local E=vise.events
@@ -16,7 +16,7 @@ local radarNext,lastPos,mask,radius,sound,quiet=0,0,"",0,true,true
 local candidates,ignored,loaded={},{},0
 local initial,notes,nextNotes=nil,{},0
 local english=get("english",false)
-local labels={["Tournée"]="Tour",["Valider"]="Confirm",["Reporter"]="Skip",["GPS confirmé"]="GPS confirmed",["GPS non confirmé"]="GPS unconfirmed",["GPS indisponible"]="GPS unavailable",["Retrait envoyé"]="Removal sent",["GPS laissé intact"]="GPS unchanged",["En cours"]="In progress",["Approche à 60 m"]="Get within 60 m",["Mise à jour…"]="Updating…",["Tournée en pause · F8 pour ouvrir Atlas"]="Tour paused · F8 to open Atlas",["Tournée terminée dans Atlas"]="Tour completed in Atlas",["Erreur WebView2"]="WebView2 error",["Événements VISE indisponibles"]="VISE events unavailable",["Tournée suspendue · rouvre Atlas avec F8"]="Tour suspended · reopen Atlas with F8",["Position indisponible"]="Position unavailable",["Approche à moins de 60 m pour valider"]="Get within 60 m to confirm",["Vérifie LeonidaWeb.asi dans VISE"]="Check LeonidaWeb.asi in VISE",["Ouverture de Leonida Atlas…"]="Opening Leonida Atlas…",["Fenêtre du jeu inactive"]="Game window inactive",["Démarrage Windows impossible"]="Windows startup failed",["Vérifie l’installation de Leonida Atlas 2.2"]="Check Leonida Atlas 2.2 installation",["WebView2 indisponible"]="WebView2 unavailable",["Création du contrôle impossible"]="Could not create control",["Interface WebView2 indisponible"]="WebView2 interface unavailable",["Vérifie Atlas.html"]="Check Atlas.html",["Version HTML incompatible"]="Incompatible HTML version",["Délai WebView2 dépassé"]="WebView2 timed out",["Affichage impossible"]="Display unavailable"}
+local labels={["Tournée"]="Tour",["Valider"]="Confirm",["Reporter"]="Skip",["GPS confirmé"]="GPS confirmed",["GPS non confirmé"]="GPS unconfirmed",["GPS indisponible"]="GPS unavailable",["Retrait envoyé"]="Removal sent",["GPS laissé intact"]="GPS unchanged",["En cours"]="In progress",["Approche à 60 m"]="Get within 60 m",["Mise à jour…"]="Updating…",["Tournée en pause · F8 pour ouvrir Atlas"]="Tour paused · F8 to open Atlas",["Tournée terminée dans Atlas"]="Tour completed in Atlas",["Erreur WebView2"]="WebView2 error",["Événements VISE indisponibles"]="VISE events unavailable",["Tournée suspendue · rouvre Atlas avec F8"]="Tour suspended · reopen Atlas with F8",["Position indisponible"]="Position unavailable",["Approche à moins de 60 m pour valider"]="Get within 60 m to confirm",["Vérifie LeonidaWeb.asi dans VISE"]="Check LeonidaWeb.asi in VISE",["Ouverture de Leonida Atlas…"]="Opening Leonida Atlas…",["Fenêtre du jeu inactive"]="Game window inactive",["Démarrage Windows impossible"]="Windows startup failed",["Vérifie l’installation de Leonida Atlas"]="Check Leonida Atlas installation",["WebView2 indisponible"]="WebView2 unavailable",["Création du contrôle impossible"]="Could not create control",["Interface WebView2 indisponible"]="WebView2 interface unavailable",["Vérifie Atlas.html"]="Check Atlas.html",["Version HTML incompatible"]="Incompatible HTML version",["Délai WebView2 dépassé"]="WebView2 timed out",["Affichage impossible"]="Display unavailable",["Carte interrompue · rouvre avec F8"]="Map stopped · reopen with F8"}
 local function tr(s)return english and labels[s] or s end
 local function flash(t)txt=t;note=clock+5;log(t)end
 local function apply(s)
@@ -88,7 +88,7 @@ local function close()
  phone=false;notes={};initial=nil
  log("Interface fermée")
 end
-local errors={"Fenêtre du jeu inactive","Démarrage Windows impossible","Vérifie l’installation de Leonida Atlas 2.2","WebView2 indisponible","Création du contrôle impossible","Interface WebView2 indisponible","Vérifie Atlas.html","Version HTML incompatible","Délai WebView2 dépassé","Affichage impossible"}
+local errors={"Fenêtre du jeu inactive","Démarrage Windows impossible","Vérifie l’installation de Leonida Atlas","WebView2 indisponible","Création du contrôle impossible","Interface WebView2 indisponible","Vérifie Atlas.html","Version HTML incompatible","Délai WebView2 dépassé","Affichage impossible","Carte interrompue · rouvre avec F8"}
 -- Only a live, explicitly started tour authorises a shortcut while Atlas is hidden.
 local tour,waiting,hotAt,ping,untilKey=nil,0,0,0,0
 local bind={112,122,114,333,123,18}
@@ -349,11 +349,14 @@ for i=0,255 do hexBytes[string.char(i)]=string.format("%02x",i) end
 local function hexLabel(s)
  return (s:gsub(".",hexBytes))
 end
-local function cardPacket(t)
+local function distanceText(t)
+ if bit32.band(t.mode,8)>0 then return english and "Free" or "Libre" end
  local dist=t.d and (t.d>=1000 and string.format("%.2f km",t.d/1000) or t.d.." m")or "—"
  if t.d and t.imperial then dist=string.format("%.2f mi",t.d/1609.344) end
- if not english then dist=dist:gsub("%.",",") end
- if bit32.band(t.mode,8)>0 then dist=english and "Free" or "Libre" end
+ return english and dist or (dist:gsub("%.",","))
+end
+local function cardPacket(t)
+ local dist=distanceText(t)
  local status=t.status and t.status:match("^(.-)  ·") or t.status or (t.eta>0 and "~ "..t.eta.." min" or "En cours")
  if bit32.band(t.mode,2)>0 and (not t.d or t.d>60)then status="Approche à 60 m"end
  if waiting>0 then status="Mise à jour…"end
@@ -431,9 +434,7 @@ local function compact(t)
   hudWidths[slot]={src=src,font=font,s=s,size=size,width=width,align=right,label=title,dx=dx}
   U.draw_text(x+(l+dx)*s,y+u*s,title,c[1],c[2],c[3],alpha,font)
  end
- local dist=t.d and (t.d>=1000 and string.format("%.2f km",t.d/1000):gsub("%.",",") or t.d.." m")or "—" 
- if t.d and t.imperial then dist=string.format("%.2f mi",t.d/1609.344):gsub("%.",",")end
- if bit32.band(t.mode,8)>0 then dist="Libre"end
+ local dist=distanceText(t)
  if mini then
   rect(0,0,232,46,line,.96,14)
   rect(1,1,230,44,ink,1,13)
@@ -590,7 +591,8 @@ local function keyHeld()
 end
 local function padTick()
  if clock<padRetryAt or not I.pad_backend or not I.pad_axis or clock<padNext then return end
- if not I.pad_connected() or I.pad_backend()~="sdl3" then
+ local backend=I.pad_connected() and I.pad_backend()
+ if backend~="sdl3" and backend~="gameinput" then
   sampledMask=0;closeMask=0
   if padLast~="" then emit("G0");padLast="" end
   padNext=clock+.12;return
@@ -733,4 +735,4 @@ if U then U.on_hud(function()
  U.draw_rect(x,y,440,44,.04,.05,.09,.96,8)
  U.draw_text(x+12,y+11,msg,.65,.73,.77,1)
 end)end
-log("1.0.0 · WebView2 · F8")
+log("1.1.0 · WebView2 · F8")

@@ -1,50 +1,49 @@
-# Leonida Atlas 1.0.0
+# 1.1.0 • 22 décembre 2026
 
-## État au 21 décembre 2026
+Code de la rc.2 (asi 33ba4706) renuméroté 1.1.0. Notes : `NOTES-1.1.0.md`. Non revérifiés en jeu : tournées, GPS, manette Xbox, VISE autre que 0.9.1. Base : sources 1.1.0-rc.1 (commit d'import `deb2084`). Recompilée sans changement, elle donne le binaire livré à l'horodatage près.
 
-Paquet Windows x64 et sources destinées à la revue GitHub. Aucun dépôt publié. La validation finale en jeu et la vérification des droits de rediffusion restent ouvertes.
+- **Fait** : quatre mesures dans vise.log à la fermeture (`Souris perdue`, `reprise`, `dernier mouvement`, `fermeture`), en ms depuis la demande d'ouverture. Fichiers : `mouse.h`, `web.c`, `mouse_test.c`.
+- **Établi hors jeu** : `rawinput_repro.c`, 3 essais sur 3. Quand un autre composant reprend le Raw Input, DirectInput ne lit plus rien ; `Acquire` seul ne le récupère pas, `Unacquire` puis `Acquire` oui. À la fermeture, plus personne ne reçoit la souris.
+- **Observé dans launcher.log.1** (VODKA 0.8.1) : prise par `DIEmWin` dans 3 sessions sur 7, reprise par la fenêtre du jeu 0,02 à 0,75 s après.
+- **Prouvé en jeu** (VODKA 0.9.0, VISE 0.9.1, deux machines) : perte 0,5 à 1,3 s après l'ouverture, reprise rare. Sur 4 ouvertures, le dernier mouvement tombe 0 à 63 ms avant la perte détectée, bien avant la fermeture.
+- **Testeur externe** (Atlas 1.0.0, VODKA 0.8.1, VISE 0.9.1, sortie 2560x1440, HDR, XeSS 2x, manette Xbox, télé) : souris perdue par VODKA dans 3 sessions sur 4, reprise par la fenêtre du jeu 0,08 à 0,46 s après. Dans l'une, F8 précède la perte de 0,41 s. Ses journaux ne disent pas si le curseur était bloqué à ce moment. F8 y change aussi le recentrage de la caméra en véhicule (conflit confirmé).
+- **Sa vidéo** (464x832, télé filmée) : zoom et déplacement répondent, marqueurs très petits, curseur non discernable. La RC1 agrandit déjà la légende et permet des marqueurs à 200 %, mais leur taille par défaut reste la même. Il ne l'a pas essayée.
+- **Tests** : 8 natifs et 9 navigateur réussis sous Windows. Luau non exécuté. Aucun essai en jeu de cette version.
+- **F8** : VODKA change et enregistre le mode de recentrage à la réception du message F8 sur la fenêtre du jeu (code 0.8.1 et 0.9.0). `dropF8` dans `web.c` retire ce seul message sur le fil de cette fenêtre, du préchargement à l'arrêt du module. VISE lit la touche par `GetAsyncKeyState`, donc Atlas la voit toujours. Test : `f8_test.c` (Windows). Limite : un F8 avant le préchargement atteint encore VODKA.
+- **Paquet de diagnostic** : `Leonida-Atlas-Diagnostic-Souris.zip` (hors dépôt), patch RC1 avec le nouveau `LeonidaWeb.asi`, à poser sur une 1.0.0 publique. Affiche toujours « 1.1.0-rc.1 » dans vise.log, se reconnaît à la ligne `Souris fermeture`. Ctrl+M coupe les mesures. Pas encore essayé en jeu.
+- **Correctif souris** : `watchOwner` relâche DirectInput dès la perte (250 ms minimum entre deux essais), `relative` le réacquiert. `stop` rend l'enregistrement au premier propriétaire, ou à son remplaçant si sa fenêtre est détruite. Restitution vérifiée 3 fois sur 3 par `rawinput_repro.c`. **Validé en jeu** par Litchy (VODKA 0.9.0, VISE 0.9.1, 12 ouvertures) : 11 pertes, 11 reprises en 62 à 63 ms, et VODKA n'abandonne plus son fil souris.
+- **Correctif zoom manette** : `pause()` dans `bridge.js` remplace `reset()` pour les simples retards (image figée > 250 ms, paquet > 450 ms, bilan > 900 ms, changement de source, attente du script). Cinq coupures reproduites par `tests/padhold.cjs`. Le journal ne dit pas laquelle survient en jeu. Litchy ne signale plus de blocage ; à confirmer par le testeur, manette Xbox.
+- **F8** : correctif validé en jeu par Litchy, le réglage caméra ne change plus.
+- **Ouvert** : saccades du zoom en jeu (dessin d'Atlas mesuré à 0,6 ms en 2560x1440 dans Chrome, donc pas en cause hors jeu) ; souris bloquée dans le menu F10 de VODKA, signalement à préciser, ce menu lit le curseur Windows et non le Raw Input.
+- **Audit et corrections rc.2** : voir CHANGELOG. Code en 1.1.0-rc.2, compilé et installé dans VODKA 0.9.0 (asi 3917e944), pas encore essayé en jeu. Retour arrière : `Sauvegarde-VODKA-2026-12-22/avant-rc2`, profil compris.
+- **Clavier** : `tick` dans `web.c` renouvelle la demande à chaque image, après le pont VISE qui l'efface (ordre d'enregistrement, lu dans VISE 0.9.1). Échéance de 250 ms si Atlas se fige. Simulé par `keys_test.c`, à prouver en jeu.
+- **Plantage WebView2** : `webfail_test.c` tue un vrai processus WebView2, état -11 obtenu. Manuel, demande `WebView2Loader.dll`.
+- **Tests** : 9 natifs, 10 navigateur et 28 Luau réussis sous Windows. L'hôte Luau est compilé depuis VISE 0.9.1 et Luau 3d91c9d avec Zig, dans `.tools/vise-0.9.1` (local, hors Git), avec un petit remplaçant de `std::atomic_ref`. Il se termine par une erreur mémoire quand un test échoue, le verdict affiché reste lisible.
+- **Mods voisins** : recherche faite, voir `docs/REFERENCES.md`.
+- Le testeur externe n'est plus disponible. Aucune manette Xbox essayée avec la rc.2.
+- **Essai en jeu de la rc.2 (asi 3917e944)** : aucun problème signalé au clavier ni à la fermeture. Zoom manette encore coupé par la souris (seuil de 24 pas trop bas, relâchement exigé). Après un spam de F8, VODKA a abandonné son fil souris (`reclaims=3`), à-coups pendant environ 30 s puis images régulières.
+- **Corrigé ensuite, installé (asi 33ba4706), pas encore essayé en jeu** (retour arrière : `Sauvegarde-VODKA-2026-12-22/avant-rc2-zoom`) : zoom et souris en même temps (`physical` dans `bridge.js`), restitution surveillée 1,5 s après fermeture (`keepOwner` dans `mouse.h`).
+- **Essai en jeu de l'asi 33ba4706** : aucun problème signalé. 90 ouvertures en F8, VODKA n'a jamais abandonné son fil souris (`reclaims` absent, contre 3 avant). À-coups de 66 à 121 ms pendant les ouvertures rapides, images régulières ensuite. Manette utilisée dans une seule ouverture.
+- **Ouvert** : deux curseurs aperçus une fois, cause non prouvée. Hypothèse : flèche Windows visible un instant à l'ouverture ou à la fermeture.
+- **Relecture finale** : import d'un fichier piégé contrôlé, aucun défaut bloquant.
+- **Suite** : retours des utilisateurs sur GitHub, puis RC3.
 
-Le point de départ est le paquet complet 1.0.0 généré après les essais privés 1.1.4, avec la page Atlas 2.2, le pont WebView2 et les scénarios du dossier de travail v115. La numérotation publique demandée est conservée. Le fichier CHANGELOG.md détaille les modifications.
+# Atlas 1.1.0-rc.1 • 21 décembre 2026
 
-## Ce que montrent les sessions fournies
+Copie de test privée fondée sur le tag public v1.0.0. Le commit e0b0319 de main inclut AGENTS.md. Les 14 fichiers principaux locaux comparés au tag correspondent avant changements. Les sommes de contrôle de l’ancien dossier de travail étaient périmées, elles sont recalculées pour chaque paquet. Aucun changement GitHub.
 
-La paire launcher.log et vise.log du dernier envoi identifie VODKA 0.8.1 et VISE 0.9.1. Elle montre VI Speedometer Atlas Preview, sans trace de LeonidaWeb. Les messages « game ui atlas » désignent des ressources graphiques du jeu.
+## Matrice VISE
 
-La session antérieure vise(10).log charge LeonidaWeb 1.1.4. Sur 28 demandes, la première indique 2 000 ms et les 27 suivantes de 62 à 110 ms, avec une médiane de 78 ms. Ces données concernent la version antérieure et indiquent le moment où le plugin demande l’affichage. Elles ne mesurent ni le premier pixel visible ni les performances du nouveau paquet. La session signale aussi le recours au suivi de secours lorsque le dessin VISE est indisponible.
+| SDK | ABI | Vérification |
+|---|---|---|
+| 0.8.0 | 1.8 | En-tête C |
+| 0.9.0 | 1.10 | En-tête C |
+| 0.9.1 | 1.10 | En-tête C, référence historique du jeu |
+| 0.9.5 | 1.10 | En-tête C et filtre GameInput isolé |
 
-Les deux dernières captures vidéo ont été échantillonnées. On y voit notamment des ouvertures depuis le téléphone, des déplacements de carte, des fiches, des réglages et des changements de vue du jeu. Sans enregistrement synchronisé des entrées, on ne peut pas attribuer une commande précise à chaque changement.
+Les quatre tables mesurent 240 octets sur x64. Les trois pointeurs utilisés sont à 104, 112 et 120 octets. Profil natives.1.0.2.1.json identique dans les quatre tags. Les versions ultérieures restent à vérifier. Aucune validation en jeu de cette RC. Un numéro mineur supérieur est accepté si la table est compatible. Nouvelle version majeure refusée.
 
-## Points techniques
+## Suite
 
-- Le contrôleur WebView2 reste attaché à la fenêtre du jeu et est masqué entre ouvertures. Sa fermeture, la libération des interfaces COM, de DirectInput, des images et des polices restent sur le fil de travail. Le test d’ouvertures répétées dans Chromium ne peut pas mesurer les ressources COM réelles.
-- Le code du proxy XInput de VISE 0.9.1 met à zéro l’état de la manette avec le masque 0xffff. Un autre chemin de lecture, dont SDL ou un lecteur propre au lanceur, peut subsister. Les demandes de neutralisation du script et le contrôle de l’état résiduel restent actifs. Un diagnostic de 8/8 indique des demandes acceptées, sans garantie d’exclusivité physique.
-- `plugins/vise-mnk/src/plugin_entry.cpp` de VISE vérifie F2 pour le verrouillage de caméra. Le plugin détecte le module par son nom standard au moment de l’ouverture. Une copie renommée ou une affectation personnalisée est à contrôler manuellement.
-- Le profil WebView2 et les clés `leonida.private.v2` et `leonida.inGame.v1` sont conservés. Une clé séparée `leonida.display.v1` mémorise le mode et le pourcentage d’interface. Les réglages de taille du suivi restent indépendants. Aucun import de sauvegarde GTA VI.
-- Les dimensions du corps de la page servent aux seuils de mise en page. Les tailles en rem suivent la préférence de l’utilisateur. Le canevas et le calque GPS restent en pixels CSS. Le changement de densité réarme une requête de média et le redimensionnement utilise ResizeObserver. Aucun minuteur périodique d’affichage ajouté.
-- Le système de rendu existant conserve ses marges de déplacement, la fusion des demandes de dessin et la limite de résolution interne du canevas. Une très grande surface peut donc montrer moins de détail par pixel. Les réglages élevés sur une petite fenêtre privilégient les pictogrammes et le défilement.
+Voir CHANGELOG et NOTICE-Atlas. Les essais navigateur sont bloqués par le binaire Chromium manquant. Hôte VISE Luau absent. Vérifier en priorité la première ouverture et la restitution des entrées en jeu avec et sans Frame Generation, GameInput et SDL3, VODKA 0.8.1 puis 0.8.0. Mesurer les temps de rendu et la mémoire. Glitch du testeur et interactions involontaires non reproduits. Pas de modification de la pause du jeu. Droits des ressources tierces à confirmer.
 
-## Contrôles effectués
-
-| Contrôle | Résultat et périmètre |
-| --- | --- |
-| Hôte de test VISE 0.9.1 | 26 scénarios Luau sur 4 fichiers. Préchargement, ouverture et fermeture, raccourcis, restauration et GPS simulé, y compris les changements rapides A → B. |
-| Composants C | 7 programmes de test sous Linux x86-64. Appels simulés pour DirectInput, Sony, SDL, masques, files de messages, focus et compatibilité de l’interface binaire. |
-| Plugin Windows | Compilation Zig 0.13.0 avec avertissements traités comme erreurs. Format PE64 x86-64 et exports vise_plugin_init et vise_plugin_shutdown validés par l’inspecteur VISE. Script et données intégrés comparés octet par octet au résultat attendu. |
-| Géométrie Chromium 143 | 240 combinaisons sans anomalie détectée par les assertions. Les dix résolutions sont 1280 × 720, 1920 × 1080, 2560 × 1440, 3840 × 2160, 2560 × 1080, 3440 × 1440, 5120 × 1440, 1440 × 900, 1024 × 768 et 1377 × 853. Densités émulées à 100, 125, 150 et 200 %, fenêtre flottante ou surface complète, taille Auto, 75 ou 200 %. Les plus petites surfaces peuvent remplir la fenêtre dans les deux modes. |
-| Méthode de mesure | Les assertions portent sur les limites du panneau et des fiches, la largeur des réglages, les coordonnées du canevas et l’invariance de la caméra. Le dessin de la carte est suspendu dans cette boucle. Les résultats détaillés sont inclus dans tests/affichage.json des sources. |
-| Navigateur avec rendu | Bascule par double-clic sur la poignée, clics sur le bouton d’affichage dans cinq fenêtres de 640 × 360 à 3440 × 1440, visite enregistrée, tournée sauvegardée et réglage à 150 % retrouvés après rechargement. Relecture de la progression par le validateur Atlas. Inspection visuelle d’un échantillon de captures, dont le format QHD. |
-| Réouvertures simulées | 60 cycles de messages d’ouverture et de fermeture avec un seul canevas et une seule barre, 24 redimensionnements successifs et contrôle final des dimensions. Test séparé de la page web autonome avec mémorisation de 200 % puis réinitialisation. |
-| Tournées et raccourcis | Création d’une tournée de trois cascades et d’une tournée de flamants, envoi GPS simulé, renvoi et retrait. Clavier pendant une recherche, zoom par souris virtuelle et réglage des unités. |
-| Suivi et langues | Affichage du GPS, contrôle de sa projection, déplacement du suivi par souris et pointeur virtuel, réouverture et verrouillage. Passage du français à l’anglais et retour avec conservation du choix après rechargement. |
-| Commandes de manette simulées | Défilement dans le panneau, menus, retour, sélecteur, refus de navigation quand les protections sont insuffisantes, reprise par la souris et fermeture unique. Horloge simulée entre échantillons, sans mesure de latence. |
-| Panoramique et zoom | 148 trames de déplacement avec inversions dans Chromium à 2560 × 1440. Couverture complète du cadre mesurée, retour au centre de départ, transformation de déplacement retirée, zoom et perte du signal GPS simulé vérifiés. |
-
-Les scripts de test sont fournis avec les sources. Un premier essai du suivi a dépassé la durée de validité de la position simulée. La vérification a réussi en rafraîchissant cette position. Le scénario de manette en temps réel a connu un délai dépassé puis un échec de défilement. La séquence passe avec des intervalles simulés, sans modifier les temporisations du mod. La fiabilité sous charge reste à mesurer en jeu. Aucune mesure de FPS, de consommation GPU, de fuite mémoire Windows ou de latence DualSense n’est déduite de ces tests.
-
-## Limites avant publication
-
-1. Aucun essai de cette compilation dans GTA VI avec VODKA 0.8.0 ou 0.8.1. Les deux versions sont ciblées. VISE 0.9.1 a été vérifié sur sources, dans l’hôte de test et au niveau de l’interface du plugin.
-2. Tester à pied puis en véhicule arrêté la première capture souris, la saisie, le clic, le retour au jeu avec gâchette maintenue puis relâchée et l’alternance DualSense USB ou Xbox. Si une entrée passe au jeu, relâcher les commandes et fermer Atlas. Utiliser F12 en secours. Voir Documentation/TESTS-EN-JEU.txt.
-3. Les facteurs de densité sont émulés. Les tests ne couvrent pas le rendu HDR, le passage physique entre moniteurs, la lisibilité à distance sur téléviseur, le plein écran exclusif ni les particularités du compositeur WebView2. La fenêtre de suivi de secours peut manquer dans une capture limitée au jeu.
-4. Si le mod chargeait auparavant la copie du bureau, l’origine locale de la page peut changer. Faire un export Atlas et une copie du profil avant la mise à jour. L’export de progression ne suffit pas pour garantir la migration de toutes les options et tournées. Conserver intégralement les anciens fichiers en cas de retour arrière.
-5. Les autorisations concernant le code de ShikoMT ont été communiquées par le porteur du projet. Les mentions d’origine et licences disponibles sont jointes. Vérifier séparément le droit de diffuser chaque collection d’images, son et donnée complémentaire, et choisir la licence du code personnel avant mise en ligne. L’archive de sources omet la photothèque et les binaires. Elle contient encore des données de tiers.

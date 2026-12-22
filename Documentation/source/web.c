@@ -43,6 +43,9 @@ extern int16_t GetAsyncKeyState(I);
 extern I PeekMessageW(Msg*,H,U,U,U);
 extern I TranslateMessage(Msg*);
 extern Q DispatchMessageW(Msg*);
+extern H SetWindowsHookExW(I,Q(*)(I,Q,Q),H,U);
+extern Q CallNextHookEx(H,I,Q,Q);
+extern I UnhookWindowsHookEx(H);
 extern U MsgWaitForMultipleObjectsEx(U,H,U,U,U);
 extern U GetDpiForWindow(H);
 extern H GetWindowDpiAwarenessContext(H);
@@ -96,7 +99,7 @@ static void wakeWeb(void){
  if(id)PostThreadMessageW(id,0,0,0);
 }
 static I retryWarm(I status,U tries){
- return tries<3&&(status==-1||status==-4||status==-9);
+ return tries<3&&(status==-1||status==-4||status==-9||status==-11);
 }
 static _Atomic Q beat;
 static H game;
@@ -158,6 +161,22 @@ static Q webHold;
 // writes the log, once per opening. No raw keystrokes or device identifiers.
 static _Atomic Q requestedAt,exposedAt,padReadyAt,firstActionAt,guardEnded;
 static Q offsetMs(Q at,Q base){return at>=base&&base?at-base+1:0;}
+// First loss and first recovery of the raw mouse in each opening.
+static _Atomic Q lostAt,regainedAt,lastMoveAt,closeAt;
+static I ownerSeen;static Q ownerNext,retakeAt;
+static void watchOwner(Q now){
+ if(now<ownerNext)return;
+ ownerNext=now+50;
+ RawDevice d;I owner=rawMouse(&d);
+ if(owner==1){
+  if(!ownerSeen&&lostAt&&!regainedAt)regainedAt=offsetMs(now,requestedAt);
+  ownerSeen=1;
+ }else if(owner!=-1&&(ownerSeen||lostAt)){
+  ownerSeen=0;if(!lostAt)lostAt=offsetMs(now,requestedAt);
+  // Only a full release makes DirectInput register again; relative() reacquires.
+  if(dev&&now>=retakeAt){retakeAt=now+250;noteLender();dev->device->unacquire(dev);}
+ }
+}
 static void metric(const vise_host_api_v1 *h,const char *prefix,Q value){
  if(!h->log||!value)return;
  char buf[128],digits[24];U i=0,n=0;
@@ -225,12 +244,12 @@ static I message(W *s){
  return 0;
 }
 typedef struct {Method *v;U type;} Handler;
-static Method table[4];static Handler cb[6];
+static Method table[4];static Handler cb[7];
 static I query(Handler *me,const Guid *id,H *p){
  if(!p||!id)return (I)0x80004003;
  *p=0;
- /* IUnknown and the six specific interfaces explicitly registered below. */
- static const U iids[]={0x4e8a3389,0x6c4819f3,0xb99369f3,0x57213f19,0x9adbe429,0xd4c185fe};
+ /* IUnknown and the seven specific interfaces explicitly registered below. */
+ static const U iids[]={0x4e8a3389,0x6c4819f3,0xb99369f3,0x57213f19,0x9adbe429,0xd4c185fe,0x79e0aea4};
  if(id->a!=0&&id->a!=iids[me->type])return (I)0x80004002;
  *p=me;return 0;
 }
@@ -244,6 +263,11 @@ static I invoke(Handler *me,Q result,H data){
  }
  if(me->type==5){Com *args=data;call(args,6,1);return 0;}
  if(!want)return 0;
+ if(me->type==6){ /* Browser (0) or page (1) process gone: end this run, the next F8 starts a new one. */
+  Com *args=data;I kind=-1;
+  if(call(args,3,&kind)>=0&&(kind==0||kind==1))fail(11);
+  return 0;
+ }
  if(me->type==3){
   W *s=0;Com *args=data;
   if(call(args,5,&s)>=0)message(s);
@@ -277,7 +301,7 @@ static I invoke(Handler *me,Q result,H data){
   }
   phase=2;
   if(call(view,34,&cb[3],&reg)<0||call(view,7,&cb[4],&reg)<0||
-     call(view,44,&cb[5],&reg)<0||call(view,27,boot,&cb[2])<0)fail(6);
+     call(view,44,&cb[5],&reg)<0||call(view,25,&cb[6],&reg)<0||call(view,27,boot,&cb[2])<0)fail(6);
  }else if(me->type==2){
   phase=3;if(call(view,5,url)<0)fail(7);
  }
@@ -301,6 +325,20 @@ static void guard(I enabled){
  if(mask!=65535)ownMask=0;
  if(enabled&&mask!=65535){priorMask=mask;maskSet(65535);ownMask=1;}
  if(!enabled&&ownMask){maskSet((uint16_t)priorMask);ownMask=0;}
+}
+// Hide polled keys from the game while the map is in front. Only the VISE
+// bridge is used: it filters the game alone, so F8 and F12 stay readable here.
+// The bridge forgets the request on every tick, so ours must follow it on the
+// same thread. The deadline frees the keyboard if the web thread ever stalls.
+static void (*blockInput)(U);
+static _Atomic Q keysUntil;
+static void findKeyBlock(void){
+ H vh=GetModuleHandleW(L"ViceHook.dll");
+ blockInput=vh&&GetProcAddress(vh,"vise_compat_vicehook_get_stats")?(void(*)(U))GetProcAddress(vh,"blockGameInput"):0;
+}
+static void tick(void *ctx,double dt){
+ (void)ctx;(void)dt;
+ if(GetTickCount64()<keysUntil&&blockInput)blockInput(1); // VH_BLOCK_KEYBOARD
 }
 #include "pad.h"
 #include "isolate.h"
@@ -336,8 +374,16 @@ static void fence(I enable){
  if(ClipCursor(&r)){limited=r;clipped=1;}
 }
 #include "tracker.h"
+// VODKA cycles and saves its vehicle camera mode on the F8 window message.
+// VISE polls the key instead, so Atlas still sees it.
+static Q dropF8(I code,Q wp,Q lp){
+ Msg *m=(Msg*)lp;
+ if(code>=0&&m->msg==256&&m->wp==119)m->msg=0;
+ return CallNextHookEx(0,code,wp,lp);
+}
+static H hideF8(H win){return SetWindowsHookExW(3,dropF8,0,GetWindowThreadProcessId(win,0));}
 static U run(H self){
- H loader=0;
+ H loader=0,f8=hideF8(game);
  I com=CoInitializeEx(0,2);
  Q start=GetTickCount64(),colorAt=0;
  H mon=0;
@@ -351,6 +397,7 @@ static U run(H self){
  maskRead=xi?(U(*)(void))GetProcAddress(xi,"vise_xinput_get_suppress_mask"):0;
  maskSet=xi?(void(*)(uint16_t))GetProcAddress(xi,"vise_xinput_set_suppress_mask"):0;
  rawRead=xi?(U(*)(U,RawPad*))GetProcAddress(xi,"vise_xinput_get_raw_state"):0;
+ findKeyBlock();
  optSDL=0;usbTail=0;sonyLive=0;usbScore=0;resetPad();
  clearMouse();lastF10=1;if(autoFallback){mouseMode=1;autoFallback=0;}
  if(com<0){fail(2);goto done;}
@@ -360,7 +407,7 @@ static U run(H self){
  CreateEnvironment create=loader?(CreateEnvironment)GetProcAddress(loader,"CreateCoreWebView2EnvironmentWithOptions"):0;
  if(!create){fail(3);goto done;}
  table[0]=(Method)query;table[1]=(Method)ref;table[2]=(Method)ref;table[3]=(Method)invoke;
- for(U i=0;i<6;i++){cb[i].v=table;cb[i].type=i;}
+ for(U i=0;i<7;i++){cb[i].v=table;cb[i].type=i;}
  if(create(0,profile,0,&cb[0])<0){fail(4);goto done;}
  webThread=GetCurrentThreadId();
  while(want){
@@ -387,9 +434,11 @@ static U run(H self){
     }
    }
   }
+  keepOwner(now);
   if(visible){closedAt=0;releaseAt=safetyEnd=usbTail=tailBeat=padHold=0;}
   // Refresh the public output mask before polling a physical device.
   guard(visible||shown||(active&&now<releaseAt));
+  keysUntil=active&&(visible||shown||now<releaseAt)?now+250:0;
   if(closedAt&&!releaseAt&&!visible&&!shown){
    guardEnded=offsetMs(now,closedAt);closedAt=0;
   }
@@ -424,7 +473,8 @@ static U run(H self){
   }
   if(visible&&draining){draining=0;call(view,32,L"{\"drain\":false}");previousGate=-1;rebaseline=1;}
   if(shown&&!visible){draining=0;webHold=0;safetyEnd=now+9000;closedAt=now;releaseAt=now+110;tailBeat=usbTail=0;padMsg.n=0;rawSent=0;firstOpen=0;frameDeadline=0;
-   fence(0);clearMouse();returnFocus();
+   if(mouseMode){lastMoveAt=offsetMs(lastMove,requestedAt);closeAt=offsetMs(now,requestedAt);}
+   fence(0);clearMouse();owedUntil=now+1500;returnFocus();
    call(view,32,L"{\"visible\":false}");
    if(call(controller,4,0)<0){fail(10);break;}
    shown=0;state=0;coord.n=0;initMsg.n=0;updateCard(now,active);
@@ -460,7 +510,8 @@ static U run(H self){
      call(view,32,GetModuleHandleW(L"vise-mnk.asi")?L"{\"mnk\":true}":L"{\"mnk\":false}");
      lastF10=1;appeared=now;previousGate=-1;
      if(autoFallback){mouseMode=1;autoFallback=0;}
-     waitForFrame(now);primeFirst();
+     waitForFrame(now);
+     lostAt=regainedAt=lastMove=0;ownerSeen=0;ownerNext=retakeAt=0;
      // Let the document prepare the canvas before exposing the first surface.
      call(view,32,maskRead&&maskSet&&maskRead()==65535?L"{\"isolation\":true}":L"{\"isolation\":false}");
      shown=1;exposed=0;state=2;
@@ -472,6 +523,7 @@ static U run(H self){
      }
      if(exposed){
       drivePointer(visible&&active,now);
+      if(acquired)watchOwner(now);
       // A stale gate must never survive a lost foreground or refocus.
       if(!active||!visible){guardedAt=0;usbScore=0;}
       I gate=!active||!visible?0:!maskRead||!maskSet||maskRead()!=65535?1:!guardedAt||now>=guardedAt+420?(deniedAt&&now<deniedAt+420?faultCode:2):3;
@@ -501,6 +553,8 @@ static U run(H self){
   MsgWaitForMultipleObjectsEx(0,0,(visible&&active)?8:releaseAt?12:20,0x04ff,4);
  }
 done:
+ keysUntil=0;
+ if(f8)UnhookWindowsHookEx(f8);
  webThread=0;htmlReady=0;
  stopCard();atlasFree();
  for(I attempt=0;savedMap&&attempt<3;attempt++)restoreMap();
@@ -530,7 +584,7 @@ static void begin(I show){
  if(thread)CloseHandle(thread);
  else{FreeLibrary(self);fail(2);busy=0;}
 }
-static vise_handle_t subscription;
+static vise_handle_t subscription,ticking;
 static void event(void *ctx,vise_str_view_t name,vise_str_view_t s){
  (void)name;
  const vise_host_api_v1 *host=ctx;
@@ -575,6 +629,12 @@ static void event(void *ctx,vise_str_view_t name,vise_str_view_t s){
  metric(host,"[Atlas Web] Demande -> manette prete (neutre) ",__atomic_exchange_n((Q*)&padReadyAt,0,__ATOMIC_ACQ_REL));
  metric(host,"[Atlas Web] Demande -> action manette (attente joueur incluse) ",__atomic_exchange_n((Q*)&firstActionAt,0,__ATOMIC_ACQ_REL));
  metric(host,"[Atlas Web] Protection native apres fermeture ",__atomic_exchange_n((Q*)&guardEnded,0,__ATOMIC_ACQ_REL));
+ if(closeAt){ // One group per opening, published once Atlas is closed.
+  metric(host,"[Atlas Web] Souris perdue ",__atomic_exchange_n((Q*)&lostAt,0,__ATOMIC_ACQ_REL));
+  metric(host,"[Atlas Web] Souris reprise ",__atomic_exchange_n((Q*)&regainedAt,0,__ATOMIC_ACQ_REL));
+  metric(host,"[Atlas Web] Souris dernier mouvement ",__atomic_exchange_n((Q*)&lastMoveAt,0,__ATOMIC_ACQ_REL));
+  metric(host,"[Atlas Web] Souris fermeture ",__atomic_exchange_n((Q*)&closeAt,0,__ATOMIC_ACQ_REL));
+ }
  if(!visible&&sonyLive&&usbTail&&beat-usbTail<150){
   host->emit_event(host->ctx,SV("atlas.web.reply"),SV("\"Y\""),VISE_EVENT_EMIT_DEFERRED);
  }else if(sonyLive&&(visible||(tailBeat&&beat-tailBeat<190))){
@@ -613,7 +673,7 @@ static void event(void *ctx,vise_str_view_t name,vise_str_view_t s){
  vise_str_view_t v={b,i};
  host->emit_event(host->ctx,SV("atlas.web.reply"),v,VISE_EVENT_EMIT_DEFERRED);
 }
-/* VISE 0.9.1 SDK. Atlas uses the event table shared by ABI 1.8-1.10.
+/* VISE 0.9.5 SDK. Atlas uses the event table shared by ABI 1.8-1.10.
    Keep the minimum at ABI 1.8. No access to newer draw or pause fields. */
 enum { AtlasMinMinor=8 };
 static int atlasHostOK(const vise_host_api_v1 *host){
@@ -623,10 +683,12 @@ static int atlasHostOK(const vise_host_api_v1 *host){
 VISE_PLUGIN_EXPORT vise_status_t vise_plugin_init(const vise_host_api_v1 *host,vise_plugin_info_v1 *info){
  if(!info||!atlasHostOK(host))return VISE_ERR_ABI_MISMATCH;
  info->size=sizeof(*info); info->abi_major=VISE_ABI_MAJOR;info->abi_minor=AtlasMinMinor;
- info->name=SV("Leonida Web");info->version=SV("1.0.0");info->author=SV("Leonida Atlas");
+ info->name=SV("Leonida Web");info->version=SV("1.1.0");info->author=SV("Leonida Atlas");
+ if(host->register_tick)host->register_tick(host->ctx,tick,0,&ticking);
  return host->subscribe_event(host->ctx,SV("atlas.web.request"),event,(void*)host,&subscription);
 }
 VISE_PLUGIN_EXPORT void vise_plugin_shutdown(const vise_host_api_v1 *host){
  visible=0;want=0;wakeWeb();
+ if(ticking.id){host->unregister_tick(host->ctx,ticking);ticking.id=0;}
  if(subscription.id){host->unsubscribe_event(host->ctx,subscription);subscription.id=0;}
 }

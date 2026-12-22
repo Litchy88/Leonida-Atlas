@@ -29,9 +29,42 @@ static const Guid axes[]={AXIS(0),AXIS(1),AXIS(2)};
 static Obj *di,*dev;
 static void *bound;
 static int unavailable;
+/* Windows keeps one raw mouse target per process. DirectInput receives it
+   through a hidden DIEmWin window, which the runner can replace. */
+typedef struct {W page,usage;U flags;H target;} RawDevice;
+_Static_assert(sizeof(RawDevice)==16,"RAWINPUTDEVICE");
+extern U GetRegisteredRawInputDevices(RawDevice*,U*,U);
+extern I RegisterRawInputDevices(const RawDevice*,U,U);
+extern I GetClassNameW(H,W*,I);
+static I rawMouse(RawDevice *out){ // 1 DirectInput, 2 someone else, 0 nobody, -1 unknown
+ RawDevice d[16];U n=16,got=GetRegisteredRawInputDevices(d,&n,sizeof(*d));
+ if(got==~0u)return -1;
+ for(U i=0;i<got;i++)if(d[i].page==1&&d[i].usage==2){
+  static const W want[]=L"DIEmWin";
+  W name[9]={0};
+  *out=d[i];
+  if(GetClassNameW(d[i].target,name,9)!=7)return 2;
+  for(I k=0;k<7;k++)if(name[k]!=want[k])return 2;
+  return 1;
+ }
+ return 0;
+}
+static RawDevice lender,owed; // Whose mouse DirectInput borrows, given back by stop().
+static void noteLender(void){
+ RawDevice d;
+ // VODKA's own window comes first. Its game window only replaces a destroyed one.
+ if(rawMouse(&d)==2&&(!lender.page||!IsWindow(lender.target)))lender=d;
+}
+static void giveBack(void){
+ RawDevice d;
+ if(lender.page&&!rawMouse(&d)&&(!lender.target||IsWindow(lender.target)))RegisterRawInputDevices(&lender,1,sizeof(lender));
+ owed=lender;lender=(RawDevice){0};
+}
 static void stop(void){
- if(dev){dev->device->unacquire(dev);dev->device->release(dev);dev=0;}
+ I held=!!dev;
+ if(dev){noteLender();dev->device->unacquire(dev);dev->device->release(dev);dev=0;}
  if(di){di->driver->release(di);di=0;}
+ if(held)giveBack();
  bound=0;
 }
 static int relative(void *win,int32_t *xyz){
@@ -49,16 +82,18 @@ static int relative(void *win,int32_t *xyz){
   bound=win;
  }
  if(dev->device->read(dev,12,xyz)>=0)return 1;
+ noteLender();
  if(dev->device->acquire(dev)<0)return 0;
  return dev->device->read(dev,12,xyz)>=0;
 }
+static _Atomic Q lastMove;
 static int mouseMode=1,acquired,prevKeys,lastF10,autoFallback;
 static Q retryMouse,probeAt,ackAt,nextTry;
-static I pointerReady,receivedMotion,restarts,frameReady,firstOpen,primed;
+static I pointerReady,receivedMotion,restarts,frameReady,firstOpen;
 static Q frameDeadline,armedAt;
 static I rebaseline,padInUse;
 static void waitForFrame(Q now){
- padInUse=0;frameReady=0;frameDeadline=now+180;armedAt=0;primed=0;
+ padInUse=0;frameReady=0;frameDeadline=now+180;armedAt=0;
 }
 static int frameCanSample(Q now){
  if(!frameDeadline)return 1;
@@ -119,6 +154,7 @@ static void sampleMouse(I active,Q now){
  }
  // Do not treat stale DirectInput deltas as proof that the visible pointer moved.
  if(!armedAt)armedAt=now;
+ if(xyz[0]||xyz[1])lastMove=now;
  if(xyz[0]||xyz[1]||xyz[2]||keys!=prevKeys)postMouse(xyz[0],xyz[1],xyz[2],keys);
  prevKeys=keys;
  // Reopen a silent device without dropping any held click. A second,
@@ -126,9 +162,8 @@ static void sampleMouse(I active,Q now){
  if(!receivedMotion&&pointerReady&&!keys&&!xyz[0]&&!xyz[1]&&!xyz[2]&&now>=probeAt){
   if(!restarts){
    restarts=1;probeAt=now+520;
-   // Silence is normal on a controller. Check health without releasing the device.
-   I discard[3]={0};
-   if(!relative(game,discard)){stop();unavailable=0;}
+   // The successful read above already checked device health.
+   // Another read would consume motion arriving between polls.
   }else if(firstOpen&&restarts==1&&now>=armedAt+1000&&!padInUse){
    restarts=2;stop();unavailable=0;acquired=pointerReady=0;nextTry=now+32;
    call(controller,12,0);
@@ -136,12 +171,13 @@ static void sampleMouse(I active,Q now){
  }
 }
 
-// Warm up DirectInput only on an explicit foreground open. No clicks are forwarded.
-static void primeFirst(void){
- if(!firstOpen||!mouseMode||primed)return;
- // Do not acquire/release DirectInput just to warm it up. One acquisition
- // after the first frame; never register a second raw input destination here.
- primed=1;
+// VODKA's game window can take the mouse just after we gave it back. VODKA counts
+// that against its fast mouse thread and drops it for the session after three.
+static Q owedUntil;
+static void keepOwner(Q now){
+ RawDevice d;
+ if(dev||now>=owedUntil||owed.target==game||!IsWindow(owed.target))return;
+ if(rawMouse(&d)==2&&d.target==game)RegisterRawInputDevices(&owed,1,sizeof(owed));
 }
 static void drivePointer(I active,Q now){
  if(!active){sampleMouse(0,now);return;}

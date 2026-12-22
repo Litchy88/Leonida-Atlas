@@ -2261,7 +2261,7 @@ function marker(g, sz) {
 function drawPoints() {
   hits = [];
   cityHits = [];
-  const r = clamp((small() ? 12.5 : 15) * S.size, 11, 23),
+  const r = clamp((small() ? 12.5 : 15) * S.size, 11, 30),
     z = cam.z,
     spacing = r * 2 + (visible.length > 2500 && z < 19 ? 34 : visible.length > 600 && z < 13 ? 22 : 9);
   const cells = new Map(),
@@ -2270,7 +2270,7 @@ function drawPoints() {
   const source=[];
   for(const p of visible){
    if(p.id===selected||Math.abs(p.x-cam.x)*z>w+35||Math.abs(p.y-cam.y)*z>h+35)continue;
-   const q=projectPoint(p);if(inFrame(q,30))source.push(q);
+   const q=projectPoint(p);if(inFrame(q,Math.max(30,r+6)))source.push(q);
   }
   function projectPoint(p) {
     return { ...project(p), p };
@@ -2513,13 +2513,12 @@ function upgradeV1(old){
  for(const t of [v,...v.profiles])t.enabled=[...new Set(t.enabled.flatMap(k=>[k,...(Object.hasOwn(extra,k)?extra[k]:[])]))];
  return v;
 }
-function validateExtra(input,res,ids,check){
+function validateExtra(input,res,known,check){
  const checkedAlbum=values=>{
   if(values===undefined)return sets.map(()=>0);
   check(Array.isArray(values)&&values.length===18&&values.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=sets[i]));
   return values.slice();
  };
- const known=a=>{check(Array.isArray(a)&&a.every(s=>ids.has(s)));return [...new Set(a)]};
  const counts=a=>{if(a===undefined)return manual.map(()=>0);check(Array.isArray(a)&&a.length===manual.length&&a.every(n=>Number.isFinite(n)&&n>=0&&n<=1e12));return a.slice()};
  res.counts=counts(input.counts);
  const part=x=>{
@@ -3337,7 +3336,7 @@ function showLayers() {
     'Calques et style',
     '<div class="split">' +
       themes.map((t, i) => btn('theme', t.name, 'btn ' + (S.theme === i ? 'active' : ''), i)).join('') +
-      '</div><div class="row" style="margin:15px 0"><label class="sub fill" for="size">Taille des icônes</label><input id="size" type="range" min="0.7" max="1.45" step=".05" value="' +
+      '</div><div class="row" style="margin:15px 0"><label class="sub fill" for="size">Taille des icônes</label><input id="size" type="range" min="0.7" max="2" step=".05" value="' +
       S.size +
       '" style="accent-color:var(--pink)"></div>' +
       '<div class="sep"></div>' +
@@ -3623,7 +3622,10 @@ function fit(list) {
   );
 }
 // Importer uniquement les champs et identifiants attendus.
+// Places and categories missing from this version, dropped by the last validate().
+let dropped = 0;
 function validate(input) {
+  dropped = 0;
   if (
     !input ||
     typeof input !== 'object' ||
@@ -3656,26 +3658,28 @@ function validate(input) {
     res.pins[id] = { id, k: 'mine', area: 'Repère personnel', ...patch(p) };
     ids.add(id);
   }
+  const known = (list, has) => {
+    check(Array.isArray(list));
+    const kept = [...new Set(list)].filter(has);
+    if (kept.length < new Set(list).size) dropped++;
+    return kept;
+  };
+  const place = (id) => ids.has(id);
   for (const [id, p] of Object.entries(input.edits)) {
-    check(ids.has(id) && !isUser(id));
+    if (!ids.has(id) || isUser(id)) { dropped++; continue; }
     res.edits[id] = patch(p);
   }
   for (const k of ['stars', 'done', 'hidden']) {
-    check(Array.isArray(input[k]) && input[k].every((id) => ids.has(id)));
-    res[k] = [...new Set(input[k])];
+    res[k] = known(input[k], place);
   }
   function filter(v) {
-    check(
-      Array.isArray(v.enabled) &&
-        v.enabled.every((k) => typeof k === 'string' && k !== 'mine' && Object.hasOwn(cats, k)),
-    );
     const layers = defaults().layers;
     for (const k in layers) if (typeof v.layers?.[k] === 'boolean') layers[k] = v.layers[k];
     return {
-      enabled: [...new Set(v.enabled)],
+      enabled: known(v.enabled, (k) => typeof k === 'string' && k !== 'mine' && Object.hasOwn(cats, k)),
       layers,
       theme: [0, 1, 2].includes(v.theme) ? v.theme : 0,
-      size: Number.isFinite(v.size) ? clamp(v.size, 0.7, 1.45) : 1,
+      size: Number.isFinite(v.size) ? clamp(v.size, 0.7, 2) : 1,
       standard: !!v.standard, zone:validZone(v.zone),
       starsOnly: !!v.starsOnly,
       hideDone: !!v.hideDone,
@@ -3696,12 +3700,12 @@ function validate(input) {
     );
     return { name: str(t.name, 80), pts: t.pts.map(({ x, y }) => ({ x, y })), id: t.id, off: !!t.off };
   });
-  validateExtra(input,res,ids,check);
+  validateExtra(input,res,(list) => known(list, place),check);
   return res;
 }
 function download() {
   const url = URL.createObjectURL(
-    new Blob([JSON.stringify({ format: 'leonida-2', data: getState() }, null, 2)], {
+    new Blob([JSON.stringify({ format: 'leonida-2', data: getState(), game: window.atlasGame?.save() }, null, 2)], {
       type: 'application/json',
     }),
   );
@@ -3732,6 +3736,7 @@ $('import').onchange = async (e) => {
         closeInfo();
         cancelMode();
         scope='';scopeKind='';hydrate(next);
+        window.atlasGame?.load(obj.game);
         goTab('map');
         if (S.view) center(S.view.x, S.view.y, S.view.z);
         update();
@@ -4389,12 +4394,17 @@ async function start() {
   delete db.rows;
   buildPaths();
   let state = defaults();
+  let saved = null, failed = false;
   try {
-    const saved = localStorage.getItem(storageKey);
+    saved = localStorage.getItem(storageKey);
     if (saved) state = validate(JSON.parse(saved));
   } catch {
+    failed = true;
     pop('Sauvegarde indisponible. Tu peux restaurer un export JSON.');
   }
+  // The next save overwrites the original, so keep what could not be read in full.
+  if (saved && (failed || dropped))
+    try { localStorage.setItem(storageKey + '.secours', saved); } catch {}
   hydrate(state);
   setFold(folded);
   panel();

@@ -1,5 +1,5 @@
-LEONIDA ATLAS 1.0.0  •  MOD COMPLET
-Consulte PROJECT_STATE.md pour les vérifications en attente.
+LEONIDA ATLAS 1.1.0  •  MOD COMPLET
+Nouveautés et limites connues : NOTES-1.1.0.md.
 Projet indépendant pour le jeu en solo sous Windows x64.
 
 LANGUE / LANGUAGE
@@ -11,7 +11,7 @@ Les titres anglais du journal sont des traductions indicatives.
 For installation instructions in English, see INSTALL-EN.txt.
 
 PRÉREQUIS
-VODKA 0.8.0 ou 0.8.1 avec VISE 0.9.1 opérationnel et son plugin vise-luau.asi.
+VODKA 0.8.0 ou plus récent (testé en 0.9.0) avec VISE 0.9.1 opérationnel et son plugin vise-luau.asi.
 Microsoft Edge WebView2 Runtime x64 installé. Le chargeur est inclus.
 Aucun ancien ZIP Atlas ni installation de l’application de bureau nécessaire.
 Le jeu, VODKA, VISE et le runtime WebView2 ne sont pas fournis.
@@ -50,8 +50,9 @@ AtlasPointer, AtlasSouris et atlas_gps ne sont pas requis.
 Le mod charge la page livrée dans plugins\Leonida. Conserve le même chemin
 pour les mises à jour. Si tu utilisais une version de bureau avec le mod,
 exporte ta progression depuis l’ancienne version avant de la remplacer.
-Le stockage local d’une page peut dépendre de son chemin. Conserve les
-sauvegardes des dossiers pour restaurer également les tournées et options.
+Le stockage local d’une page peut dépendre de son chemin. Depuis la 1.1.0,
+l’export contient aussi les tournées, le journal et les touches. Pour une version
+plus ancienne, conserve les sauvegardes des dossiers.
 
 AFFICHAGE
 F8 → bouton HDR, SDR ou Auto → Fenêtre, HDR et opacité → Affichage.

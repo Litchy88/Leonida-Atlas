@@ -1,0 +1,9 @@
+/plugins/LeonidaWeb.asi
+/plugins/Leonida/WebView2Loader.dll
+/plugins/Leonida/images/
+/scripts/atlas/photos/
+/Documentation/source/obj/
+node_modules/
+*.log
+*.zip
+scripts/.data/

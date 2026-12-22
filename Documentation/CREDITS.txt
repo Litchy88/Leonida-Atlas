@@ -1,4 +1,4 @@
-Leonida Atlas • Édition en jeu 1.0.0 • Projet personnel indépendant et non officiel
+Leonida Atlas • Édition en jeu 1.1.0 • Projet personnel indépendant et non officiel
 
 Code Luau et données adaptés depuis Leonida Atlas 2.2. Remerciements à ShikoMT
 pour Leonida Map, le modèle de lecture du joueur (mod/leonida_tracker.luau) et les
@@ -11,6 +11,9 @@ Le GPS utilise les fonctions de destination de VISE 0.9.1.
 VISE, letilav0 et contributeurs. Appels de l'interface publique, adaptation du
 principe de gestion des entrées de scripts/lib/ui_kit_game.luau. Licence MIT jointe.
 https://github.com/letilav0/VISE/tree/v0.9.1
+Blocage du clavier par la fonction publique blockGameInput de VISE. Principe
+observé dans Kerosene, ACDevkit, licence MIT. Aucun code copié.
+https://github.com/ACDevkit/Kerosene
 Police Outfit et photos chargées depuis les ressources 2.2 incluses. Voir son fichier Licences.txt.
 
 Données cartographiques et lieux issus de Open GTA 6 Map, fbritoferreira et contributeurs
@@ -54,7 +57,7 @@ Notes consultées pour les raccourcis, le lanceur et la gestion des écrans
 https://github.com/skuza-oss/vodka/releases/tag/v0.8.0
 https://github.com/skuza-oss/vodka/releases/tag/v0.8.1
 
-VISE SDK v0.9.1 - https://github.com/letilav0/VISE/tree/v0.9.1
+VISE SDK v0.9.5 - https://github.com/letilav0/VISE/tree/v0.9.5
 
 
 Périmètre des licences
@@ -66,5 +69,5 @@ Périmètre des licences
 • La permission de ShikoMT a été rapportée par le porteur du projet.
   Son périmètre et les droits des fournisseurs de photos, images, sons et
   données complémentaires sont à confirmer avant redistribution publique.
-Aucune licence globale n’est choisie ici pour le code propre à Leonida Atlas.
+Le code original de Litchy est sous licence MIT (LICENSE). Les composants tiers restent sous leurs propres conditions.
 La mention CC BY des données ne couvre pas automatiquement les ressources visuelles.

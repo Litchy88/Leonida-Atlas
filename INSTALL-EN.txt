@@ -1,6 +1,6 @@
-LEONIDA ATLAS 1.0.0 • Windows x64 • Single player
-For hotkeys and controller tests, read NOTES-1.0.0.txt.
-Targets VODKA 0.8.0 or 0.8.1, VISE 0.9.1 with vise-luau.asi and Microsoft Edge WebView2 Runtime x64.
+LEONIDA ATLAS 1.1.0 • Windows x64 • Single player
+For hotkeys and controller tests, read NOTICE-Atlas.txt.
+Tested with VODKA 0.9.0 and VISE 0.9.1. Designed for VODKA 0.8.0 and later. Requires vise-luau.asi and Microsoft Edge WebView2 Runtime x64.
 The game, launcher, VISE and WebView2 runtime are not bundled.
 
 1. If upgrading, export your Atlas progress in Settings. Close the game and launcher.

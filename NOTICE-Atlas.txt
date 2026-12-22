@@ -1,0 +1,19 @@
+Leonida Atlas 1.1.0 | Windows x64 | Mise à jour depuis 1.0.0 / Upgrade from 1.0.0
+
+Fermer le jeu et VODKA. Exporter la progression Atlas. Sauvegarder les trois fichiers
+ci-dessous hors du dossier du jeu. Copier plugins et scripts dans VODKA en remplaçant les
+fichiers Atlas. Les trois fichiers doivent venir de la même version.
+Retour arrière : fermer le jeu puis restaurer les trois originaux.
+
+Close the game and VODKA. Export your Atlas progress. Back up the three files below outside
+VODKA. Merge plugins and scripts into VODKA, replacing the Atlas files. All three files must
+come from the same release. To roll back, restore the originals with the game closed.
+
+plugins/LeonidaWeb.asi
+plugins/Leonida/Atlas.html
+scripts/leonida_atlas.luau
+
+Une touche ou une commande reste bloquée : fermer avec F8, ou F12 en secours.
+A key or control stays blocked: close with F8, or F12 as a fallback.
+Signaler un problème / Report a problem: https://github.com/Litchy88/Leonida-Atlas/issues
+Third-party terms stay in force. See Documentation/CREDITS.txt.
