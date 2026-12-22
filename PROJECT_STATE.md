@@ -1,4 +1,4 @@
-# 1.1.1 • 22 décembre 2026 (branche `zoom-molette`, non publiée)
+# 1.1.1 • 22 décembre 2026, étiquette `v1.1.1`
 
 Code de la rc.2 renuméroté. Notes : `NOTES-1.1.1.md`. Essai en jeu de la rc.2 par Litchy (asi 65ddf750) : 6 ouvertures, aucun démarrage à froid, première à 125 ms, aucune erreur. Non revérifiés en jeu : tournées, GPS, manette Xbox, VISE autre que 0.9.1.
 
