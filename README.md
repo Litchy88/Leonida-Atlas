@@ -1,6 +1,6 @@
 # 🌴 Leonida Atlas — v1.1.2
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/nSXJh7j5D)
+[![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/y5n4WAd8M)
 
 **An interactive in-game map and progression companion for GTA VI, powered by VODKA, VISE and WebView2.**
 
@@ -181,7 +181,7 @@ Leonida Atlas does not automatically import or modify your GTA VI story progress
 
 ## 💬 Join our Discord Community
 
-Join the Leonida Atlas community on [Discord]([https://discord.gg/y5n4WAd8M)
+Join the Leonida Atlas community on [Discord](https://discord.gg/y5n4WAd8M)
 
 - 📢 Latest updates and announcements
 - 🐛 Bug reports and technical support
