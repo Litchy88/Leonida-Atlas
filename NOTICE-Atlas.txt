@@ -1,4 +1,4 @@
-Leonida Atlas 1.1.1 | Windows x64 | Mise à jour depuis 1.0.0 ou 1.1.0 / Upgrade from 1.0.0 or 1.1.0
+Leonida Atlas 1.1.2 | Windows x64 | Mise à jour depuis 1.0.0, 1.1.0 ou 1.1.1 / Upgrade from 1.0.0, 1.1.0 or 1.1.1
 
 Fermer le jeu et VODKA. Exporter la progression Atlas. Sauvegarder les trois fichiers
 ci-dessous hors du dossier du jeu. Copier plugins et scripts dans VODKA en remplaçant les

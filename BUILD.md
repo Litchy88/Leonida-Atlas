@@ -1,4 +1,4 @@
-# Construire et vérifier Leonida Atlas 1.1.1
+# Construire et vérifier Leonida Atlas 1.1.2
 
 ## Organisation
 

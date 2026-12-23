@@ -685,7 +685,7 @@ static int atlasHostOK(const vise_host_api_v1 *host){
 VISE_PLUGIN_EXPORT vise_status_t vise_plugin_init(const vise_host_api_v1 *host,vise_plugin_info_v1 *info){
  if(!info||!atlasHostOK(host))return VISE_ERR_ABI_MISMATCH;
  info->size=sizeof(*info); info->abi_major=VISE_ABI_MAJOR;info->abi_minor=AtlasMinMinor;
- info->name=SV("Leonida Web");info->version=SV("1.1.2-rc.1");info->author=SV("Leonida Atlas");
+ info->name=SV("Leonida Web");info->version=SV("1.1.2");info->author=SV("Leonida Atlas");
  if(host->register_tick)host->register_tick(host->ctx,tick,0,&ticking);
  return host->subscribe_event(host->ctx,SV("atlas.web.request"),event,(void*)host,&subscription);
 }

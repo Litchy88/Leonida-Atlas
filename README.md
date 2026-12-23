@@ -1,4 +1,4 @@
-# 🌴 Leonida Atlas — v1.1.1
+# 🌴 Leonida Atlas — v1.1.2
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/nSXJh7j5D)
 
@@ -56,6 +56,7 @@ The application runs directly alongside the game, without requiring a separate a
 - Automatic input detection.
 - Keyboard and mouse remain the primary input method.
 - Controller navigation, map movement and zoom.
+- L1 / R1 (LB / RB) switch between Map, My places, Progress and Tours.
 - Designed to prevent unintended gameplay actions while using Atlas.
 
 ### 🖥️ Responsive Interface
@@ -88,7 +89,7 @@ The language can be changed directly from the application settings without resta
 |---|---|
 | Operating system | Windows x64 |
 | VODKA | 0.8.0 or later (tested in game with 0.9.0) |
-| VISE | 0.9.1 (tested in game) |
+| VISE | 0.9.1 or 0.9.7 (tested in game) |
 | Microsoft Edge WebView2 Runtime | Required |
 
 Other versions may work but are not officially validated.
@@ -122,6 +123,8 @@ Some shortcuts may depend on your configuration or other installed mods.
 
 ## ⚡ Performance & Stability
 
+Version 1.1.2 adds tab switching with L1 / R1 (LB / RB). The right stick scrolls the main panel.
+
 Version 1.1.1 makes the map smoother:
 
 - The mouse wheel zooms progressively instead of jumping.
@@ -137,7 +140,7 @@ Version 1.1.0 focuses on reliability:
 - Unknown places no longer wipe saved progression. Unreadable saves are copied first.
 - If the map page stops, press F8 to reopen it.
 
-See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.1.md).
+See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.2.md).
 
 Version 1.0.0 brings together numerous improvements developed throughout the private testing phase:
 
@@ -160,7 +163,7 @@ The release has undergone several automated and simulated validation procedures:
 - 28 Luau integration scenarios.
 - 9 native component tests.
 
-Version 1.1.1 release candidates were played on the developer's PC using VODKA 0.9.0 and VISE 0.9.1, with 47 openings over two sessions. Routes, GPS and Xbox controllers were not rechecked in game for this version.
+The 1.1.2 release candidate was opened twice in game with a controller, using VODKA 0.9.0 and VISE 0.9.7. Version 1.1.1 release candidates were played on the developer's PC using VODKA 0.9.0 and VISE 0.9.1, with 47 openings over two sessions. Routes, GPS and Xbox controllers were not rechecked in game for these versions.
 
 Automated tests do not replace real gameplay testing. Additional community feedback is welcome, particularly from users with different hardware and display configurations.
 

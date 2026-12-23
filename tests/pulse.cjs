@@ -47,6 +47,9 @@ try{
  await sample();await sample(1024);await wait(400);await sample(1024);await sample();assert.equal(await where(),'saved','held: one step');
  await sample(1536);await sample();assert.equal(await where(),'saved','both together: nothing');
  await tap(512);assert.equal(await where(),'map');
+ // Changing tab cancels the drawing mode: L1 / R1 must not wipe a path being drawn.
+ await test("setMode('route');points.push({x:1,y:1},{x:2,y:2})");await tap(1024);await tap(512);
+ assert.deepEqual(await test("[mode,points.length]"),['route',2],'path kept');await test("cancelMode()");
  await test(`modal("Test",'<p>Test</p>'.repeat(200));$('modal').scrollTop=0`);
  await sample();await sample(1024);await wait(90);await sample();assert.equal(await where(),'dialog');await check("$('modal').scrollTop>0");
  await test("$('modal').close()");await give({padGate:[3,4,3,3]});console.log("PASS L1 R1 tabs");
