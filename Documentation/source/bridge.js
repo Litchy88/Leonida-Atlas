@@ -1199,7 +1199,7 @@ const pad=(()=>{
   const n=el('lp-health');
   const device=webIndex>=0?'WebView2':['aucune donnée','VISE SDL3','SDL3 direct','XInput','DualSense USB / DI'][via]||'attente';
   const state=['Fenêtre inactive','Masque XInput absent','Attente du script',device,'Action lue par le jeu · ferme Atlas','Erreur de contrôle VISE','Navigation suspendue · utilise la souris ou F8','Protection VISE incomplète · relâche la manette et ferme avec F8'][gate]||'Initialisation';
-  const text='Atlas 1.1.1 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
+  const text='Atlas 1.1.2-rc.1 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
   const status=['Filtre standard','SDL indisponible · vérifier VODKA','Lecture USB indisponible','Filtre SDL appliqué · à vérifier en jeu','Filtre SDL refusé','Restauration SDL en attente','Aucune manette SDL · vérifier le mode SDL de VODKA','Modèle USB absent de SDL','Plusieurs DualSense identiques · filtre suspendu','Ouverture SDL refusée','DualSense non ouverte par le jeu via SDL','Liste SDL indisponible · vérifier VODKA','Entrée encore visible dans SDL · ferme avec F8'][shield]||'';
   const feedback=score?'VISE · '+(score-1)+'/8 demandes acceptées':'';
   if(n)n.textContent=pref().mode==='off'?'Navigation manette désactivée':text+' · '+status+(feedback?' · '+feedback:'');
@@ -1272,7 +1272,7 @@ const pad=(()=>{
  }
  function hints(){
   const ps=pref().icons==='ps'||(pref().icons==='auto'&&kind===2);
-  label.textContent=   (ps?'✕ Choisir　○ Retour　△ Filtres　□ Favori　R3 Position':'A Choisir　B Retour　Y Filtres　X Favori　RS Position')+'　·　'+(ps?'L1 / R1':'LB / RB')+' Défiler'+(closeTime()?'　·　Maintenir '+(ps?'○':'B')+' pour fermer':'');
+  label.textContent=   (ps?'✕ Choisir　○ Retour　△ Filtres　□ Favori　R3 Position':'A Choisir　B Retour　Y Filtres　X Favori　RS Position')+'　·　'+(ps?'L1 / R1':'LB / RB')+' Onglets'+(closeTime()?'　·　Maintenir '+(ps?'○':'B')+' pour fermer':'');
   if(!label.matches(':popover-open'))label.showPopover()
  }
  function settings(){
@@ -1282,7 +1282,7 @@ const pad=(()=>{
    '<p class="tiny">Clavier et souris toujours prioritaires. Ouvre Atlas depuis le téléphone. Relâche les commandes avant de naviguer.</p>'+
    [['speed','Vitesse du curseur',10,100],['zoom','Vitesse du zoom',10,100],['dead','Zone morte',0,45]].map(([k,n,l,h])=>'<label class="la-slider"><span>'+n+'</span><input id="lp-'+k+'" type="range" min="'+l+'" max="'+h+'" value="'+c[k]+'"><b>'+c[k]+' %</b></label>').join('')+
    select('icons','Boutons',{auto:'Automatique',ps:'PlayStation',xb:'Xbox'})+
-   '<p class="tiny">Stick gauche · Curseur　 Stick droit · Carte ou défilement dans un menu<br>Gâchettes · Zoom　 Croix directionnelle · Menus<br>Rond / B · Retour　 L1 / R1 · Défiler<br>Automatique ignore les très faibles mouvements à la prise en main. Activée répond dès la sortie de zone morte.</p>'+
+   '<p class="tiny">Stick gauche · Curseur　 Stick droit · Carte ou défilement dans un menu<br>Gâchettes · Zoom　 Croix directionnelle · Menus<br>Rond / B · Retour　 L1 / R1 · Onglets<br>Automatique ignore les très faibles mouvements à la prise en main. Activée répond dès la sortie de zone morte.</p>'+
    select('closeMs','Maintenir ○ / B pour fermer',{'500':'0,5 s','700':'0,7 s','1000':'1 s','0':'Désactivé'})+
    select('isolate','DualSense USB · Isolation',{off:'Standard',sdl:'SDL · essai'})+
    '<p class="tiny">Standard utilise VISE. Si SDL ne voit aucune manette, l’essai peut continuer via VISE après 8 réponses positives. Le compteur ne garantit pas l’isolation. Si le jeu réagit, ferme avec F8.</p>'+
@@ -1332,6 +1332,13 @@ const pad=(()=>{
    grabbing=true;keys=0;moveMouse([0,0,0,1]);return
   }
   clearFocus();activate(t)
+ }
+ // L1 / R1 change tab on the main screen and in the tour list. Other dialogs scroll.
+ const paging=()=>!document.querySelector('.la-select')&&(!el('modal').open||!!el('lt-tracks'));
+ function turnTab(d){
+  const tabs=[...el('nav').children],at=el('modal').open?tabs.indexOf(el('la-main')):tabs.findIndex(n=>n.classList.contains('active'));
+  clearFocus();el('modal').close();
+  tabs[(at+d+tabs.length)%tabs.length].click()
  }
  function scrollZone(fallback){
   const menu=document.querySelector('.la-select');if(menu)return menu;
@@ -1390,7 +1397,10 @@ const pad=(()=>{
    if(!(b&2)){backAt=null;back()}
    return
   }
-  if(edge&1536)scroll(scrollZone(true),edge&512?-64:64);
+  if(edge&1536){
+   if(!paging())scroll(scrollZone(true),edge&512?-64:64);
+   else if((b&1536)!==1536&&!grabbing)turnTab(edge&512?-1:1)
+  }
   if(edge&1)choose();
   else if(!el('modal').open){
    if(edge&8){clearFocus();action('profiles')}
@@ -1412,10 +1422,10 @@ const pad=(()=>{
    clearFocus();px+=x*scale;py+=y*scale;place();
    if(grabbing)moveMouse([0,0,0,1])
   }
-  const panel=(u||v||buttons&1536)?scrollZone(!!(buttons&1536)):null;
+  const paged=paging()?0:buttons&1536,panel=(u||v||paged)?scrollZone(!!paged):null;
   if(panel&&!grabbing){
    stopPan();
-   if(buttons&1536)scroll(panel,(buttons&512?-1:1)*dt*680);
+   if(paged)scroll(panel,(buttons&512?-1:1)*dt*680);
    else if(!buttons)scroll(panel,v*dt*860)
   }else if(!el('modal').open&&!document.querySelector('.la-select')&&!gesture&&!grabbing&&!buttons){
    if(u||v){api.panning=!z&&!buttons;center(cam.x+u*scale/cam.z,cam.y+v*scale/cam.z,cam.z)}

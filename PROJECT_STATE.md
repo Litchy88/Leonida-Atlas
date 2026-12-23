@@ -1,3 +1,7 @@
+# 1.1.2-rc.1 • 23 décembre 2026 (branche `onglets-manette`, non publiée)
+
+Demande du testeur externe : L1 et R1 pour changer d'onglet (`turnTab` dans `bridge.js`, test dans `pulse.cjs`). Pas encore essayé en jeu.
+
 # 1.1.1 • 22 décembre 2026, étiquette `v1.1.1`
 
 Code de la rc.2 renuméroté. Notes : `NOTES-1.1.1.md`. Essai en jeu de la rc.2 par Litchy (asi 65ddf750) : 6 ouvertures, aucun démarrage à froid, première à 125 ms, aucune erreur. Non revérifiés en jeu : tournées, GPS, manette Xbox, VISE autre que 0.9.1.

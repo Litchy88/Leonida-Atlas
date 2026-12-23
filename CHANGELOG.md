@@ -1,5 +1,9 @@
 # Historique
 
+## 1.1.2-rc.1 • Test privé
+
+- Manette : L1 et R1 (LB et RB) passent d'un onglet à l'autre, Carte, Mes lieux, Progression et Tournées. Ils ne font plus défiler le panneau principal ni la liste des tournées : le stick droit le fait. Dans les autres fenêtres, ils défilent comme avant.
+
 ## 1.1.1 • 22 décembre 2026
 
 - Premier F8 : si le jeu n'était pas au premier plan pendant son chargement, Atlas abandonnait son préchargement après environ 6 secondes et la première ouverture prenait 1 à 2 secondes. Il attend maintenant le retour au jeu.

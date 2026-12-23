@@ -5,8 +5,9 @@ Rond ou B revient en arrière. Maintenir 0,7 s ferme Atlas directement.
 Réglages en jeu → Manette permet de choisir 0,5 s, 0,7 s, 1 s ou de désactiver
 l’appui long. Un bouton Fermer Atlas est aussi disponible. F8 reste inchangé.
 Le stick droit fait défiler le menu ouvert, même hors de la liste déroulante.
-Sur la carte, survole le panneau ou la fiche pour défiler. L1 et R1 permettent
-aussi de monter et descendre. Hors des panneaux le stick droit déplace la carte.
+Sur la carte, survole le panneau ou la fiche pour défiler. L1 et R1 passent d'un
+onglet à l'autre : Carte, Mes lieux, Progression, Tournées. Dans les autres
+fenêtres, ils font défiler. Hors des panneaux le stick droit déplace la carte.
 
 DUALSENSE USB • ESSAI 1.1.1
 Testé avec VODKA 0.9.0 et VISE 0.9.1. Utilise une seule DualSense.
@@ -73,7 +74,7 @@ Triangle / Y       Mes filtres sur la carte
 Carré / X          Favori du lieu sélectionné
 R3 / RS            Ma position
 Directions         Élément précédent ou suivant, gauche et droite pour les curseurs
-L1 ou R1 / LB ou RB    Défiler dans le menu ou le panneau
+L1 ou R1 / LB ou RB    Onglet précédent ou suivant, défiler dans les autres fenêtres
 
 Réglages en jeu → Manette. En automatique, la prise en main ignore les petits
 mouvements. Activée répond dès la sortie de zone morte. Désactivée coupe la

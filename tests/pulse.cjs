@@ -37,8 +37,19 @@ try{
  await test("setFold(false);$('query').value='cascade';$('query').dispatchEvent(new Event('input',{bubbles:true}))");await wait(400);
  await page.waitForFunction(()=> $('panelMain').scrollHeight>$('panelMain').clientHeight+1);
  await give({padGate:[3,4,3,3]});
- await sample();await sample(1024);await wait(90);await sample();
+ await test("(()=>{const r=$('panelMain').getBoundingClientRect();give({motion:[-9999,-9999,0,0]});give({motion:[r.x+r.width/2,r.y+r.height/2,0,0]})})()");await wait(200);
+ await sample();await sample(0,0,0,0,-800);await wait(90);await sample();
  await check("$('panelMain').scrollTop>0");console.log("PASS panel scroll");
+ // L1 / R1 step through the header tabs, in both directions, wrapping at the ends.
+ const where=()=>test("$('modal').open&&$('lt-tracks')?'tours':$('modal').open?'dialog':document.querySelector('#nav button.active').dataset.id");
+ await test("action('tab','map')");
+ for(const [b,seen] of [[1024,'saved'],[1024,'progress'],[1024,'tours'],[1024,'map'],[512,'tours'],[512,'progress'],[512,'saved'],[512,'map']]){await tap(b);assert.equal(await where(),seen)}
+ await sample();await sample(1024);await wait(400);await sample(1024);await sample();assert.equal(await where(),'saved','held: one step');
+ await sample(1536);await sample();assert.equal(await where(),'saved','both together: nothing');
+ await tap(512);assert.equal(await where(),'map');
+ await test(`modal("Test",'<p>Test</p>'.repeat(200));$('modal').scrollTop=0`);
+ await sample();await sample(1024);await wait(90);await sample();assert.equal(await where(),'dialog');await check("$('modal').scrollTop>0");
+ await test("$('modal').close()");await give({padGate:[3,4,3,3]});console.log("PASS L1 R1 tabs");
  await test("window.heartbeat=setInterval(()=>give({padGate:[3,4,3,3]}),400)")
  const cam0=await test('cam.y');
  await test(`modal("Test",'<select id="demo">'+Array.from({length:28},(_,i)=>'<option>'+i+'</option>').join('')+'</select>'+'<p>Test</p>'.repeat(100));$('modal').scrollTop=0`);
