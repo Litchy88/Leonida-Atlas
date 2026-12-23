@@ -181,7 +181,7 @@ Leonida Atlas does not automatically import or modify your GTA VI story progress
 
 ## 💬 Join our Discord Community
 
-Join the Leonida Atlas community on [Discord](https://discord.gg/nSXJh7j5D)!
+Join the Leonida Atlas community on [Discord]([https://discord.gg/y5n4WAd8M)
 
 - 📢 Latest updates and announcements
 - 🐛 Bug reports and technical support
