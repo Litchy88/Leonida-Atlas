@@ -1,6 +1,6 @@
-# 1.1.2 • 23 décembre 2026 (branche `onglets-manette`, non publiée)
+# 1.1.2 • 23 décembre 2026, étiquette `v1.1.2`
 
-Essai en jeu de la rc.1 par Litchy : VODKA 0.9.0, VISE 0.9.7, 2 ouvertures (F8 et téléphone), manette utilisée, aucune erreur ; le journal ne dit pas quels boutons. Différence avec la rc.1 : L1 et R1 ne changent plus d'onglet pendant le tracé d'un itinéraire, car cela effaçait les points. Code final pas encore essayé en jeu. Notes : `NOTES-1.1.2.md`. Non revérifiés : tournées, GPS, manette Xbox.
+Essai en jeu de la rc.1 par Litchy : VODKA 0.9.0, VISE 0.9.7, 2 ouvertures (F8 et téléphone), manette utilisée, aucune erreur ; le journal ne dit pas quels boutons. Différence avec la rc.1 : L1 et R1 ne changent plus d'onglet pendant le tracé d'un itinéraire, car cela effaçait les points. Publiée avec l'accord de Litchy sans essai en jeu du code final. Notes : `NOTES-1.1.2.md`. Non revérifiés : tournées, GPS, manette Xbox.
 
 # 1.1.2-rc.1 • 23 décembre 2026
 
