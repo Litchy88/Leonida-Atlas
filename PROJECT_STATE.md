@@ -1,3 +1,32 @@
+# 1.1.3 • 24 décembre 2026, prête, pas publiée
+
+Code de la rc.2 renuméroté (bridge.js, web.c, leonida_atlas.luau) et recompilé : `LeonidaWeb.asi` `d5da913d`, pas essayé en jeu lui-même. Tests repassés sur cette version : 9 natifs, 11 suites navigateur dont la matrice (240 cas, 0 échec), Luau 30/30. Textes, `NOTES-1.1.3.md` et paquet `Leonida-Atlas-1.1.3.zip` (Bureau) prêts.
+- Publication accordée par Litchy.
+- Après publication : `VI_Menu/liste.py` (version, taille, empreintes du zip et du luau ; `6ef2e7cf...` de la 1.1.2 dans les anciennes), puis `mods.ini` d'Atlas Menu.
+- Essai du 24 décembre à 01:00 : rc.2 chargée avec tous les mods, aucune erreur.
+
+# 1.1.3-rc.2 • 24 décembre 2026 (branche `atlas-menu`, non commitée, installée avec accord, essayée en jeu)
+
+`LeonidaWeb.asi` `51144F15`. Écran gris uni à la première ouverture d'une partie (1 image en 1.1.2, 4 en rc.1). WebView2 peint sa toute première surface en `#121212` opaque, pendant 60 ms environ, même avec un fond transparent.
+- Reproduit hors du jeu avec `tests/native/flash_test.c` (manuel, petite fenêtre en bas à droite de l'écran), en gelant 0,3 s les processus de dessin quand la page se dit prête (`f.exe <dossier> nom 0 1 e`) : 6 fois sur 8, autant avec l'ancienne carte qu'avec rc.1. L'allégement n'en est pas la cause.
+- Correction : à la première ouverture seulement, la vue est montrée à côté de la zone du jeu (`asideUntil` dans `web.c`), puis mise en place quand la page envoie `V`, 150 ms après son premier dessin, ou au bout de 1 s. Coût hors du jeu : 171 ms au lieu de 78 ms, une fois par partie.
+- Résultat : 0 gris sur 16 passages forcés et 2 normaux. Mémoire identique à rc.1 : 63 Mo de VRAM après le chargement, 58 à 70 Mo carte fermée.
+- Écarté : page déclarée claire, fond transparent redonné avant l'affichage (gris toujours là) ; affichage caché pendant le chargement (gris parti, mais 159 à 310 Mo de VRAM gardés dans 9 passages sur 12) ; vue de 16 px (un morceau de page visible).
+- Limite : si le premier affichage dépasse 150 ms sur un PC lent, un reste de gris est possible.
+- Retour arrière dans VODKA : `../Outils/sauvegardes/2026-12-24_003913_728`.
+- Essai du 24 décembre à 00:40 (vidéo `2026-12-24 00-39-41`, journaux `../Outils/parties/2026-12-24_004240`, mesure `memoire-2026-12-24_003922.csv`) : première ouverture à 67,8 s sans gris, première demande -> affichage 141 ms, les suivantes 62 à 125 ms, aucune erreur.
+- **Ouvert, pas nouveau** : après des ouvertures de moins d'une seconde environ, la VRAM n'est pas toujours rendue. En jeu, 56 Mo après une fermeture, puis 236 Mo encore 60 s après la dernière. Hors du jeu, rc.1 et rc.2 donnent 57 à 285 Mo selon les passages. Cacher la vue après 1 s ou 3 s au lieu de 120 ms n'aide pas. Cause non trouvée.
+
+# 1.1.3-rc.1 • 23 décembre 2026 (branche `atlas-menu`, non commitée, installée avec accord, essayée en jeu)
+
+Allégement de la carte fermée, demandé par Litchy. `emptyMap` et `refillMap` dans `bridge.js` : les deux canvas sont vidés à la fermeture, et rien ne les recrée avant la réouverture. `web.c` cache la vue 120 ms plus tard, car une page cachée ne libère plus sa mémoire graphique ; pendant ce délai la page est transparente (`la-closed`). `saveMemory` règle `put_MemoryUsageTargetLevel` (ICoreWebView2_19, absent des vieux WebView2 : comportement d'avant). `TrySuspend` écarté : gain presque nul et tournées arrêtées.
+- Mesures hors du jeu, vrai module, 2560x1440, carte fermée (avant puis après) : RAM 401 à 429 Mo puis environ 280 Mo ; VRAM 322 puis 58 Mo après une ouverture de 1 s, 119 à 141 puis 58 à 73 Mo après 3 s, 133 à 136 puis 95 à 183 Mo mesurée 2,5 s après 8 s d'ouverture. La VRAM peut mettre une dizaine de secondes à redescendre.
+- Réouverture 46 ms au lieu de 31 ms, première ouverture 125 ms dans les deux cas. Carte ouverte : même mémoire à peu près, pic passager parfois plus haut (594 Mo contre 417).
+- Tests : `memory.cjs` (nouveau), `tests/native/memory_test.c` (nouveau, manuel, demande WebView2 ; l'ancien code y échoue).
+- Retour arrière du code : `../Outils/sauvegardes/atlas-carte-avant-allegement` ; dans VODKA : `../Outils/sauvegardes/2026-12-23_235110_113`.
+- Essai du 23 décembre à 23:52 (vidéo `2026-12-23 23-53-11`, journaux `../Outils/parties/2026-12-23_235659`, mesure `memoire-2026-12-23_235119.csv`) : carte fermée depuis plus de 10 s, 283 à 312 Mo réservés et 58 à 82 Mo de VRAM, contre 467 à 478 et 213 à 266 à la partie de 23:10. Ouvertures en 78 à 188 ms, aucune erreur de la carte. Tournée suivie carte fermée : 10,59 à 9,67 km.
+- Écran gris uni à la première ouverture : corrigé en 1.1.3-rc.2, voir plus haut.
+
 # 1.1.2 • 23 décembre 2026, étiquette `v1.1.2`
 
 Essai en jeu de la rc.1 par Litchy : VODKA 0.9.0, VISE 0.9.7, 2 ouvertures (F8 et téléphone), manette utilisée, aucune erreur ; le journal ne dit pas quels boutons. Différence avec la rc.1 : L1 et R1 ne changent plus d'onglet pendant le tracé d'un itinéraire, car cela effaçait les points. Publiée avec l'accord de Litchy sans essai en jeu du code final. Notes : `NOTES-1.1.2.md`. Non revérifiés : tournées, GPS, manette Xbox.

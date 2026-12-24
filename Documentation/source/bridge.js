@@ -131,6 +131,9 @@ function mountWindow(){
  .la-narrow .headtools{gap:4px}
  body.la-peek,body.la-peek dialog{opacity:0!important}
  body.la-peek dialog::backdrop{background:none}
+ html.la-closed{background:none!important}
+ html.la-closed :is(body,dialog,[popover]){opacity:0!important}
+ html.la-closed ::backdrop{background:none!important;backdrop-filter:none!important}
  #la-tour{border:1px solid #50d9c744;color:#68ead7!important}
  `;document.head.append(st);
  for(const e of ['n','s','e','w','ne','nw','se','sw']){
@@ -978,6 +981,19 @@ let mouseRelative=false,virtual=false,px=0,py=0,held=null,keys=-1,hot=null,lastC
 let arrow,reportedMotion=false;
 // A hidden WebView can suspend animation frames. Prime the actual canvas once.
 // Avoid rendering twice if the browser has already serviced the resize.
+// A closed map keeps no bitmap: about 200 MB of video memory at 1440p. The host hides
+// the view a moment later, because a hidden page no longer releases anything.
+let emptied=false;
+function emptyMap(){
+ document.documentElement.classList.add('la-closed');
+ resetPan();cancelAnimationFrame(raf);raf=0;clearTimeout(baseTimer);zooming=false;
+ if(base)base.surf.width=base.surf.height=0;
+ base=null;dirty=true;emptied=true;canvas.width=canvas.height=0
+}
+function refillMap(){
+ document.documentElement.classList.remove('la-closed');
+ if(emptied){emptied=false;lastRatio=0;resize()}
+}
 function primeMap(){
  if(!base&&w>0&&h>0&&raf){cancelAnimationFrame(raf);raf=0;draw()}
 }
@@ -1199,7 +1215,7 @@ const pad=(()=>{
   const n=el('lp-health');
   const device=webIndex>=0?'WebView2':['aucune donnée','VISE SDL3','SDL3 direct','XInput','DualSense USB / DI'][via]||'attente';
   const state=['Fenêtre inactive','Masque XInput absent','Attente du script',device,'Action lue par le jeu · ferme Atlas','Erreur de contrôle VISE','Navigation suspendue · utilise la souris ou F8','Protection VISE incomplète · relâche la manette et ferme avec F8'][gate]||'Initialisation';
-  const text='Atlas 1.1.2 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
+  const text='Atlas 1.1.3 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
   const status=['Filtre standard','SDL indisponible · vérifier VODKA','Lecture USB indisponible','Filtre SDL appliqué · à vérifier en jeu','Filtre SDL refusé','Restauration SDL en attente','Aucune manette SDL · vérifier le mode SDL de VODKA','Modèle USB absent de SDL','Plusieurs DualSense identiques · filtre suspendu','Ouverture SDL refusée','DualSense non ouverte par le jeu via SDL','Liste SDL indisponible · vérifier VODKA','Entrée encore visible dans SDL · ferme avec F8'][shield]||'';
   const feedback=score?'VISE · '+(score-1)+'/8 demandes acceptées':'';
   if(n)n.textContent=pref().mode==='off'?'Navigation manette désactivée':text+' · '+status+(feedback?' · '+feedback:'');
@@ -1459,8 +1475,9 @@ function packet(e){
   if(!visibleApp){
    mouseRelative=false;const menu={tab,sub,perKind,directory,folded};
    if(JSON.stringify(menu)!==JSON.stringify(cfg.lastMenu)){cfg.lastMenu=menu;store()}
-   setPointer(-1);player=null;updateGps();document.querySelector('.la-select')?.remove();clearTimeout(viewTimer);save()}
+   setPointer(-1);player=null;updateGps();document.querySelector('.la-select')?.remove();clearTimeout(viewTimer);save();emptyMap()}
   else{
+   refillMap();
    if(canvas.clientWidth!==w||canvas.clientHeight!==h)resize();else redraw();
    if(trip?.live&&trip.run===S.run&&activeStop()&&(selected!==trip.id||el('detail').hidden)&&!el('modal').open&&!preview){
     showStage(activeStop())
@@ -1645,7 +1662,9 @@ function installMotion(){
  const drawAtlas=draw,oldDraw=()=>{const t=performance.now();drawAtlas();pad.rendered(performance.now()-t)},rect=canvas.getBoundingClientRect.bind(canvas);
  // Map input is relative to the stationary stage, even when the image slides.
  canvas.getBoundingClientRect=()=>pan?canvas.parentElement.getBoundingClientRect():rect();
+ const fullResize=resize;resize=()=>{if(!emptied)fullResize()}; // refillMap catches up
  draw=()=>{
+  if(emptied){raf=0;return}
   const now=performance.now();
   if(win.cap&&gesture&&moved&&now-prevFrame<1000/win.cap-1){raf=requestAnimationFrame(draw);return}
   prevFrame=now;
@@ -1891,7 +1910,11 @@ function attach(rows){
  setMode(-1);badges();drawStatus();resize();
  setInterval(()=>{if(player&&!gesture&&performance.now()-lastGps>1800){player=null;drawStatus();if(pan)redraw();else updateGps()}},500);
  try{initLocale(rows)}catch(e){console.error('Atlas locale',e)}
- primeMap();send('y');
+ primeMap();
+ // First opening only: the grey first surface lasted up to 67 ms after drawing started, so tell the host 150 ms after it.
+ let since=0;const shown=t=>{since||=t;t-since<150?requestAnimationFrame(shown):send('V')};
+ document.addEventListener('visibilitychange',()=>requestAnimationFrame(shown),{once:true});
+ send('y');
 }
 // Observe the app's own ready flag instead of polling a hidden tab.
 // Decode the translation table while the map database is loading.

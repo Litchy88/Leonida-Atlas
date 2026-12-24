@@ -1,5 +1,11 @@
 # Historique
 
+## 1.1.3 • 24 décembre 2026
+
+- Carte fermée : les images sont libérées et WebView2 passe en mode économe. Mesuré hors du jeu en 2560x1440 : environ 145 Mo de RAM et 50 à 260 Mo de mémoire graphique en moins, selon la durée d'ouverture. Les tournées continuent.
+- Première ouverture : plus d'écran gris passager. WebView2 le peint à son tout premier affichage : la carte se met en place juste après. Cette ouverture prend environ 0,1 s de plus, une fois par partie.
+- Atlas Menu peut ouvrir la carte et savoir si elle est ouverte.
+
 ## 1.1.2 • 23 décembre 2026
 
 - Manette : L1 et R1 (LB et RB) passent d'un onglet à l'autre, Carte, Mes lieux, Progression et Tournées. Ils ne font plus défiler le panneau principal ni la liste des tournées : le stick droit le fait. Dans les autres fenêtres, et pendant le tracé d'un itinéraire, ils défilent comme avant.

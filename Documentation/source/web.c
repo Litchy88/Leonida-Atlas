@@ -109,14 +109,14 @@ static I atlasFront(void){
  H fg=GetForegroundWindow();
  return fg&&game&&(fg==game||IsChild(game,fg));
 }
-static Com *controller,*view;
+static Com *controller,*view,*saver;
 static I modeKey=333,exitKey=123;
 static I combo(I k){
  return k&&((GetAsyncKeyState(17)<0)==(k>=256))&&GetAsyncKeyState(k%256)<0;
 }
 #include "mouse.h"
 static W path[2048],url[6144],profile[2048],wide[32769];
-static I phase,shown,nav,transparent,exposed;
+static I phase,shown,nav,transparent,exposed,painted;
 static Q reg;
 static void fail(I code){if(want)state=-code;want=0;visible=0;}
 static int append(W *s,U pos,const W *t){
@@ -205,6 +205,7 @@ static I message(W *s){
  if(s[0]=='M'&&!s[1]){if(acquired&&shown&&visible){receivedMotion=1;firstOpen=0;}return 0;}
  if(s[0]=='P'&&!s[1]){pointerReady=1;return 0;}
  if(s[0]=='q'&&!s[1]){visible=0;return 0;}
+ if(s[0]=='V'&&!s[1]){painted=1;return 0;}
  if(s[0]=='y'&&!s[1]){phase=4;htmlReady=1;return 0;}
  if(s[0]=='e'&&!s[1]){fail(8);return 0;}
  if(s[0]=='K'){
@@ -295,6 +296,9 @@ static I invoke(Handler *me,Q result,H data){
    drop(extra);
   }
   if(call(controller,25,&view)<0||!view){fail(6);return 0;}
+  // ICoreWebView2_19, absent from older runtimes: the map then works as before.
+  static const Guid id19={0x6921f954,0x79b0,0x437f,{0xa9,0x97,0xc8,0x58,0x11,0x89,0x7c,0x68}};
+  if(call(view,0,&id19,&saver)<0)saver=0;
   Com *settings=0;
   if(call(view,3,&settings)>=0&&settings){
     call(settings,10,0);call(settings,12,0);call(settings,14,0);
@@ -307,6 +311,12 @@ static I invoke(Handler *me,Q result,H data){
   phase=3;if(call(view,5,url)<0)fail(7);
  }
  return 0;
+}
+// Memory target while the map is closed. Unlike TrySuspend, scripts keep running, so tours do too.
+static void saveMemory(I on){
+ static I saving;
+ if(!saver)saving=0;
+ else if(saving!=on){saving=on;call(saver,120,on);} // put_MemoryUsageTargetLevel, best effort
 }
 static void flush(Mail *m){
  U n=m->n;if(!n)return;
@@ -390,8 +400,8 @@ static U run(H self){
  H mon=0;
  I width=0,height=0,prev=-2;
  U dpi=0; Q checkParent=0; Rect parent={0};
- Q closedAt=0,appeared=0;I previousSource=-1,previousUsb=-1,previousMap=-1,previousGate=-1,previousScore=-1;Q reportAt=0;
- phase=shown=exposed=nav=transparent=0;firstOpen=1;frameDeadline=0;
+ Q closedAt=0,appeared=0,hideAt=0;Q asideUntil=0;I asideDone=0;I previousSource=-1,previousUsb=-1,previousMap=-1,previousGate=-1,previousScore=-1;Q reportAt=0;
+ phase=shown=exposed=nav=transparent=painted=0;firstOpen=1;frameDeadline=0;
  finalRoute.len=finalHunt.len=finalKeys.len=0;bindings.n=0;allowStep=0;
  Drain drain={0};Q toggleEnd=0,neutralAt=0,releaseAt=0,draining=0,safetyEnd=0;webHold=0;
  H xi=GetModuleHandleW(L"xinput1_4.dll");
@@ -477,9 +487,12 @@ static U run(H self){
    if(mouseMode){lastMoveAt=offsetMs(lastMove,requestedAt);closeAt=offsetMs(now,requestedAt);}
    fence(0);clearMouse();owedUntil=now+1500;returnFocus();
    call(view,32,L"{\"visible\":false}");
-   if(call(controller,4,0)<0){fail(10);break;}
+   hideAt=now+120; // Already transparent: leave the page time to release its bitmaps.
    shown=0;state=0;coord.n=0;initMsg.n=0;updateCard(now,active);
   }
+  if(hideAt&&now>=hideAt){hideAt=0;if(call(controller,4,0)<0){fail(10);break;}}
+  if(asideUntil&&(painted||now>=asideUntil)){asideUntil=0;width=height=0;} // Real bounds, just below.
+  if(phase==4&&!shown&&!visible&&!hideAt)saveMemory(1);
   if(active&&shown&&combo(exitKey))visible=0; // F12
   if(controller&&view&&!IsIconic(game)&&(visible||!width||prev==-2)){
    // The game can move while hidden or switch DPI at identical client size.
@@ -506,7 +519,7 @@ static U run(H self){
      if(prev!=mode){prev=mode;call(view,32,mode==1?L"{\"hdr\":1}":mode==0?L"{\"hdr\":0}":L"{\"hdr\":-1}");}
     }
     if(!shown&&visible&&active&&width&&height){
-     guard(1);
+     guard(1);hideAt=0;saveMemory(0);
      call(view,32,transparent?L"{\"glass\":true}":L"{\"glass\":false}");
      call(view,32,GetModuleHandleW(L"vise-mnk.asi")?L"{\"mnk\":true}":L"{\"mnk\":false}");
      lastF10=1;appeared=now;previousGate=-1;
@@ -519,6 +532,10 @@ static U run(H self){
      if(call(view,32,L"{\"visible\":true}")<0){fail(10);break;}
     }
     if(shown){flush(&initMsg);flush(&coord);active=atlasFront();if(!exposed&&visible&&active&&(frameReady||now>=appeared+180)){
+      if(!asideDone){ // WebView2 paints its very first surface opaque dark grey: let it pass beside the game's client area.
+       Rect aside={width,0,width*2,height};asideDone=1;
+       if(call(controller,6,&aside)>=0)asideUntil=now+1000;
+      }
       if(call(controller,4,1)<0){fail(10);break;}
       call(controller,12,0);exposed=1;exposedAt=offsetMs(GetTickCount64(),requestedAt);
      }
@@ -562,7 +579,7 @@ done:
  usbTail=0;sonyLive=0;usbScore=0;psStop();fence(0);guard(0);clearMouse();
  want=0;
  if(controller){if(shown)returnFocus();call(controller,4,0);call(controller,24);}
- drop(view);drop(controller);
+ drop(saver);saveMemory(0);drop(view);drop(controller);
  if(com>=0)CoUninitialize();
  if(loader)FreeLibrary(loader);
  visible=0;if(state>0)state=0;
@@ -685,7 +702,7 @@ static int atlasHostOK(const vise_host_api_v1 *host){
 VISE_PLUGIN_EXPORT vise_status_t vise_plugin_init(const vise_host_api_v1 *host,vise_plugin_info_v1 *info){
  if(!info||!atlasHostOK(host))return VISE_ERR_ABI_MISMATCH;
  info->size=sizeof(*info); info->abi_major=VISE_ABI_MAJOR;info->abi_minor=AtlasMinMinor;
- info->name=SV("Leonida Web");info->version=SV("1.1.2");info->author=SV("Leonida Atlas");
+ info->name=SV("Leonida Web");info->version=SV("1.1.3");info->author=SV("Leonida Atlas");
  if(host->register_tick)host->register_tick(host->ctx,tick,0,&ticking);
  return host->subscribe_event(host->ctx,SV("atlas.web.request"),event,(void*)host,&subscription);
 }

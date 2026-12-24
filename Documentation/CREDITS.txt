@@ -1,4 +1,4 @@
-Leonida Atlas • Édition en jeu 1.1.2 • Projet personnel indépendant et non officiel
+Leonida Atlas • Édition en jeu 1.1.3 • Projet personnel indépendant et non officiel
 
 Code Luau et données adaptés depuis Leonida Atlas 2.2. Remerciements à ShikoMT
 pour Leonida Map, le modèle de lecture du joueur (mod/leonida_tracker.luau) et les

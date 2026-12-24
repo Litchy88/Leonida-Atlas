@@ -1,4 +1,4 @@
-# 🌴 Leonida Atlas — v1.1.2
+# 🌴 Leonida Atlas — v1.1.3
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/y5n4WAd8M)
 
@@ -123,6 +123,12 @@ Some shortcuts may depend on your configuration or other installed mods.
 
 ## ⚡ Performance & Stability
 
+Version 1.1.3 is lighter once the map is closed:
+
+- About 145 MB of RAM and 50 to 260 MB of video memory are given back, depending on how long the map was open (measured outside the game at 2560×1440).
+- No more grey screen the first time you open the map.
+- [Atlas Menu](https://github.com/Litchy88/Atlas-Menu), an optional shared menu, can open the map, and [VI Speedometer](https://github.com/Litchy88/VI-Speedometer) hides while it is open.
+
 Version 1.1.2 adds tab switching with L1 / R1 (LB / RB). The right stick scrolls the main panel.
 
 Version 1.1.1 makes the map smoother:
@@ -140,7 +146,7 @@ Version 1.1.0 focuses on reliability:
 - Unknown places no longer wipe saved progression. Unreadable saves are copied first.
 - If the map page stops, press F8 to reopen it.
 
-See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.2.md).
+See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.3.md).
 
 Version 1.0.0 brings together numerous improvements developed throughout the private testing phase:
 
@@ -159,11 +165,11 @@ Version 1.0.0 brings together numerous improvements developed throughout the pri
 
 The release has undergone several automated and simulated validation procedures:
 
-- 10 browser test suites covering display sizes, controls, saves and languages.
-- 28 Luau integration scenarios.
+- 11 browser test suites covering display sizes, controls, saves and languages.
+- 30 Luau integration scenarios.
 - 9 native component tests.
 
-The 1.1.2 release candidate was opened twice in game with a controller, using VODKA 0.9.0 and VISE 0.9.7. Version 1.1.1 release candidates were played on the developer's PC using VODKA 0.9.0 and VISE 0.9.1, with 47 openings over two sessions. Routes, GPS and Xbox controllers were not rechecked in game for these versions.
+The 1.1.3 release candidates were played on the developer's PC using VODKA 0.9.2 and VISE 0.9.7, with the map opened from F8, the phone and Atlas Menu, and one tour followed with the map closed. The 1.1.2 release candidate was opened twice in game with a controller, using VODKA 0.9.0 and VISE 0.9.7. Version 1.1.1 release candidates were played on the developer's PC using VODKA 0.9.0 and VISE 0.9.1, with 47 openings over two sessions. GPS and Xbox controllers were not rechecked in game for these versions.
 
 Automated tests do not replace real gameplay testing. Additional community feedback is welcome, particularly from users with different hardware and display configurations.
 

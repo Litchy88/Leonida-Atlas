@@ -1,4 +1,4 @@
--- Leonida Atlas 1.1.2. The HTML application is the only map renderer.
+-- Leonida Atlas 1.1.3. The HTML application is the only map renderer.
 local I,G,U=vise.input,vise.gameui,vise.ui
 local P=G and G.phone
 local E=vise.events
@@ -563,6 +563,7 @@ local function guardControls()
  end
 end
 local pauseProbe=true
+local openSaid=0
 local function checkScene()
  if open or not tour or not vise.native.available() or bit32.band(tour.mode,33)~=33 then inScene=false;sceneAt=0;return end
  if clock<sceneAt then return end
@@ -671,6 +672,7 @@ local function tick(dt)
   elseif readGPS() then emit("warm");warm=true;log("Préchargement demandé") end
  end
  if open then
+  if E and clock>=openSaid then openSaid=clock+.25;E.emit("leonida_atlas.open")end -- le compteur se cache
   if clock-ack>1.8 or (not ready and clock-started>26)then
    close();flash("Vérifie LeonidaWeb.asi dans VISE");return
   end
@@ -696,6 +698,9 @@ local function tick(dt)
 end
 if E then
  E.on("atlas.web.reply",reply)
+ -- Atlas Menu : dire que la carte est là, puis l’ouvrir comme F8.
+ E.on("atlas_menu.hello",function()E.emit("atlas_menu.map_ready")end)
+ E.on("atlas_menu.open_map",function()launch(false)end)
  E.on("vise.mods.restore_all",function()paused=nil;tour=nil;wpPending=nil;wpCheck=nil;close()end)
 end
 local broken=false
@@ -735,4 +740,4 @@ if U then U.on_hud(function()
  U.draw_rect(x,y,440,44,.04,.05,.09,.96,8)
  U.draw_text(x+12,y+11,msg,.65,.73,.77,1)
 end)end
-log("1.1.2 · WebView2 · F8")
+log("1.1.3 · WebView2 · F8")
