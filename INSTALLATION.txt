@@ -1,5 +1,5 @@
-LEONIDA ATLAS 1.1.3  •  MOD COMPLET
-Nouveautés et limites connues : NOTES-1.1.3.md.
+LEONIDA ATLAS 1.1.4  •  MOD COMPLET
+Nouveautés et limites connues : NOTES-1.1.4.md.
 Projet indépendant pour le jeu en solo sous Windows x64.
 
 LANGUE / LANGUAGE
@@ -34,7 +34,7 @@ PREMIÈRE INSTALLATION
 
 4. Dans Mods, actualise la liste. Active VISE, vise-luau.asi,
    LeonidaWeb.asi et leonida_atlas.luau. Chaque entrée doit apparaître une fois.
-5. Lance la partie. Ouvre Atlas avec F8 ou depuis le téléphone en jeu.
+5. Lance la partie. Ouvre Atlas avec F8, depuis le téléphone en jeu ou depuis Atlas Menu.
    Vérifie une photo et un déplacement de la carte. Pour le premier essai
    manette, consulte Documentation\GUIDE.txt et teste à pied, à l’écart.
    Si le personnage réagit, relâche les commandes et ferme avec F8.

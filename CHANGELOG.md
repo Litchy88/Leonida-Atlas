@@ -1,5 +1,9 @@
 # Historique
 
+## 1.1.4 • 24 décembre 2026
+
+- Avec Atlas Menu installé, l'icône Leonida Atlas n'apparaît plus dans le téléphone : la carte s'ouvre depuis le menu ou avec F8. Sans Atlas Menu, l'icône reste.
+
 ## 1.1.3 • 24 décembre 2026
 
 - Carte fermée : les images sont libérées et WebView2 passe en mode économe. Mesuré hors du jeu en 2560x1440 : environ 145 Mo de RAM et 50 à 260 Mo de mémoire graphique en moins, selon la durée d'ouverture. Les tournées continuent.

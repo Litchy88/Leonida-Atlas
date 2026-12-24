@@ -8,7 +8,7 @@ Lire d'abord `PROJECT_STATE.md`, puis `docs/DECISIONS.md`. Avant une correction 
 - Compiler : `ZIG="$PWD/.tools/zig-windows-x86_64-0.13.0/zig.exe" python Documentation/source/build.py`
 - Tests natifs : `sh tests/native/windows.sh` (après une compilation, qui crée `obj/boot.h`)
 - Tests navigateur : `CHROMIUM="C:/Program Files/Google/Chrome/Application/chrome.exe" node tests/<nom>.cjs`
-  (controls, display, hud112, padhold, profile, pulse, reg112, saves, sweep112, testlang). Les `ERR_FILE_NOT_FOUND` sont les photos absentes.
+  (controls, display, hud112, memory, padhold, profile, pulse, reg112, saves, sweep112, testlang). Les `ERR_FILE_NOT_FOUND` sont les photos absentes.
 - Playwright : `npm install --no-save --no-package-lock playwright`
 - Tests Luau : `R="$PWD/.tools/vise-0.9.1"; VISE_ROOT="$R" VISE_TEST="$R/vise-mod-test.exe" VISE_LUAU="$R/vise-luau.asi" sh tests/luau.sh`
 - Non exécutables ici : `backend.py` et `run.sh` (Linux).

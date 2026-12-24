@@ -13,3 +13,4 @@ Une ligne par décision : date, choix, raison.
 - 2026-12-22 : reprendre la souris après une perte et la rendre à la fermeture, car les journaux de deux machines confirment la cause.
 - 2026-12-22 : étaler chaque cran de molette sur quelques images, car le zoom immédiat sautait de 38 % en une image.
 - 2026-12-23 : L1 et R1 changent d'onglet au lieu de défiler, car le stick droit défile déjà ; ils gardent le défilement dans les autres fenêtres.
+- 2026-12-24 : pas d'icône dans le téléphone quand Atlas Menu est là, car il ouvre déjà la carte ; elle reste sans lui, seul accès à la manette.

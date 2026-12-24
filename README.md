@@ -1,4 +1,4 @@
-# 🌴 Leonida Atlas — v1.1.3
+# 🌴 Leonida Atlas — v1.1.4
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/y5n4WAd8M)
 
@@ -43,7 +43,7 @@ The application runs directly alongside the game, without requiring a separate a
 
 ### 📱 In-Game Integration
 
-- Open Atlas directly from the in-game phone.
+- Open Atlas directly from the in-game phone, or from [Atlas Menu](https://github.com/Litchy88/Atlas-Menu) if you have it.
 - Open or close Atlas using F8.
 - WebView2 integration.
 - Background preloading to reduce opening times.
@@ -103,7 +103,7 @@ Other versions may work but are not officially validated.
 5. Copy the `plugins` and `scripts` folders into your main VODKA directory, next to `vodka.exe`.
 6. Accept file replacement if updating an existing Atlas installation.
 7. Launch the game.
-8. Press F8 or open Leonida Atlas from the in-game phone.
+8. Press F8 or open Leonida Atlas from the in-game phone (or Atlas Menu, if installed).
 
 **Do not place the entire Leonida Atlas folder inside the VODKA mods directory.**
 
@@ -122,6 +122,8 @@ Back up your existing Atlas progression before updating.
 Some shortcuts may depend on your configuration or other installed mods.
 
 ## ⚡ Performance & Stability
+
+Version 1.1.4 removes the Leonida Atlas phone app when Atlas Menu is installed, since that menu already opens the map.
 
 Version 1.1.3 is lighter once the map is closed:
 
@@ -146,7 +148,7 @@ Version 1.1.0 focuses on reliability:
 - Unknown places no longer wipe saved progression. Unreadable saves are copied first.
 - If the map page stops, press F8 to reopen it.
 
-See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.3.md).
+See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.4.md).
 
 Version 1.0.0 brings together numerous improvements developed throughout the private testing phase:
 
@@ -166,7 +168,7 @@ Version 1.0.0 brings together numerous improvements developed throughout the pri
 The release has undergone several automated and simulated validation procedures:
 
 - 11 browser test suites covering display sizes, controls, saves and languages.
-- 30 Luau integration scenarios.
+- 33 Luau integration scenarios.
 - 9 native component tests.
 
 The 1.1.3 release candidates were played on the developer's PC using VODKA 0.9.2 and VISE 0.9.7, with the map opened from F8, the phone and Atlas Menu, and one tour followed with the map closed. The 1.1.2 release candidate was opened twice in game with a controller, using VODKA 0.9.0 and VISE 0.9.7. Version 1.1.1 release candidates were played on the developer's PC using VODKA 0.9.0 and VISE 0.9.1, with 47 openings over two sessions. GPS and Xbox controllers were not rechecked in game for these versions.

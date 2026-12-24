@@ -1,3 +1,9 @@
+# 1.1.4 • 24 décembre 2026, étiquette `v1.1.4`
+
+Demande de Litchy : plus d'icône Leonida Atlas dans le téléphone, Atlas Menu ouvre déjà la carte. L'icône est retirée quand Atlas Menu se signale (`atlas_menu.hello`) ; sans lui elle reste, sinon un joueur à la manette n'ouvrirait plus la carte. Posée au plus tôt après 5 s, pour laisser Atlas Menu se signaler avant. Publiée directement à la demande de Litchy, sans essai en jeu. Test avec un faux téléphone : `tests/phone`, lancé par `tests/luau.sh`.
+- Prochaine action : à la prochaine partie, vérifier dans `vise.log` l'absence de « Icône prête ».
+- Le 24 décembre à 15:06, `leonida_atlas.luau` (rc.2) était dans `scripts/.disabled` de VODKA : la carte ne s'ouvre pas tant qu'il y est.
+
 # 1.1.3 • 24 décembre 2026, étiquette `v1.1.3`
 
 Code de la rc.2 renuméroté (bridge.js, web.c, leonida_atlas.luau) et recompilé : `LeonidaWeb.asi` `d5da913d`, pas essayé en jeu lui-même. Tests repassés sur cette version : 9 natifs, 11 suites navigateur dont la matrice (240 cas, 0 échec), Luau 30/30. Textes, `NOTES-1.1.3.md` et paquet `Leonida-Atlas-1.1.3.zip` (Bureau) prêts.

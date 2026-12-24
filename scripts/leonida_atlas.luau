@@ -1,4 +1,4 @@
--- Leonida Atlas 1.1.3. The HTML application is the only map renderer.
+-- Leonida Atlas 1.1.4. The HTML application is the only map renderer.
 local I,G,U=vise.input,vise.gameui,vise.ui
 local P=G and G.phone
 local E=vise.events
@@ -9,7 +9,8 @@ local function get(k,def)
  return def
 end
 local function emit(v)E.emit("atlas.web.request",v)end
-local open,phone,app,icon,clock,retry=false,false,nil,nil,0,0
+local open,phone,app,icon,clock,retry=false,false,nil,nil,0,5 -- 5 s : Atlas Menu se signale avant
+local menu=false -- Atlas Menu ouvre la carte : pas besoin de notre icône
 local ack,started,poll,playing,ready,lastClose=0,0,0,false,false,-1
 local alert,expires,note,txt=nil,0,0,""
 local radarNext,lastPos,mask,radius,sound,quiet=0,0,"",0,true,true
@@ -284,7 +285,13 @@ local function detachPhone()
 end
 local function phoneTick()
  if not P or not P.app_add or not P.app_poll or not P.is_open or not G.available or not G.picture_load then return end
- if not app and clock>=retry and G.available()then
+ if menu and app and clock>=retry then
+  retry=clock+5
+  if phone then detachPhone()end
+  local ok,gone=pcall(P.app_remove,app)
+  if ok and gone~=false then app=nil;log("Icône retirée, Atlas Menu ouvre la carte")end
+ end
+ if not menu and not app and clock>=retry and G.available()then
   retry=clock+5
   if not icon then icon=G.picture_load("atlas/icon.png")end
   if icon then
@@ -699,7 +706,7 @@ end
 if E then
  E.on("atlas.web.reply",reply)
  -- Atlas Menu : dire que la carte est là, puis l’ouvrir comme F8.
- E.on("atlas_menu.hello",function()E.emit("atlas_menu.map_ready")end)
+ E.on("atlas_menu.hello",function()menu=true;E.emit("atlas_menu.map_ready")end)
  E.on("atlas_menu.open_map",function()launch(false)end)
  E.on("vise.mods.restore_all",function()paused=nil;tour=nil;wpPending=nil;wpCheck=nil;close()end)
 end
@@ -740,4 +747,4 @@ if U then U.on_hud(function()
  U.draw_rect(x,y,440,44,.04,.05,.09,.96,8)
  U.draw_text(x+12,y+11,msg,.65,.73,.77,1)
 end)end
-log("1.1.3 · WebView2 · F8")
+log("1.1.4 · WebView2 · F8")
