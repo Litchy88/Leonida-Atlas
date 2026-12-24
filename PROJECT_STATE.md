@@ -1,11 +1,10 @@
-# 1.1.3 • 24 décembre 2026, prête, pas publiée
+# 1.1.3 • 24 décembre 2026, étiquette `v1.1.3`
 
 Code de la rc.2 renuméroté (bridge.js, web.c, leonida_atlas.luau) et recompilé : `LeonidaWeb.asi` `d5da913d`, pas essayé en jeu lui-même. Tests repassés sur cette version : 9 natifs, 11 suites navigateur dont la matrice (240 cas, 0 échec), Luau 30/30. Textes, `NOTES-1.1.3.md` et paquet `Leonida-Atlas-1.1.3.zip` (Bureau) prêts.
-- Publication accordée par Litchy.
-- Après publication : `VI_Menu/liste.py` (version, taille, empreintes du zip et du luau ; `6ef2e7cf...` de la 1.1.2 dans les anciennes), puis `mods.ini` d'Atlas Menu.
+- Publiée avec l'accord de Litchy. Liste d'Atlas Menu à jour.
 - Essai du 24 décembre à 01:00 : rc.2 chargée avec tous les mods, aucune erreur.
 
-# 1.1.3-rc.2 • 24 décembre 2026 (branche `atlas-menu`, non commitée, installée avec accord, essayée en jeu)
+# 1.1.3-rc.2 • 24 décembre 2026 (installée avec accord, essayée en jeu)
 
 `LeonidaWeb.asi` `51144F15`. Écran gris uni à la première ouverture d'une partie (1 image en 1.1.2, 4 en rc.1). WebView2 peint sa toute première surface en `#121212` opaque, pendant 60 ms environ, même avec un fond transparent.
 - Reproduit hors du jeu avec `tests/native/flash_test.c` (manuel, petite fenêtre en bas à droite de l'écran), en gelant 0,3 s les processus de dessin quand la page se dit prête (`f.exe <dossier> nom 0 1 e`) : 6 fois sur 8, autant avec l'ancienne carte qu'avec rc.1. L'allégement n'en est pas la cause.
@@ -17,7 +16,7 @@ Code de la rc.2 renuméroté (bridge.js, web.c, leonida_atlas.luau) et recompil�
 - Essai du 24 décembre à 00:40 (vidéo `2026-12-24 00-39-41`, journaux `../Outils/parties/2026-12-24_004240`, mesure `memoire-2026-12-24_003922.csv`) : première ouverture à 67,8 s sans gris, première demande -> affichage 141 ms, les suivantes 62 à 125 ms, aucune erreur.
 - **Ouvert, pas nouveau** : après des ouvertures de moins d'une seconde environ, la VRAM n'est pas toujours rendue. En jeu, 56 Mo après une fermeture, puis 236 Mo encore 60 s après la dernière. Hors du jeu, rc.1 et rc.2 donnent 57 à 285 Mo selon les passages. Cacher la vue après 1 s ou 3 s au lieu de 120 ms n'aide pas. Cause non trouvée.
 
-# 1.1.3-rc.1 • 23 décembre 2026 (branche `atlas-menu`, non commitée, installée avec accord, essayée en jeu)
+# 1.1.3-rc.1 • 23 décembre 2026 (installée avec accord, essayée en jeu)
 
 Allégement de la carte fermée, demandé par Litchy. `emptyMap` et `refillMap` dans `bridge.js` : les deux canvas sont vidés à la fermeture, et rien ne les recrée avant la réouverture. `web.c` cache la vue 120 ms plus tard, car une page cachée ne libère plus sa mémoire graphique ; pendant ce délai la page est transparente (`la-closed`). `saveMemory` règle `put_MemoryUsageTargetLevel` (ICoreWebView2_19, absent des vieux WebView2 : comportement d'avant). `TrySuspend` écarté : gain presque nul et tournées arrêtées.
 - Mesures hors du jeu, vrai module, 2560x1440, carte fermée (avant puis après) : RAM 401 à 429 Mo puis environ 280 Mo ; VRAM 322 puis 58 Mo après une ouverture de 1 s, 119 à 141 puis 58 à 73 Mo après 3 s, 133 à 136 puis 95 à 183 Mo mesurée 2,5 s après 8 s d'ouverture. La VRAM peut mettre une dizaine de secondes à redescendre.
