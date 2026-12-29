@@ -1,3 +1,14 @@
+# 1.1.5 • 29 décembre 2026, étiquette `v1.1.5`
+
+Publiée à la demande de Litchy sans essai en jeu. Pas installée dans son VODKA.
+
+Demande de Litchy : réduire la mémoire des mods, petits lags quand tous sont actifs.
+- `bridge.js` : la page préchargée est vidée (`emptyMap`) au lieu d'être dessinée d'avance. Tant que la carte n'a jamais été ouverte, l'ancien module gardait 555 à 919 Mo de mémoire réservée ; le nouveau, 264 à 271 Mo (vrai module, hors du jeu). VRAM au repos : 33 à 63 Mo contre 58 à 63, pas de gain assuré.
+- Coût : première ouverture environ 0,1 s plus lente (515 à 532 ms contre 406 à 422, `flash_test`, 3 essais chacun). Réouvertures identiques. Aucun écran gris.
+- Tests : `memory.cjs` et `memory_test.c` échouent avec l'ancien code. 11 suites navigateur et 9 natives passent.
+- **Toujours ouvert** : après une ouverture courte, la VRAM reste parfois à 200 à 350 Mo, au hasard. Essayé sans effet fiable : cacher plus tard, forcer des images vides, réveiller la page, `display:none`, refaire `put_MemoryUsageTargetLevel`. Ne pas réessayer ces pistes ; la seule sûre serait de fermer WebView2, donc de recharger la carte à chaque ouverture.
+- Prochaine action : à la prochaine partie, vérifier dans `vise.log` que la carte 1.1.5 est chargée et s'ouvre.
+
 # 1.1.4 • 24 décembre 2026, étiquette `v1.1.4`
 
 Demande de Litchy : plus d'icône Leonida Atlas dans le téléphone, Atlas Menu ouvre déjà la carte. L'icône est retirée quand Atlas Menu se signale (`atlas_menu.hello`) ; sans lui elle reste, sinon un joueur à la manette n'ouvrirait plus la carte. Posée au plus tôt après 5 s, pour laisser Atlas Menu se signaler avant. Publiée directement à la demande de Litchy, sans essai en jeu. Test avec un faux téléphone : `tests/phone`, lancé par `tests/luau.sh`.

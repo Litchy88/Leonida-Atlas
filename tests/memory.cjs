@@ -11,7 +11,8 @@ try{
  const run=e=>page.evaluate(e),rest=()=>page.waitForTimeout(400);
  const shot=()=>run('canvas.width+"x"+canvas.height+canvas.toDataURL()+JSON.stringify(cam)');
  const empty=async why=>assert.deepEqual(await run('[canvas.width,canvas.height,base,document.body.checkVisibility({opacityProperty:true})]'),[0,0,null,false],why);
- assert(await run('canvas.width>0&&!!base'),'preloaded map is ready to show');
+ await empty('preloaded, never opened');
+ assert(await run('recv.includes("y")'),'ready to open');
  await run('give({visible:true});give({glass:true});give({legacy:"",alert:0});vice()');await rest();
  const before=await shot();
  await run('window.old=base.surf;give({visible:false})');await empty('closed');

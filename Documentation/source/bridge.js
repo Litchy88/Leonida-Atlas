@@ -1215,7 +1215,7 @@ const pad=(()=>{
   const n=el('lp-health');
   const device=webIndex>=0?'WebView2':['aucune donnée','VISE SDL3','SDL3 direct','XInput','DualSense USB / DI'][via]||'attente';
   const state=['Fenêtre inactive','Masque XInput absent','Attente du script',device,'Action lue par le jeu · ferme Atlas','Erreur de contrôle VISE','Navigation suspendue · utilise la souris ou F8','Protection VISE incomplète · relâche la manette et ferme avec F8'][gate]||'Initialisation';
-  const text='Atlas 1.1.4 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
+  const text='Atlas 1.1.5 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
   const status=['Filtre standard','SDL indisponible · vérifier VODKA','Lecture USB indisponible','Filtre SDL appliqué · à vérifier en jeu','Filtre SDL refusé','Restauration SDL en attente','Aucune manette SDL · vérifier le mode SDL de VODKA','Modèle USB absent de SDL','Plusieurs DualSense identiques · filtre suspendu','Ouverture SDL refusée','DualSense non ouverte par le jeu via SDL','Liste SDL indisponible · vérifier VODKA','Entrée encore visible dans SDL · ferme avec F8'][shield]||'';
   const feedback=score?'VISE · '+(score-1)+'/8 demandes acceptées':'';
   if(n)n.textContent=pref().mode==='off'?'Navigation manette désactivée':text+' · '+status+(feedback?' · '+feedback:'');
@@ -1910,7 +1910,7 @@ function attach(rows){
  setMode(-1);badges();drawStatus();resize();
  setInterval(()=>{if(player&&!gesture&&performance.now()-lastGps>1800){player=null;drawStatus();if(pan)redraw();else updateGps()}},500);
  try{initLocale(rows)}catch(e){console.error('Atlas locale',e)}
- primeMap();
+ emptyMap(); // Preloaded, not shown yet: the first drawing alone reserved 300 to 650 MB.
  // First opening only: the grey first surface lasted up to 67 ms after drawing started, so tell the host 150 ms after it.
  let since=0;const shown=t=>{since||=t;t-since<150?requestAnimationFrame(shown):send('V')};
  document.addEventListener('visibilitychange',()=>requestAnimationFrame(shown),{once:true});

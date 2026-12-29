@@ -12,9 +12,9 @@
 #include <pdhmsg.h>
 #include <stdio.h>
 #include <stdlib.h>
-double vram,ram;
+double vram,ram,priv;
 void measure(const char *label,const char *when){
- DWORD ids[64]={GetCurrentProcessId()};int n=1;double priv=0;ram=vram=0;
+ DWORD ids[64]={GetCurrentProcessId()};int n=1;priv=ram=vram=0;
  HANDLE s=CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0);PROCESSENTRY32W e={.dwSize=sizeof e};
  for(int pass=0;pass<3;pass++)for(BOOL ok=Process32FirstW(s,&e);ok;ok=Process32NextW(s,&e))for(int i=0,k=n;i<k&&n<64;i++)
   if(e.th32ParentProcessID==ids[i]){int seen=0;for(int j=0;j<n;j++)seen|=ids[j]==e.th32ProcessID;if(!seen)ids[n++]=e.th32ProcessID;}
@@ -44,7 +44,7 @@ extern H FindWindowExW(H,H,const W*,const W*);
 extern I IsWindowVisible(H);
 extern I SetEnvironmentVariableA(const char*,const char*);
 extern I SetProcessDpiAwarenessContext(H);
-extern double vram,ram;
+extern double vram,ram,priv;
 extern void measure(const char*,const char*);
 H testFront(void){return game;}
 I testClip(Rect *r){(void)r;return 0;}
@@ -73,9 +73,9 @@ int main(int n,char **a){
  ShowWindow(game,4);begin(0);
  for(double end=ms()+20000;!htmlReady&&ms()<end;)wait(20,99);
  if(!htmlReady){printf("page never ready, state %d\n",(int)state);return 3;}
- wait(5000,99);measure(label,"preloaded");double idle=vram;
+ wait(5000,99);measure(label,"preloaded");double idle=vram,held=priv;
  int first=cycle();wait(3000,99);measure(label,"open");double openVram=vram,openRam=ram;
- hide();wait(8000,99);measure(label,"closed");int saved=vram<openVram*.6&&ram<openRam*.85&&idle<openVram*.4;
+ hide();wait(8000,99);measure(label,"closed");int saved=vram<openVram*.6&&ram<openRam*.85&&idle<openVram*.4&&held<500;
  int again=cycle();wait(3000,99);measure(label,"open again");
  int worst=0;for(int i=0;i<12;i++){hide();wait(40+i*20,99);int t=cycle();if(t<0||t>worst)worst=t<0?9999:t;wait(60,99);} // around the 120 ms delay
  I alive=onScreen();

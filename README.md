@@ -1,4 +1,4 @@
-# 🌴 Leonida Atlas — v1.1.4
+# 🌴 Leonida Atlas — v1.1.5
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/y5n4WAd8M)
 
@@ -123,6 +123,8 @@ Some shortcuts may depend on your configuration or other installed mods.
 
 ## ⚡ Performance & Stability
 
+Version 1.1.5 reserves less memory before the map is first opened: about 270 MB instead of 555 to 919 MB, measured outside the game at 2560×1440. The first opening takes about 0.1 s longer, once per game session.
+
 Version 1.1.4 removes the Leonida Atlas phone app when Atlas Menu is installed, since that menu already opens the map.
 
 Version 1.1.3 is lighter once the map is closed:
@@ -148,7 +150,7 @@ Version 1.1.0 focuses on reliability:
 - Unknown places no longer wipe saved progression. Unreadable saves are copied first.
 - If the map page stops, press F8 to reopen it.
 
-See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.4.md).
+See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.5.md).
 
 Version 1.0.0 brings together numerous improvements developed throughout the private testing phase:
 

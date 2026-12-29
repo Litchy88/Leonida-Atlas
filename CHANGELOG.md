@@ -1,5 +1,9 @@
 # Historique
 
+## 1.1.5 • 29 décembre 2026
+
+- Carte préchargée mais jamais ouverte : elle n'est plus dessinée d'avance. Mesuré hors du jeu en 2560x1440 : environ 270 Mo de mémoire réservée au lieu de 555 à 919. La première ouverture prend environ 0,1 s de plus, une fois par partie.
+
 ## 1.1.4 • 24 décembre 2026
 
 - Avec Atlas Menu installé, l'icône Leonida Atlas n'apparaît plus dans le téléphone : la carte s'ouvre depuis le menu ou avec F8. Sans Atlas Menu, l'icône reste.
