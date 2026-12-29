@@ -965,7 +965,6 @@ return {
 {7330, -2657.0, 6579.0, "Fragment de météorite (Mount Kalaga)", "Meteorite Fragment (Mount Kalaga)"},
 {7335, -788.0, -3516.0, "Coffre à butin jaune (cabine téléphonique)", "Yellow Loot Box (phone box)"},
 {7337, -851.0, 251.0, "Caisse SCOOP (chantier)", "SCOOP Crate (construction site)"},
-{7343, -2499.0, -7042.0, "Doublon d'or", "Gold Doubloon"},
 {7350, -2494.2, -7026.2, "Doublon d'or", "Gold Doubloon"},
 {7351, -4265.7, -5869.7, "Doublon d'or", "Gold Doubloon"},
 {7352, -3479.0, 7283.0, "Météorite", "Meteorid"},

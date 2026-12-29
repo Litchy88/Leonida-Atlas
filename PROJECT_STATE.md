@@ -1,3 +1,13 @@
+# 1.1.6 • 29 décembre 2026, étiquette `v1.1.6`
+
+Demande de Litchy : revérifier les points, mettre la carte à jour, publier. Publiée sans essai en jeu. Pas installée dans son VODKA.
+- 962 lieux ajoutés, 28 retirés, 11 108 au total. Fait par `../Leonida-Site/outils/mod.py`, sources et règles dans `../Leonida-Site/outils/points.py`.
+- **Numéros des lieux** : partagés par le radar, les photos, les altitudes et la progression de la 2.2. Ils ne bougent jamais : `gone` dans `map.json` marque les places vides, `added` le nombre de lieux ajoutés à la fin. Test : `tests/entries.cjs`.
+- Radar : 4 444 repères, réglage de 3 780 caractères ; un réglage de 3 459 est complété au chargement.
+- Écartés du mod : 92 points signalés par une seule source (GTA6Help), visibles seulement sur le site personnel. Les lieux ajoutés n'ont pas d'altitude.
+- Tests : 12 suites navigateur, natifs et Luau réussis.
+- Prochaine action : à la prochaine partie, vérifier dans `vise.log` que la carte 1.1.6 est chargée, ouvrir un lieu ajouté et tester une alerte de proximité.
+
 # 1.1.5 • 29 décembre 2026, étiquette `v1.1.5`
 
 Publiée à la demande de Litchy sans essai en jeu. Pas installée dans son VODKA.

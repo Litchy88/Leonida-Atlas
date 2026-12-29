@@ -1,4 +1,4 @@
-# Construire et vérifier Leonida Atlas 1.1.5
+# Construire et vérifier Leonida Atlas 1.1.6
 
 ## Organisation
 
@@ -37,6 +37,7 @@ node tests/pulse.cjs
 node tests/sweep112.cjs
 node tests/testlang.cjs
 node tests/memory.cjs
+node tests/entries.cjs
 ```
 
 `RESULTS` accepte un chemin JSON pour la matrice d’affichage. `SHOTS` accepte un dossier existant pour les captures du scénario de profil. Pour tester les photos réelles, remettre le dossier images de l’archive complète à côté de la page.

@@ -1,4 +1,4 @@
-# 🌴 Leonida Atlas — v1.1.5
+# 🌴 Leonida Atlas — v1.1.6
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20our%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/y5n4WAd8M)
 
@@ -123,6 +123,8 @@ Some shortcuts may depend on your configuration or other installed mods.
 
 ## ⚡ Performance & Stability
 
+Version 1.1.6 adds 962 places, 888 of them with a photo, and removes 28 that Open GTA 6 Map withdrew. The map now has 11,108 places. Not tested in game yet.
+
 Version 1.1.5 reserves less memory before the map is first opened: about 270 MB instead of 555 to 919 MB, measured outside the game at 2560×1440. The first opening takes about 0.1 s longer, once per game session.
 
 Version 1.1.4 removes the Leonida Atlas phone app when Atlas Menu is installed, since that menu already opens the map.
@@ -150,7 +152,7 @@ Version 1.1.0 focuses on reliability:
 - Unknown places no longer wipe saved progression. Unreadable saves are copied first.
 - If the map page stops, press F8 to reopen it.
 
-See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.5.md).
+See the [changelog](CHANGELOG.md) and [release notes](NOTES-1.1.6.md).
 
 Version 1.0.0 brings together numerous improvements developed throughout the private testing phase:
 
@@ -169,7 +171,7 @@ Version 1.0.0 brings together numerous improvements developed throughout the pri
 
 The release has undergone several automated and simulated validation procedures:
 
-- 11 browser test suites covering display sizes, controls, saves and languages.
+- 12 browser test suites covering display sizes, controls, saves and languages.
 - 33 Luau integration scenarios.
 - 9 native component tests.
 

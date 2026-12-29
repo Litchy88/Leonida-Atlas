@@ -1,5 +1,11 @@
 # Historique
 
+## 1.1.6 • 29 décembre 2026
+
+- Carte : 962 lieux ajoutés, dont 888 avec photo, et 28 retirés, d’après Open GTA 6 Map au 29 décembre 2026. Elle en compte 11 108. Le radar suit la même liste.
+- Decks cibles de Bret : type corrigé, 13 ajoutés, dans la catégorie des animaux spéciaux.
+- Les numéros des anciens lieux ne changent pas : progression, notes et tournées sont gardées.
+
 ## 1.1.5 • 29 décembre 2026
 
 - Carte préchargée mais jamais ouverte : elle n'est plus dessinée d'avance. Mesuré hors du jeu en 2560x1440 : environ 270 Mo de mémoire réservée au lieu de 555 à 919. La première ouverture prend environ 0,1 s de plus, une fois par partie.

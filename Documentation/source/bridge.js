@@ -1215,7 +1215,7 @@ const pad=(()=>{
   const n=el('lp-health');
   const device=webIndex>=0?'WebView2':['aucune donnée','VISE SDL3','SDL3 direct','XInput','DualSense USB / DI'][via]||'attente';
   const state=['Fenêtre inactive','Masque XInput absent','Attente du script',device,'Action lue par le jeu · ferme Atlas','Erreur de contrôle VISE','Navigation suspendue · utilise la souris ou F8','Protection VISE incomplète · relâche la manette et ferme avec F8'][gate]||'Initialisation';
-  const text='Atlas 1.1.5 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
+  const text='Atlas 1.1.6 · '+state+' · '+['','Sony non détectée','Sony inaccessible','Sony détectée'][usb]+' · '+packets+' messages · '+presses+' appuis'+(heldKeys.size?' · clavier prioritaire':kind&&!neutral?' · relâche les commandes':'');
   const status=['Filtre standard','SDL indisponible · vérifier VODKA','Lecture USB indisponible','Filtre SDL appliqué · à vérifier en jeu','Filtre SDL refusé','Restauration SDL en attente','Aucune manette SDL · vérifier le mode SDL de VODKA','Modèle USB absent de SDL','Plusieurs DualSense identiques · filtre suspendu','Ouverture SDL refusée','DualSense non ouverte par le jeu via SDL','Liste SDL indisponible · vérifier VODKA','Entrée encore visible dans SDL · ferme avec F8'][shield]||'';
   const feedback=score?'VISE · '+(score-1)+'/8 demandes acceptées':'';
   if(n)n.textContent=pref().mode==='off'?'Navigation manette désactivée':text+' · '+status+(feedback?' · '+feedback:'');
@@ -1812,10 +1812,14 @@ function initLocale(rows){
 
 function attach(rows){
  
+ // Entry numbers never move: removed places leave a gap, new places go last.
  entries=raw.map(p=>p.id);
- for(const p of guidePoints){if(p.link)guideFor.set(p.link,p.id);else entries.push(p.id)}
- if(entries.length!==10358)throw Error('Version Atlas incompatible');
- entries.forEach((id,i)=>{indices.set(id,i);if(guideFor.has(id)||tracked(byId.get(id))||cats[byId.get(id).k][1]===5)member.push(i)});
+ const late=entries.splice(entries.length-data.added);
+ for(const [i,id] of data.gone)entries.splice(i,0,id);
+ for(const p of guidePoints){if(p.link)guideFor.set(p.link,p.id);else if(!data.gone.some(g=>g[1]===p.id))entries.push(p.id)}
+ entries.push(...late);
+ if(entries.length!==data.pics.length)throw Error('Version Atlas incompatible');
+ entries.forEach((id,i)=>{if(!id)return;indices.set(id,i);if(guideFor.has(id)||tracked(byId.get(id))||cats[byId.get(id).k][1]===5)member.push(i)});
  const st=document.createElement('style');st.textContent=`
  body,dialog{filter:var(--la-light,none)}
  #stage{height:calc(100% - var(--top) - 46px)}

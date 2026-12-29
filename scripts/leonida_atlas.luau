@@ -1,4 +1,4 @@
--- Leonida Atlas 1.1.5. The HTML application is the only map renderer.
+-- Leonida Atlas 1.1.6. The HTML application is the only map renderer.
 local I,G,U=vise.input,vise.gameui,vise.ui
 local P=G and G.phone
 local E=vise.events
@@ -21,7 +21,8 @@ local labels={["Tournée"]="Tour",["Valider"]="Confirm",["Reporter"]="Skip",["GP
 local function tr(s)return english and labels[s] or s end
 local function flash(t)txt=t;note=clock+5;log(t)end
 local function apply(s)
- if type(s)~="string" or #s~=3459 or not s:match("^r%d%d%d[01][01][0-7]+$")then return end
+ if type(s)=="string" and #s==3459 then s..=string.rep("0",321)end -- réglage enregistré avant la 1.1.6
+ if type(s)~="string" or #s~=3780 or not s:match("^r%d%d%d[01][01][0-7]+$")then return end
  if s==mask then return end
  mask=s;radius=math.clamp(tonumber(s:sub(2,4)),0,500);sound=s:sub(5,5)=="1";quiet=s:sub(6,6)=="1"
  ignored={};radarNext=clock;alert=nil
@@ -747,4 +748,4 @@ if U then U.on_hud(function()
  U.draw_rect(x,y,440,44,.04,.05,.09,.96,8)
  U.draw_text(x+12,y+11,msg,.65,.73,.77,1)
 end)end
-log("1.1.5 · WebView2 · F8")
+log("1.1.6 · WebView2 · F8")
